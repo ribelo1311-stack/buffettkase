@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon-180.png">
   <title>주식 물타기 &amp; 본전 탈출 계산기 (/calc) | 버핏카세 월억버핏</title>
   <meta name="naver-site-verification" content="179eab886c7dde3e52341835dab2969e66cdc807" />
   <meta name="google-site-verification" content="_ft3sJsLoNq8qK5OzqchVg0ZBUdR3TMiyNhJTISoV9o" />
@@ -136,7 +138,7 @@
            background:rgba(251,113,133,.18);color:#FDA4AF;font-size:13px;font-weight:900;">핫딜</span>
       <span style="flex:1;min-width:0;">
         <b style="display:block;font-size:13px;font-weight:900;color:#F1F5F9;letter-spacing:-.3px;">카더라 핫딜 · 직접 확인한 쿠팡 딜</b>
-        <span style="display:block;font-size:10.5px;color:#94A3B8;font-weight:700;margin-top:2px;">가격·배송·단축링크까지 확인한 6건 (쿠팡파트너스)</span>
+        <span style="display:block;font-size:10.5px;color:#94A3B8;font-weight:700;margin-top:2px;">가격·배송·단축링크까지 확인한 17건 (쿠팡파트너스)</span>
       </span>
       <span style="flex:0 0 auto;font-size:13px;font-weight:900;color:#FDA4AF;">→</span>
     </a>
@@ -311,10 +313,21 @@
       document.getElementById('amtInputGroup').style.display = mode === 'amt' ? 'block' : 'none';
     }
 
+    /* 현재 총 매수금액 = 현재 평단가 × 보유 수량 — 입력을 바꾸면 즉시 다시 계산한다 */
+    function updateCurrTotal() {
+      const p = parseFloat(document.getElementById('currPrice').value) || 0;
+      const q = parseFloat(document.getElementById('currQty').value) || 0;
+      const el = document.getElementById('currTotal');
+      if (!el) return;
+      el.textContent = (p > 0 && q > 0) ? Math.round(p * q).toLocaleString('ko-KR') : '0';
+    }
+
     function calculate() {
       const currP = parseFloat(document.getElementById('currPrice').value) || 0;
       const currQ = parseFloat(document.getElementById('currQty').value) || 0;
       const addP = parseFloat(document.getElementById('addPrice').value) || 0;
+
+      updateCurrTotal();
       
       let addQ = 0;
       let addAmt = 0;
@@ -374,7 +387,16 @@
       document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
     }
 
+    // 보유 평단가·수량 입력이 바뀌면 총 매수금액을 즉시 다시 계산한다
+    ['currPrice', 'currQty'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', updateCurrTotal);
+      el.addEventListener('change', updateCurrTotal);
+    });
+
     // 초기 계산 1회 실행
+    updateCurrTotal();
     calculate();
   </script>
 

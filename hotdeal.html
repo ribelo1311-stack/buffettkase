@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/icon-180.png">
 <title>카더라 핫딜 — 쿠팡 17건 · 올리브영 6건 · 네이버 고마진 5건(실사 가격) | 월억버핏 버핏카세</title>
 <meta name="description" content="월억버핏이 직접 열어보고 가격·배송·링크까지 확인한 핫딜 모음. 쿠팡 17건 + 올리브영 오늘의 특가 6건 + 네이버 고마진 — 생활·겨울·식품·IT·반려동물·뷰티. 몰별 탭과 카테고리(겨울·식품·생활·반려동물·IT) 필터로 바로 좁혀 보세요. 선착순·한정 특가는 상단에 모았습니다. 확인 시각과 배송 조건 그대로. '핫딜이라 카더라' 카더라 통신 1호.">
 <link rel="canonical" href="https://buffettkase.pages.dev/hotdeal">
@@ -50,7 +48,7 @@
   .sub { font-size:12.5px; color:var(--muted); font-weight:600; }
   .asof { margin-top:9px; font-size:11px; color:#7C8CA6; font-weight:700; }
 
-  /* 상단 특가 배너 2종 — 쿠팡 골드박스(황금) + 토스 하루특가(블루) 나란히 */
+  /* 상단 특가 배너 3종 — 1행: 네이버 쇼핑커넥트(초록) + 쿠팡 골드박스(황금) / 2행: 토스 하루특가(블루) 전체 폭 */
   .bans { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
   .ban { display:flex; align-items:center; gap:7px; padding:9px 9px; border-radius:12px;
           text-decoration:none; min-height:62px; }
@@ -68,8 +66,16 @@
   .ban.gb .btx b { color:#FDE68A; }
   .ban.gb .btx span { color:#A9B8CC; }
   .ban.gb .bgo { color:#FCD34D; }
-  /* 토스 배너는 동작이 둘: ①본문 = 토스쇼핑 특가지면 전체(외부, Open API 발급 지면 링크) ②아래 줄 = #toss 모아보기 */
-  .ban.tb { display:block; padding:0; min-height:0;
+  /* 네이버 쇼핑커넥트 배너 — 쿠팡(황금)·토스(파랑)와 구분되는 초록. 아래 .nshop 섹션과 같은 색 계열 */
+  .ban.nv { border:1px solid rgba(3,199,90,.42);
+             background:linear-gradient(120deg,rgba(3,199,90,.18),rgba(19,31,55,.85)); }
+  .ban.nv .bic { background:rgba(3,199,90,.2); border:1px solid rgba(3,199,90,.4); }
+  .ban.nv .btx b { color:#A7F3C9; }
+  .ban.nv .btx span { color:#9FBFAE; }
+  .ban.nv .bgo { color:#6EE7A8; }
+  /* 토스 배너는 동작이 둘: ①본문 = 토스쇼핑 특가지면 전체(외부, Open API 발급 지면 링크) ②아래 줄 = #toss 모아보기
+     2026-11-30: 네이버 배너가 1행 왼쪽에 들어가면서 토스 배너는 2행 전체 폭으로 내리고, 액션 2개는 가로로 나란히 둔다. */
+  .ban.tb { display:block; padding:0; min-height:0; grid-column:1 / -1;
              border:1px solid rgba(49,130,246,.5);
              background:linear-gradient(120deg,rgba(49,130,246,.22),rgba(19,31,55,.85)); }
   .ban.tb .bic { background:rgba(49,130,246,.24); border:1px solid rgba(124,192,255,.45); }
@@ -79,8 +85,8 @@
   .tbanmain { display:flex; align-items:center; gap:7px; padding:9px 9px 7px;
                text-decoration:none; }
   .tbanmain .bgo { font-size:12px; }
-  .tbanacts { display:flex; flex-direction:column; gap:4px; padding:0 9px 8px; }
-  .tact { display:block; text-align:center; text-decoration:none;
+  .tbanacts { display:flex; flex-direction:row; gap:6px; padding:0 9px 8px; }
+  .tact { flex:1 1 0; min-width:0; display:block; text-align:center; text-decoration:none;
            font-size:9.5px; font-weight:900; line-height:1.2; padding:5px 4px;
            border-radius:8px; white-space:nowrap; letter-spacing:-.3px; }
   .tact.go { color:#08131F; background:linear-gradient(135deg,#9CC9FF,#3182F6); }
@@ -88,6 +94,15 @@
                 border:1px solid rgba(124,192,255,.4); }
   .tact:active { opacity:.85; }
   .ban:active { opacity:.88; }
+  /* 360~375px 좁은 폭: 배너 3개를 1fr 1fr 로 나누면 두 줄짜리 부제가 4줄로 늘어난다.
+     제목만 남기고 아이콘·간격을 줄여 배너 높이를 잡는다. */
+  @media (max-width:380px) {
+    .ban { padding:8px 7px; gap:5px; }
+    .ban .bic { width:24px; height:24px; font-size:13px; border-radius:8px; }
+    .ban .btx b { font-size:10.5px; }
+    .ban .btx span { display:none; }
+    .tbanmain { padding:8px 7px 6px; gap:5px; }
+  }
 
   /* 몰 필터 탭 + 카테고리 칩 — 390px 에서 줄바꿈만 하고 가로 스크롤은 만들지 않는다 */
   .filters { margin:0 0 12px; }
@@ -258,7 +273,7 @@
   <!-- ▼ 쿠팡파트너스 대가성 고지 (정책 필수 · 페이지 최상단) -->
   <div class="disc" role="note">
     <b>광고</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-    <span class="disc2">💙 토스쇼핑 섹션은 토스쇼핑 쉐어링크 활동 고지를 그 섹션 안에 따로 적었습니다.<br>🫒 올리브영 섹션은 제휴 링크가 없는 공개 정보입니다(수수료 없음).</span>
+    <span class="disc2">💙 토스쇼핑 섹션은 토스쇼핑 쉐어링크 활동 고지를 그 섹션 안에 따로 적었습니다.<br>🟢 네이버 쇼핑커넥트 섹션은 그 섹션 안에 따로 적었습니다.<br>🫒 올리브영 섹션은 제휴 링크가 없는 공개 정보입니다(수수료 없음).</span>
   </div>
 
   <header>
@@ -269,7 +284,13 @@
   </header>
 
   <div class="bans">
-    <a class="ban gb" href="https://link.coupang.com/a/iSeZ7iEDFA" target="_blank" rel="noopener noreferrer sponsored"
+    <a class="ban nv" href="https://cshop.naver.com/buffettlife" target="_blank" rel="noopener noreferrer sponsored"
+       aria-label="월억버핏 네이버 쇼핑커넥트 · 크리에이터샵 전체 보기 (새 창)">
+      <span class="bic" aria-hidden="true">🛍️</span>
+      <span class="btx"><b>네이버 쇼핑커넥트</b><span>월억버핏 고마진 샵</span></span>
+      <span class="bgo" aria-hidden="true">→</span>
+    </a>
+    <a class="ban gb" href="https://link.coupang.com/a/i5OyriwGdw" target="_blank" rel="noopener noreferrer sponsored"
        aria-label="오늘의 쿠팡 골드박스 전체 보기 (새 창)">
       <span class="bic" aria-hidden="true">🎁</span>
       <span class="btx"><b>오늘만 열리는<br>쿠팡 골드박스</b><span>지금 뜨는 특가 한 번에</span></span>

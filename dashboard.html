@@ -103,6 +103,10 @@ span.nxt{font-size:8px;font-weight:900;letter-spacing:.2px;color:#7dd3fc;border:
   .ms-head h2{font-size:12px}
   .ms-idx li,.ms-note,.ms-todo{font-size:10px}
 }
+/* 긴 동적 날짜 라벨(장 상태·국장/미장 기준)이 모바일 카드 폭을 넘지 않게 줄바꿈 허용 */
+@media(max-width:600px){
+  .ms-head .ms-date{white-space:normal;word-break:keep-all;line-height:1.35;max-width:100%}
+}
 /* ===== LIVE QUOTES ===== */
 .basisline{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;font-size:10.5px;color:#7c8ba1;
   padding:0 4px 8px;font-variant-numeric:tabular-nums}

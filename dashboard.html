@@ -2193,7 +2193,9 @@ footer b{color:#a9b8cb}
     const kr = (LIVE.idx && (LIVE.idx.kospi || LIVE.idx.kosdaq)) || null;
     const p = kstParts();
     let st = '';
-    if (kr && kr.m === 'OPEN') st = '장중';
+    /* 개장 전(09:00 이전)에는 거래소 상태가 전일 'CLOSE'로 남아 있어도 '개장 전'으로 표기한다. */
+    if (p.hm < 900) st = '개장 전';
+    else if (kr && kr.m === 'OPEN') st = '장중';
     else if (kr && kr.m === 'PREOPEN') st = '개장 전';
     else if (kr && kr.m === 'CLOSE') st = '마감';
     else if (LIVE.state !== 'ok' && LIVE.state !== 'partial') return;

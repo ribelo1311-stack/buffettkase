@@ -288,7 +288,27 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .scrollnav button:hover{border-color:#4a6382;color:#fff}
 .scrollnav button:hover i{color:#cbd5e1}
 .scrollnav button.off{opacity:.25;pointer-events:none}
-@media(max-width:480px){.scrollnav{right:8px;bottom:10px;gap:5px}.scrollnav button{width:40px;height:37px}.scrollnav button b{font-size:13px}}
+@media(max-width:480px){.scrollnav{right:8px;bottom:82px;gap:5px}.scrollnav button{width:40px;height:37px}.scrollnav button b{font-size:13px}}
+/* ===== 하단 고정 7버튼 바로가기(원페이지 점프) ===== */
+.jumpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom));z-index:130;
+  display:grid;grid-template-columns:repeat(7,1fr);gap:1px;width:min(580px,calc(100% - 14px));
+  background:rgba(12,18,29,.97);backdrop-filter:blur(10px);border:1px solid #2a3646;border-radius:15px;
+  padding:5px 3px 3px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.jumpbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:none;border:0;border-radius:10px;padding:6px 2px 4px;cursor:pointer;color:#93a3b8;font-family:inherit;
+  transition:color .15s}
+.jumpbar button em{font-style:normal;font-size:18px;line-height:1;filter:saturate(1.05)}
+.jumpbar button span{font-size:10px;font-weight:800;letter-spacing:-.25px;white-space:nowrap}
+.jumpbar button::before{content:'';position:absolute;top:0;left:50%;width:26px;height:3px;border-radius:3px;
+  background:#3b82f6;transform:translateX(-50%) scaleX(0);transition:transform .16s}
+.jumpbar button:hover{color:#dbe4ef}
+.jumpbar button.on{color:#fff}
+.jumpbar button.on::before{transform:translateX(-50%) scaleX(1)}
+.jumpbar button.on span{color:#93c5fd}
+@media(min-width:769px){.scrollnav{bottom:88px}}
+@media(max-width:480px){.jumpbar{padding:4px 2px 2px}.jumpbar button em{font-size:17px}.jumpbar button span{font-size:9.5px}}
+.wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 
 /* ===== TOOLTIP ===== */
 #tip{position:fixed;z-index:200;max-width:340px;background:#0d1626;border:1px solid #33465e;
@@ -596,157 +616,6 @@ footer b{color:#a9b8cb}
 .sall .empty{padding:14px;text-align:center;color:#64748b;font-size:11.5px}
 .sall .note{padding:6px 12px;font-size:10px;color:#5f6c80;border-top:1px solid #16202c;line-height:1.5}
 @media(max-width:720px){.sall .hide-m{display:none}.sall tbody td,.sall thead th{padding:5px 7px}}
-/* ===== TABS (2026-11-30 시황카세형 화면 전환) ===== */
-.tabbar{position:sticky;top:58px;z-index:57;display:flex;gap:4px;overflow-x:auto;background:rgba(11,15,25,.96);
-  backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:5px;margin:8px 0 10px;scrollbar-width:none}
-.tabbar::-webkit-scrollbar{display:none}
-.tabbar .tb{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:94px;
-  background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 10px;cursor:pointer;font-family:inherit;
-  color:var(--mut);font-weight:900;font-size:12px;line-height:1.2;white-space:nowrap;transition:.14s}
-.tabbar .tb i{font-style:normal;font-size:14px;line-height:1}
-.tabbar .tb em{font-style:normal;font-size:9.5px;font-weight:800;color:#64748b;letter-spacing:-.2px}
-.tabbar .tb:hover{color:#e2e8f0;background:#16202f;border-color:var(--line2)}
-.tabbar .tb.on{color:#fff;background:linear-gradient(180deg,#1d4ed8,#1e40af);border-color:#2563eb;box-shadow:0 8px 20px -12px rgba(37,99,235,.95)}
-.tabbar .tb.on em{color:#dbeafe}
-.tabbar .tb.on:hover{color:#fff}
-.tabpanel{display:none}
-.tabpanel.on{display:block;animation:tabin .16s ease}
-@keyframes tabin{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
-/* 모바일 하단 고정 탭 바 */
-.mtabbar{display:none}
-@media(max-width:768px){
-  .tabbar{display:none}
-  /* 모바일 헤더: 버튼 줄을 한 줄 가로 스크롤로 접어 첫 화면을 넓게 쓴다 */
-  .topbar{gap:6px}
-  .tools{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
-  .tools::-webkit-scrollbar{display:none}
-  .tools #search{width:150px;flex:0 0 150px}
-  .mtabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:130;background:rgba(9,13,22,.97);
-    border-top:1px solid #22303f;padding:3px 2px calc(3px + env(safe-area-inset-bottom))}
-  .mtabbar .tb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;
-    background:transparent;border:0;padding:6px 0 5px;font-family:inherit;color:#7c8ba1;font-size:9.5px;font-weight:800;cursor:pointer}
-  .mtabbar .tb i{font-style:normal;font-size:18px;line-height:1;opacity:.82}
-  .mtabbar .tb.on{color:#93c5fd}
-  .mtabbar .tb.on i{opacity:1;transform:translateY(-1px)}
-  .mtabbar .tb.on:before{content:'';position:absolute;top:0;left:22%;right:22%;height:2px;border-radius:2px;background:#60a5fa}
-  .mtabbar .tb em{display:none}
-  body{padding-bottom:62px}
-  .scrollnav{bottom:70px}
-  .toast{bottom:78px}
-  #tip{max-width:calc(100vw - 24px)}
-}
-/* 시장 전체 수급 카드 */
-.flowcard{background:linear-gradient(180deg,#101a28,#0c1420);border:1px solid #26313f;border-radius:10px;
-  padding:10px 12px 8px;margin-bottom:8px}
-.flowcard .flowbars{margin-top:0}
-/* 상단 안내 접기 (모바일) */
-.note-wrap{margin-bottom:8px}
-.note-toggle{display:none}
-@media(max-width:768px){
-  .note-wrap .updnote{display:none}
-  .note-wrap.open .updnote{display:flex}
-  .note-toggle{display:flex;width:100%;align-items:center;gap:6px;background:#101a26;border:1px solid #2b3a50;
-    border-radius:8px;color:#a9b6c8;font-family:inherit;font-size:10.5px;font-weight:800;padding:7px 10px;cursor:pointer;text-align:left}
-  .note-toggle b{color:var(--gold);font-size:11px}
-  .note-toggle .ar{margin-left:auto;color:#64748b}
-  .note-wrap.open .updnote{margin-top:6px;margin-bottom:0}
-}
-/* 홈 화면 추가(PWA) 안내 */
-.appbanner{display:flex;align-items:center;gap:9px;background:linear-gradient(90deg,rgba(56,189,248,.10),rgba(17,24,39,.9));
-  border:1px solid rgba(56,189,248,.3);border-radius:9px;padding:8px 11px;margin-bottom:8px;flex-wrap:wrap}
-.appbanner[hidden]{display:none}
-.appbanner .ab-ic{font-size:16px;line-height:1}
-.appbanner .ab-tx{flex:1;min-width:150px;line-height:1.45}
-.appbanner .ab-tx b{display:block;font-size:11.5px;color:#e0f2fe;font-weight:900}
-.appbanner .ab-tx span{font-size:10.5px;color:#94a3b8}
-.appbanner button{font-family:inherit;font-size:10.5px;font-weight:800;border-radius:20px;cursor:pointer;padding:4px 10px;white-space:nowrap}
-.appbanner .ab-how{background:#0c4a6e;border:1px solid #0284c7;color:#e0f2fe}
-.appbanner .ab-how:hover{background:#075985}
-.appbanner .ab-x{background:transparent;border:1px solid #33465e;color:#8b98ab;padding:4px 8px}
-.appbanner .ab-x:hover{color:#cbd5e1;border-color:#4a6382}
-@media(max-width:768px){.appbanner{padding-right:54px}}
-.appsteps{background:#0d1a2b;border:1px dashed #2b4a68;border-radius:9px;padding:9px 12px;margin:-2px 0 8px;
-  font-size:11px;line-height:1.6;color:#b6c2d2}
-.appsteps[hidden]{display:none}
-.appsteps b{color:#7dd3fc}
-.appsteps ol{margin:4px 0 0 17px;padding:0}
-.appsteps li{margin-bottom:3px}
-/* 한눈에 보기 (시황 탭) */
-.ovgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
-.ovcard{background:#0f1725;border:1px solid #26313f;border-radius:9px;padding:9px 11px;min-width:0}
-.ov-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:#cbd5e1;margin-bottom:6px}
-.ov-h .ov-go{margin-left:auto;background:#16202f;border:1px solid var(--line2);color:#93c5fd;font-family:inherit;
-  font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:20px;cursor:pointer;white-space:nowrap}
-.ov-h .ov-go:hover{background:#1f2c3f;color:#fff}
-.ov-l{list-style:none;display:flex;flex-direction:column;gap:4px;margin:0;padding:0}
-.ov-l li{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:#b6c2d2;line-height:1.4;min-width:0}
-.ov-l li .rk{flex:0 0 auto;color:#475569;font-weight:900;font-size:10px}
-.ov-l li b{color:#eef3fa;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.ov-l li .v{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:760px){.ovgrid{grid-template-columns:1fr;gap:6px}.ov-l li{font-size:11px}}
-/* 시총대비 수급 강도 표 */
-.fundbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#0f1725;border-bottom:1px solid var(--line)}
-.fundbar .fl{font-size:10px;font-weight:800;color:#64748b;margin-right:1px}
-.fundbar input{width:150px;padding:5px 9px;background:#0b1220;color:var(--tx);border:1px solid var(--line2);
-  border-radius:6px;font-size:11.5px;outline:none;font-family:inherit}
-.fundbar input:focus{border-color:#3b82f6}
-.fundbar .fsp{margin-left:auto}
-.fchip{font-family:inherit;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:20px;border:1px solid var(--line2);
-  background:#16202f;color:var(--tx2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
-.fchip:hover{background:#1c2a3c;color:#e2e8f0}
-.fchip.on{background:#1d4ed8;border-color:#2563eb;color:#fff}
-.fchip i{font-style:normal;font-size:9.5px;font-weight:900;padding:1px 5px;border-radius:9px;background:rgba(148,163,184,.18);
-  color:#cbd5e1;min-width:15px;text-align:center;font-variant-numeric:tabular-nums}
-.fchip.on i{background:rgba(255,255,255,.24);color:#fff}
-.fundtbl{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums;min-width:740px}
-.fundtbl thead th{position:sticky;top:0;background:#151f2d;color:#9fb0c6;font-size:10.5px;font-weight:800;
-  padding:7px 8px;text-align:right;border-bottom:1px solid #26313f;white-space:nowrap}
-.fundtbl thead th.l{text-align:left}
-.fundtbl td{padding:6px 8px;border-bottom:1px solid #17202c;text-align:right;white-space:nowrap}
-.fundtbl td.l{text-align:left}
-.fundtbl tbody tr:hover{background:#16202f}
-.fundtbl .nm{font-weight:800;color:#eef3fa}
-.fundtbl .nm em{font-style:normal;font-size:9.5px;color:#64748b;margin-left:4px;font-weight:700}
-.fundtbl .cd{font-size:9.5px;color:#64748b;margin-left:5px;font-weight:700}
-.fbadge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:900;padding:2px 6px;
-  border-radius:20px;border:1px solid;white-space:nowrap}
-.fbadge.hot{color:#fecaca;background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.42)}
-.fbadge.strong{color:#fed7aa;background:rgba(249,115,22,.15);border-color:rgba(249,115,22,.4)}
-.fbadge.mid{color:#fde68a;background:rgba(234,179,8,.13);border-color:rgba(234,179,8,.34)}
-.fbadge.weak{color:#cbd5e1;background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.3)}
-.fbadge.out{color:#bfdbfe;background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.36)}
-.fbadge.na{color:#64748b;background:transparent;border-color:#334155}
-.minibar{position:relative;display:inline-block;width:44px;height:4px;border-radius:2px;background:#1b2532;
-  vertical-align:middle;margin-left:6px;overflow:hidden}
-.minibar span{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:2px}
-.minibar.neg span{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
-.smeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px 7px;font-size:10px;color:#8b98ab;font-weight:700}
-.smeta .mut{color:#64748b}
-.smeta .cftag{font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:5px;border:1px solid #334155;background:#16202f;color:#cbd5e1}
-.smeta .cftag.conf{color:#bbf7d0;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.12)}
-.smeta .cftag.rep{color:#bfdbfe;border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.12)}
-.smeta .cftag.none{color:#94a3b8;border-color:#3b4a60;background:#151f2d}
-.fundmore{display:flex;justify-content:center;padding:8px 10px;background:#0b1220;border-top:1px solid var(--line)}
-.fundmore button{font-family:inherit;font-size:11px;font-weight:800;padding:6px 15px;border-radius:20px;
-  border:1px solid var(--line2);background:#16202f;color:#cbd5e1;cursor:pointer}
-.fundmore button:hover{background:#1c2a3c;color:#fff}
-.fundmore[hidden]{display:none}
-#board,#radar,#dual,#surge,#flowstats,#news,#dogs,#scheduleBox{scroll-margin-top:112px}
-@media(max-width:768px){
-  #board,#radar,#dual,#surge,#flowstats,#news,#dogs,#scheduleBox{scroll-margin-top:12px}
-  .fundtbl{min-width:0}
-  .fundtbl .colm,.fundtbl .cp,.fundtbl .cf,.fundtbl .cs{display:none}
-  .fundtbl .nm em,.fundtbl .nm .cd{display:none}
-  .smeta{font-size:9.5px}
-}
-/* 증시 일정 탭 */
-.sched-wrap{background:var(--card);border:1px solid #26313f;border-radius:9px;padding:11px 13px}
-.sched-stamp{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#93c5fd;
-  background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.28);border-radius:20px;padding:2px 8px;margin-bottom:8px}
-.sched-wrap .ms-todo{font-size:11.5px;gap:7px}
-.sched-wrap .ms-todo li .tm{font-size:10px;padding:1px 6px}
-.sched-wrap .ms-hint{grid-column:auto;border-top:1px dashed #22314a;margin-top:10px;padding-top:8px;font-size:11px}
-.sched-note{font-size:10.5px;color:#7c8aa0;line-height:1.6;margin-top:9px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-5446199859929899">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5446199859929899" crossorigin="anonymous"></script>
@@ -777,35 +646,7 @@ footer b{color:#a9b8cb}
     </div>
   </div>
 
-  <!-- ================= TICKER ================= -->
-  <div class="ticker" id="ticker"></div>
-  <div class="basisline stale" id="basisLine"><span class="dot"></span><span>시세 기준 확인 중…</span></div>
-
-  <!-- ================= ALL-STOCK LIVE SEARCH (Worker /search) ================= -->
-  <div class="sall" id="searchAll" hidden>
-    <div class="sall-top">
-      <b>🔎 전체 종목 실시간 검색</b>
-      <span id="searchAllMeta">코스피 · 코스닥 · ETF 전체에서 찾습니다</span>
-      <span class="sp"></span>
-      <button class="x" id="searchAllClose" type="button">닫기 ✕</button>
-    </div>
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr>
-          <th class="l">종목</th><th>현재가</th><th>등락률</th><th class="hide-m">거래대금</th><th class="l hide-m">시장</th>
-        </tr></thead>
-        <tbody id="searchAllBody"><tr><td colspan="5" class="empty">검색어를 입력하면 전체 종목에서 찾습니다.</td></tr></tbody>
-      </table>
-    </div>
-    <div class="note">네이버 증권 종목 검색 + 실시간 시세(지연 0~20분) · 종목을 누르면 네이버 증권으로 이동합니다</div>
-  </div>
-
-  <!-- ================= 시장 전체 수급 (장중 5분 자동 갱신 · 폴백 data.js) ================= -->
-  <div class="flowcard" aria-label="시장 전체 수급 막대"><div id="flowLine"></div></div>
-
   <!-- ================= UPDATE NOTICE ================= -->
-  <div class="note-wrap" id="noteWrap">
-    <button type="button" class="note-toggle" id="noteToggle" aria-expanded="false"><b>ⓘ</b> 시세·데이터 기준 안내 <span class="ar" aria-hidden="true">▾</span></button>
   <div class="updnote">
     <span class="ic">ⓘ</span>
     <div class="tx">
@@ -814,56 +655,11 @@ footer b{color:#a9b8cb}
       정규장 전후에는 <b>넥스트레이드(NXT) 프리마켓 08:00~08:50 · 애프터마켓 15:40~20:00</b> 체결가를 반영하고, 그 시세를 쓰는 종목 이름 옆에 <b>NXT</b> 표시가 붙습니다.
       값 옆 ⓘ/칸에 마우스를 올리면 그 값의 <b>기준 시각</b>이 나옵니다.
       <b>실시간 시장 속보</b>는 네이버 금융 주요뉴스에서 5분마다 자동으로 받아오고, 검색창에 종목명을 입력하면 <b>코스피·코스닥·ETF 전체</b>에서 찾아 실시간 시세와 함께 보여 줍니다.
-      <i>단, <b>종목별 외인·기관 수급</b>은 <b>쌍끌이 TOP10이 2026-11-27(금) 정규장 마감 확정 기준</b>(급등 카드 수급은 11-27 확정치), <b>테마 해설·시세와 AI 뉴스·증권사 목표주가 레이더</b>는 <b>2026-11-27(금) 15:50 장 마감 갱신</b>(국내 시세·테마·급등은 11/27 정규장 마감, 미국 지수·금리·VIX는 11/27 미장 마감·블랙프라이데이 반장)으로 정기 업데이트됩니다. 상단 <b>시장 전체 수급 막대</b>(코스피·코스닥 외국인·기관·개인)는 장중 <b>5분마다 자동 갱신</b>되는 집계이며(라벨에 기준 시각 표시), 개장 전·수급 서버 오류 시에는 아래 기준치를 그대로 표시합니다. 정적 데이터·뉴스 카드의 종목 가격은 <b>11/27 정규장 마감 시세</b>이고, 실시간 보드의 등락률은 <b>현재 시세(지연 0~20분, 15:40 이후 NXT 애프터마켓 체결 포함)</b>라 두 값이 다를 수 있습니다. 거래소 지연 시세라 장중·마감 후 값이 실제 체결가와 다를 수 있으니 “왜 올랐는지 · 어디로 수급이 몰리는지” 방향성 참고용으로 봐 주세요.</i>
-    </div>
-  </div>
-  </div>
-
-  <!-- ================= 홈 화면 추가(PWA) 안내 ================= -->
-  <div class="appbanner" id="appBanner" hidden>
-    <span class="ab-ic" aria-hidden="true">📱</span>
-    <div class="ab-tx">
-      <b>홈 화면에 추가해 앱처럼 쓰기</b>
-      <span>주소창 없이 전체 화면으로 열립니다 · 앱스토어 설치 없이 무료</span>
-    </div>
-    <button type="button" class="ab-how" id="appHow">방법 보기</button>
-    <button type="button" class="ab-x" id="appClose" aria-label="안내 닫기">✕</button>
-  </div>
-  <div class="appsteps" id="appSteps" hidden>
-    <b>📱 홈 화면 추가 방법</b>
-    <ol>
-      <li><b>안드로이드(크롬)</b> — 오른쪽 위 ⋮ 메뉴 → <b>‘홈 화면에 추가’</b> → ‘추가’</li>
-      <li><b>아이폰(사파리)</b> — 아래 <b>공유</b> 버튼 → <b>‘홈 화면에 추가’</b> → ‘추가’</li>
-      <li><b>PC(크롬·엣지)</b> — 주소창 오른쪽 설치 아이콘 또는 ⋮ 메뉴 → <b>‘앱 설치’</b></li>
-    </ol>
-  </div>
-
-  <!-- ================= 화면 탭 (시황카세형) ================= -->
-  <nav class="tabbar" id="tabbar" role="tablist" aria-label="버핏카세 화면 전환">
-    <button type="button" class="tb on" role="tab" aria-selected="true" aria-controls="tab-summary" data-tab="summary"><i aria-hidden="true">📌</i>시황 <em>핵심 요약</em></button>
-    <button type="button" class="tb" role="tab" aria-selected="false" aria-controls="tab-themes" data-tab="themes"><i aria-hidden="true">📊</i>테마 <em>전광판</em></button>
-    <button type="button" class="tb" role="tab" aria-selected="false" aria-controls="tab-flow" data-tab="flow"><i aria-hidden="true">🔥</i>수급 <em>시총대비·급등</em></button>
-    <button type="button" class="tb" role="tab" aria-selected="false" aria-controls="tab-radar" data-tab="radar"><i aria-hidden="true">🎯</i>레이더 <em>목표가</em></button>
-    <button type="button" class="tb" role="tab" aria-selected="false" aria-controls="tab-news" data-tab="news"><i aria-hidden="true">📰</i>뉴스 <em>속보·AI</em></button>
-    <button type="button" class="tb" role="tab" aria-selected="false" aria-controls="tab-calendar" data-tab="calendar"><i aria-hidden="true">🗓️</i>일정 <em>증시 캘린더</em></button>
-    <button type="button" class="tb" role="tab" aria-selected="false" aria-controls="tab-pets" data-tab="pets"><i aria-hidden="true">🐶</i>동행 <em>유기동물</em></button>
-  </nav>
-
-  <!-- ================= AD BANNER 1 (TOP) ================= -->
-  <div class="ad-banner top-ad">
-    <div class="ad-tag">SPONSORED · 공식 파트너십 &amp; 구글 애드센스 디스플레이 배너 구좌</div>
-    <div class="ad-body">
-      <div class="ad-info">
-        <span class="ad-badge">PARTNER</span>
-        <b>월억버핏 프리미엄 금융·증권 브랜드 공식 스폰서십</b>
-        <span class="ad-desc">전업투자자 타깃 1일 수천 회 상시 노출 구좌 · 애드센스 자동 반응형 광고 규격 호환</span>
-      </div>
-      <a class="ad-btn" href="about.html#contact">배너 제휴 문의 →</a>
+      <i>단, <b>종목별 외인·기관 수급</b>은 <b>쌍끌이 TOP10이 2026-11-27(금) 정규장 마감 확정 기준</b>(급등 카드 수급은 11-27 확정치), <b>테마 해설·시세와 AI 뉴스·증권사 목표주가 레이더</b>는 <b id="updNewsStamp">2026-11-27(금) 15:50 장 마감 갱신</b><span id="updDataPeriod">(국내 시세·테마·급등은 11/27 정규장 마감, 미국 지수·금리·VIX는 11/27 미장 마감·블랙프라이데이 반장)</span>으로 정기 업데이트됩니다. 상단 <b>시장 전체 수급 막대</b>(코스피·코스닥 외국인·기관·개인)는 장중 <b>5분마다 자동 갱신</b>되는 집계이며(라벨에 기준 시각 표시), 개장 전·수급 서버 오류 시에는 아래 기준치를 그대로 표시합니다. 정적 데이터·뉴스 카드의 종목 가격은 <b>11/27 정규장 마감 시세</b>이고, 실시간 보드의 등락률은 <b>현재 시세(지연 0~20분, 15:40 이후 NXT 애프터마켓 체결 포함)</b>라 두 값이 다를 수 있습니다. 거래소 지연 시세라 장중·마감 후 값이 실제 체결가와 다를 수 있으니 “왜 올랐는지 · 어디로 수급이 몰리는지” 방향성 참고용으로 봐 주세요.</i>
+      <div id="flowLine" style="margin-top:7px;font-size:11.5px;line-height:1.6;color:#94a3b8"></div>
     </div>
   </div>
 
-  <main id="tabmain">
-    <div class="tabpanel on" data-panel="summary" id="tab-summary" role="tabpanel">
   <!-- ================= MARKET SUMMARY (오늘 시장 핵심 요약) ================= -->
   <section class="mkt-summary" id="mktSummary" aria-labelledby="msTitle">
     <div class="ms-head">
@@ -894,7 +690,7 @@ footer b{color:#a9b8cb}
         </div>
         <p class="ms-note">11/27 코스피는 <b>증안펀드 가동 기대</b>와 반도체 반등에 <b>4.34%(+204.47p)</b> 오른 <b>4,915.68</b>, 코스닥은 장중 <b>매수 사이드카</b>가 발동된 가운데 <b>8.13%(+53.28p)</b> 급등한 <b>708.99</b>로 마감했습니다. 외국인은 코스피 <b>+1조1,260억</b>(9/7 이후 첫 1조원대 순매수)·코스닥 <b>+3,030억</b>, 기관은 코스닥 <b>+5,868억</b>을 샀고 개인은 코스피에서 <b>-1조7,735억</b>을 팔았습니다. <b>SK하이닉스 111만원(+5.41%)·삼성전자 17만9,100원(+4.55%)·삼성전기 +4.72%</b> 반도체와 <b>레인보우로보틱스 +13.70%</b>·클로봇 상한가 등 로봇, 2차전지·증권이 지수를 끌었습니다. 거래대금은 코스피 <b>12.86조</b>·코스닥 <b>6.42조</b>입니다.</p>
       </article>
-      <article class="ms-card">
+      <article class="ms-card" id="msSchedule">
         <div class="ms-ct">🗓️ 오늘(11/30) 일정과 대응</div>
         <ul class="ms-todo">
           <li><span class="tm">오늘(11/30 월)</span><span><b>금융권 시장안정 긴급점검회의</b>(이억원 금융위원장 주재 · 5대 금융지주 회장·산은 회장·금융협회장) — 증안펀드 증액 규모와 집행 시점 윤곽</span></li>
@@ -909,23 +705,53 @@ footer b{color:#a9b8cb}
     </div>
   </section>
 
-      <div class="ovgrid" id="ovGrid">
-        <div class="ovcard">
-          <div class="ov-h"><span>💹 시총대비 수급 TOP3</span><button type="button" class="ov-go" data-go="flow">수급 탭 →</button></div>
-          <ol class="ov-l" id="ovFund"></ol>
-        </div>
-        <div class="ovcard">
-          <div class="ov-h"><span>🤝 외인·기관 쌍끌이 TOP3</span><button type="button" class="ov-go" data-go="flow">보기 →</button></div>
-          <ol class="ov-l" id="ovDual"></ol>
-        </div>
-        <div class="ovcard">
-          <div class="ov-h"><span>🚀 급등 TOP3</span><button type="button" class="ov-go" data-go="flow">보기 →</button></div>
-          <ol class="ov-l" id="ovSurge"></ol>
-        </div>
-      </div>
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" id="ticker"></div>
+  <div class="basisline stale" id="basisLine"><span class="dot"></span><span>시세 기준 확인 중…</span></div>
 
+  <!-- ================= ALL-STOCK LIVE SEARCH (Worker /search) ================= -->
+  <div class="sall" id="searchAll" hidden>
+    <div class="sall-top">
+      <b>🔎 전체 종목 실시간 검색</b>
+      <span id="searchAllMeta">코스피 · 코스닥 · ETF 전체에서 찾습니다</span>
+      <span class="sp"></span>
+      <button class="x" id="searchAllClose" type="button">닫기 ✕</button>
     </div>
-    <div class="tabpanel" data-panel="themes" id="tab-themes" role="tabpanel">
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th class="l">종목</th><th>현재가</th><th>등락률</th><th class="hide-m">거래대금</th><th class="l hide-m">시장</th>
+        </tr></thead>
+        <tbody id="searchAllBody"><tr><td colspan="5" class="empty">검색어를 입력하면 전체 종목에서 찾습니다.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="note">네이버 증권 종목 검색 + 실시간 시세(지연 0~20분) · 종목을 누르면 네이버 증권으로 이동합니다</div>
+  </div>
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav">
+    <a href="#board">📊 69테마 전광판</a>
+    <a href="#radar">🎯 증권사 목표가 레이더</a>
+    <a href="#liveNews">📰 실시간 속보</a>
+    <a href="#news">🤖 AI 뉴스·감성</a>
+    <a href="#dual">🤝 외인·기관 쌍끌이</a>
+    <a href="#surge">🚀 오늘의 급등</a>
+    <a href="#dogs">🐶 동행 레이더</a>
+  </nav>
+
+  <!-- ================= AD BANNER 1 (TOP) ================= -->
+  <div class="ad-banner top-ad">
+    <div class="ad-tag">SPONSORED · 공식 파트너십 &amp; 배너 광고 문의</div>
+    <div class="ad-body">
+      <div class="ad-info">
+        <span class="ad-badge">PARTNER</span>
+        <b>월억버핏 프리미엄 금융·증권 브랜드 공식 스폰서십</b>
+        <span class="ad-desc">전업투자자 타깃 상시 노출 구좌 · 배너·텍스트·콘텐츠 제휴 제안</span>
+      </div>
+      <a class="ad-btn" href="about.html#contact">배너 제휴 문의 →</a>
+    </div>
+  </div>
+
   <!-- ================= BOARD ================= -->
   <section id="board">
     <div class="sec-head">
@@ -948,87 +774,6 @@ footer b{color:#a9b8cb}
     <div class="board" id="grid"></div>
   </section>
 
-    </div>
-    <div class="tabpanel" data-panel="flow" id="tab-flow" role="tabpanel">
-  <!-- ================= 시총대비 수급 강도 ================= -->
-  <section id="flowstats">
-    <div class="sec-head">
-      <h2>💹 시총대비 수급 강도 <span class="tag">(외인+기관) 순매수 ÷ 시가총액</span></h2>
-      <p>같은 금액이라도 시가총액이 작을수록 수급 영향이 큽니다 — 순매수 금액을 시총으로 나눠 <b>수급 강도</b>를 봅니다 · 시총·수급이 확인되지 않는 종목은 <b>-</b></p>
-    </div>
-    <div class="panel">
-      <div class="fundbar" id="fundFilters" role="group" aria-label="수급 필터">
-        <span class="fl">필터</span>
-        <button type="button" class="fchip on" data-f="all" aria-pressed="true">전체 <i>0</i></button>
-        <button type="button" class="fchip" data-f="both" aria-pressed="false" title="외국인·기관이 같은 날 함께 순매수한 종목">외인·기관 동반 <i>0</i></button>
-        <button type="button" class="fchip" data-f="strong" aria-pressed="false" title="시총대비 0.5% 이상 순매수">시총대비 0.5%+ <i>0</i></button>
-        <button type="button" class="fchip" data-f="out" aria-pressed="false" title="외인·기관 합산 순매도">순매도 <i>0</i></button>
-        <input id="fundSearch" type="search" placeholder="🔍 종목·코드·테마" aria-label="수급 종목 검색">
-        <span class="fsp"></span>
-        <span class="fl">정렬</span>
-        <span id="fundSorts" role="group" aria-label="수급 정렬" style="display:flex;gap:4px;flex-wrap:wrap">
-          <button type="button" class="fchip on" data-s="ratio" aria-pressed="true">시총대비 ↓</button>
-          <button type="button" class="fchip" data-s="f" aria-pressed="false">외인 ↓</button>
-          <button type="button" class="fchip" data-s="o" aria-pressed="false">기관 ↓</button>
-          <button type="button" class="fchip" data-s="pct" aria-pressed="false">등락률 ↓</button>
-        </span>
-        <span class="fl" id="fundCount"></span>
-      </div>
-      <div class="scroll">
-        <table class="fundtbl">
-          <thead><tr>
-            <th class="l">종목</th><th class="cp">현재가</th><th>등락률</th><th class="colm">시총</th>
-            <th class="cf">외인</th><th class="colm">기관</th><th class="cs">합산</th><th>시총대비</th><th>강도</th>
-          </tr></thead>
-          <tbody id="fundRows"><tr><td colspan="9" class="empty">불러오는 중…</td></tr></tbody>
-        </table>
-      </div>
-      <div class="fundmore" id="fundMore" hidden><button type="button">더 보기</button></div>
-      <div style="padding:7px 11px;font-size:10px;color:#64748b;border-top:1px solid #17202c;line-height:1.6">
-        · 시총대비 = (외국인 순매수 + 기관 순매수) ÷ 시가총액 × 100, 모두 억원 기준 · <b>강도</b> = 1%↑ 🔥강 · 0.5%↑ 강 · 0.2%↑ 보통 · 0%↑ 약 · 순매도는 ‘이탈’
-        · 수급은 <b>2026-11-27(금) 정규장 마감 확정</b>(당일 전수 집계는 익일 공개), 시총·가격은 정기 갱신 시점 값입니다. 집계가 없는 신규상장·소형주는 <b>-</b>로 표시합니다.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= DUAL ================= -->
-  <section id="dual">
-    <div class="sec-head">
-      <h2>🤝 외인·기관 쌍끌이 순매수 TOP10 <span class="tag" id="dualTag">2026-11-27 마감 확정</span></h2>
-      <p id="dualBasis">2026-11-27(금) 정규장 마감 확정 — 외국인·기관이 동시에 순매수한 종목 중 합산 순매수 <b>상위 10종목</b>(코스피·코스닥 시총 상위 각 200종목·400종목 유니버스) · 막대 = 순매수 금액(억원) · 수급은 11-27 정규장 마감 확정(익일 공개), 카드 가격은 11-27 장 마감 기준</p>
-      <p class="duallegend"><span class="lg"><i style="background:linear-gradient(90deg,#ef4444,#fb7185)"></i>외인 순매수</span><span class="lg"><i style="background:linear-gradient(90deg,#10b981,#34d399)"></i>기관 순매수</span><span class="lg"><i style="background:linear-gradient(90deg,#3b82f6,#60a5fa)"></i>순매도(파랑은 매도일 때만)</span></p>
-      <p id="dualStory" style="margin-top:3px;font-size:11px;color:#94a3b8">유니버스 400종목 가운데 외국인·기관이 함께 담은 종목은 129개였고, 그중 합산 순매수 상위 10종목입니다. 삼성전자에 외인 +4,586억·기관 +889억이 함께 들어와 1위였고, 삼성SDI·주성엔지니어링·삼성전기·에코프로·레인보우로보틱스 등 반도체·2차전지·로봇 쪽에 동반 매수가 붙었습니다.</p>
-    </div>
-    <div class="dualgrid" id="dualGrid"></div>
-  </section>
-
-  <!-- ================= SURGE ================= -->
-  <section id="surge">
-    <div class="sec-head">
-      <h2>🚀 오늘의 급등 &amp; 왜 오르나요? <span class="tag" id="surgeCount">32종목</span></h2>
-      <p>11-27 <b>정규장 마감(15:30)</b> 등락률 +8% 이상 · 거래대금 100억 이상(상한가 포함) · 외인·기관 수급은 <b>11-27 정규장 마감 확정</b>(집계 없는 신규상장·소형주는 0억, 시총대비 <b>-</b>) · 카드 아래 <b>💡 한 줄 = 그날 실제 상승 사유</b>(보도·공시·리포트 확인) · 사유 근거로 걸러 보고 마우스를 올리면 근거·최근 보도가 나옵니다</p>
-    </div>
-    <div class="panel" style="margin-bottom:9px">
-      <div class="fundbar" id="surgeFilters" role="group" aria-label="급등 사유 필터" style="border-bottom:0">
-        <span class="fl">사유</span>
-        <button type="button" class="fchip on" data-f="all" aria-pressed="true" title="사유 구분 없이 전체 급등 종목">전체 <i>0</i></button>
-        <button type="button" class="fchip" data-f="conf" aria-pressed="false" title="보도·공시로 상승 사유가 확인된 종목">보도·공시 확인 <i>0</i></button>
-        <button type="button" class="fchip" data-f="rep" aria-pressed="false" title="증권사 리포트·테마 동반으로 오른 종목">리포트·테마 <i>0</i></button>
-        <button type="button" class="fchip" data-f="none" aria-pressed="false" title="당일 신규 재료가 확인되지 않은 종목">재료 미확인 <i>0</i></button>
-        <span class="fsp"></span>
-        <span class="fl">정렬</span>
-        <span id="surgeSorts" role="group" aria-label="급등 정렬" style="display:flex;gap:4px;flex-wrap:wrap">
-          <button type="button" class="fchip on" data-s="pct" aria-pressed="true">등락률 ↓</button>
-          <button type="button" class="fchip" data-s="val" aria-pressed="false">거래대금 ↓</button>
-          <button type="button" class="fchip" data-s="ratio" aria-pressed="false">시총대비 ↓</button>
-        </span>
-      </div>
-    </div>
-    <div class="board" id="surgeGrid"></div>
-  </section>
-
-    </div>
-    <div class="tabpanel" data-panel="radar" id="tab-radar" role="tabpanel">
   <!-- ================= RADAR ================= -->
   <section id="radar">
     <div class="sec-head">
@@ -1074,8 +819,6 @@ footer b{color:#a9b8cb}
     </div>
   </section>
 
-    </div>
-    <div class="tabpanel" data-panel="news" id="tab-news" role="tabpanel">
   <!-- ================= LIVE NEWS (Worker /news) ================= -->
   <section id="liveNews">
     <div class="sec-head">
@@ -1097,7 +840,7 @@ footer b{color:#a9b8cb}
   <section id="news">
     <div class="sec-head">
       <h2>🤖 AI 뉴스 &amp; 감성 태깅 <span class="tag">퀀티랩 벤치마크</span></h2>
-      <p>3줄 요약 · 시장 영향도 배지 · 감성 필터(최신순 / 긍정 / 부정 / 중립) · 관련 수혜주 태그(누르면 전광판에서 바로 검색)</p>
+      <p>3줄 요약 · 시장 영향도 배지 · 감성 필터(최신순 / 긍정 / 부정 / 중립) · 관련 수혜주 태그(누르면 전광판에서 바로 검색) <span class="nfnote">· AI 감성 태깅 기준 <b id="newsStamp">2026-11-27(금) 15:50 갱신</b></span></p>
     </div>
     <div class="nfilter" id="newsFilter" role="group" aria-label="AI 뉴스 감성 필터">
       <button type="button" class="nfchip on" data-sent="all" aria-pressed="true" title="감성 구분 없이 전체 기사를 최신 발행순으로">최신순(전체) <i>0</i></button>
@@ -1116,30 +859,32 @@ footer b{color:#a9b8cb}
       <div class="ad-info">
         <span class="ad-badge">NOTICE</span>
         <b>실전 매매 증권 앱 · HTS 트레이딩 도구 제휴 배너 영역</b>
-        <span class="ad-desc">구글 애드센스 인피드 반응형 광고(In-feed Ad) 탑재 최적화 슬롯</span>
+        <span class="ad-desc">증권 앱·HTS 도구 제휴 배너 영역 · 노출·기간 협의</span>
       </div>
       <a class="ad-btn" href="about.html#contact">광고 안내 →</a>
     </div>
   </div>
 
-    </div>
-    <div class="tabpanel" data-panel="calendar" id="tab-calendar" role="tabpanel">
-  <!-- ================= 증시 일정 ================= -->
-  <div id="scheduleBox">
+  <!-- ================= DUAL ================= -->
+  <section id="dual">
     <div class="sec-head">
-      <h2>🗓️ 증시 일정 <span class="tag">오늘·이번 주</span></h2>
-      <p>‘오늘 시장 핵심 요약’ 카드의 일정·대응을 한 화면에 모았습니다 · 시황판 정기 갱신과 자동으로 맞춰집니다</p>
+      <h2>🤝 외인·기관 쌍끌이 순매수 TOP10 <span class="tag" id="dualTag">2026-11-27 마감 확정</span></h2>
+      <p id="dualBasis">2026-11-27(금) 정규장 마감 확정 — 외국인·기관이 동시에 순매수한 종목 중 합산 순매수 <b>상위 10종목</b>(코스피·코스닥 시총 상위 각 200종목·400종목 유니버스) · 막대 = 순매수 금액(억원) · 수급은 11-27 정규장 마감 확정(익일 공개), 카드 가격은 11-27 장 마감 기준</p>
+      <p class="duallegend"><span class="lg"><i style="background:linear-gradient(90deg,#ef4444,#fb7185)"></i>외인 순매수</span><span class="lg"><i style="background:linear-gradient(90deg,#10b981,#34d399)"></i>기관 순매수</span><span class="lg"><i style="background:linear-gradient(90deg,#3b82f6,#60a5fa)"></i>순매도(파랑은 매도일 때만)</span></p>
+      <p id="dualStory" style="margin-top:3px;font-size:11px;color:#94a3b8">유니버스 400종목 가운데 외국인·기관이 함께 담은 종목은 129개였고, 그중 합산 순매수 상위 10종목입니다. 삼성전자에 외인 +4,586억·기관 +889억이 함께 들어와 1위였고, 삼성SDI·주성엔지니어링·삼성전기·에코프로·레인보우로보틱스 등 반도체·2차전지·로봇 쪽에 동반 매수가 붙었습니다.</p>
     </div>
-    <div class="sched-wrap">
-      <span class="sched-stamp" id="schedStamp">기준일 확인 중</span>
-      <ul class="ms-todo" id="schedList"></ul>
-      <div class="ms-hint" id="schedHint" hidden></div>
-      <p class="sched-note">· 공시·보도로 확인된 일정만 싣고, 확인되지 않은 일정은 넣지 않습니다.<br>· 시각은 한국시간(KST) 기준이며 미국 지표는 발표일 다음 날 새벽인 경우가 많습니다.</p>
-    </div>
-  </div>
+    <div class="dualgrid" id="dualGrid"></div>
+  </section>
 
+  <!-- ================= SURGE ================= -->
+  <section id="surge">
+    <div class="sec-head">
+      <h2>🚀 오늘의 급등 &amp; 왜 오르나요?</h2>
+      <p>11-27 <b>정규장 마감(15:30)</b> 등락률 +8% 이상 &amp; 거래대금 100억 이상(상한가 종목 포함) · 외인·기관 수급은 11-27 정규장 마감 확정 기준(집계 없는 신규상장·소형주는 0억) · 카드 아래 <b>💡 한 줄 = 그날 실제 상승 사유</b>(보도·공시·리포트 확인, 확인되지 않은 종목은 '재료 미확인'으로 표기) · 마우스를 올리면 사유·근거와 최근 보도</p>
     </div>
-    <div class="tabpanel" data-panel="pets" id="tab-pets" role="tabpanel">
+    <div class="board" id="surgeGrid"></div>
+  </section>
+
   <!-- ================= DOGS ================= -->
   <section id="dogs">
     <div class="sec-head">
@@ -1175,9 +920,6 @@ footer b{color:#a9b8cb}
       </div>
     </div>
   </section>
-
-    </div>
-  </main>
 
   <!-- ================= BUSINESS & SPONSORSHIP ================= -->
   <section class="biz-center">
@@ -1238,7 +980,7 @@ footer b{color:#a9b8cb}
   <footer>
     <div class="vcount" id="vcount"><span aria-hidden="true">👀</span> 오늘 <b id="vcToday">–</b> <span class="vcsep">·</span> 누적 <b id="vcTotal">–</b></div>
     <b>전업투자자 월억버핏의 실전 트레이딩 연구소 @chatstrange9</b> · 15년 직장근무를 마무리하고 월백·월천·월억에 도전하는 사람<br>
-    지수·국내 종목 시세: 네이버 금융 실시간(지연 0~20분) · 미국 10년물·나스닥 야간선물: 야후 파이낸스 · 실시간 속보: 네이버 금융 주요뉴스 · AI 뉴스·증권사 리포트·테마 시세·급등: 2026-11-27(금) 15:50 장 마감 갱신(국내 11/27 정규장 마감 · 미장 11/25 마감·26일 추수감사절 휴장·27일 블랙프라이데이 조기 폐장) · 종목별 외인·기관 수급: 2026-11-27(금) 정규장 마감 확정 · 쌍끌이 TOP10: 2026-11-27(금) 정규장 마감 확정 · 시장 전체 수급(코스피·코스닥 막대): 네이버 금융 5분 자동 갱신(개장 전·오류 시 확정치 폴백)<br>
+    지수·국내 종목 시세: 네이버 금융 실시간(지연 0~20분) · 미국 10년물·나스닥 야간선물: 야후 파이낸스 · 실시간 속보: 네이버 금융 주요뉴스 · AI 뉴스·증권사 리포트·테마 시세·급등: <span id="ftNewsStamp">2026-11-27(금) 15:50 장 마감 갱신(국내 11/27 정규장 마감)</span> · 종목별 외인·기관 수급: 2026-11-27(금) 정규장 마감 확정 · 쌍끌이 TOP10: 네이버 금융 공개 수급 자동 수집 · 시장 전체 수급(코스피·코스닥 막대): 네이버 금융 5분 자동 갱신(개장 전·오류 시 확정치 폴백)<br>
     본 페이지는 투자 참고용 데이터 전광판이며 투자 권유가 아닙니다. 모든 투자의 판단과 책임은 투자자 본인에게 있습니다.<br>
     제휴·광고 문의: ribelo1311@naver.com
     <div class="flinks">
@@ -1249,6 +991,17 @@ footer b{color:#a9b8cb}
     </div>
   </footer>
 </div>
+
+<!-- 하단 고정 7버튼 바로가기 (원페이지 스크롤 점프) -->
+<nav class="jumpbar" id="jumpBar" aria-label="화면 바로가기">
+  <button type="button" data-go="mktSummary" class="on" aria-current="true" aria-label="오늘 시장 핵심 요약"><em aria-hidden="true">📌</em><span>시황</span></button>
+  <button type="button" data-go="board" aria-label="테마 전광판"><em aria-hidden="true">📊</em><span>테마</span></button>
+  <button type="button" data-go="dual" aria-label="수급 · 쌍끌이"><em aria-hidden="true">🔥</em><span>수급</span></button>
+  <button type="button" data-go="radar" aria-label="목표가 레이더"><em aria-hidden="true">🎯</em><span>레이더</span></button>
+  <button type="button" data-go="news" aria-label="AI 뉴스"><em aria-hidden="true">📰</em><span>뉴스</span></button>
+  <button type="button" data-go="msSchedule" aria-label="증시 일정"><em aria-hidden="true">📅</em><span>일정</span></button>
+  <button type="button" data-go="dogs" aria-label="유기동물 동뱅"><em aria-hidden="true">🐶</em><span>동행</span></button>
+</nav>
 
 <!-- TOOLTIP -->
 <div id="tip"></div>
@@ -1276,17 +1029,6 @@ footer b{color:#a9b8cb}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- 모바일 하단 고정 탭 바 -->
-<div class="mtabbar" id="mtabbar" role="tablist" aria-label="화면 전환 (모바일)">
-  <button type="button" class="tb on" role="tab" aria-selected="true" data-tab="summary" aria-label="시황 요약"><i aria-hidden="true">📌</i>시황</button>
-  <button type="button" class="tb" role="tab" aria-selected="false" data-tab="themes" aria-label="테마 전광판"><i aria-hidden="true">📊</i>테마</button>
-  <button type="button" class="tb" role="tab" aria-selected="false" data-tab="flow" aria-label="수급과 급등"><i aria-hidden="true">🔥</i>수급</button>
-  <button type="button" class="tb" role="tab" aria-selected="false" data-tab="radar" aria-label="목표가 레이더"><i aria-hidden="true">🎯</i>레이더</button>
-  <button type="button" class="tb" role="tab" aria-selected="false" data-tab="news" aria-label="속보와 AI 뉴스"><i aria-hidden="true">📰</i>뉴스</button>
-  <button type="button" class="tb" role="tab" aria-selected="false" data-tab="calendar" aria-label="증시 일정"><i aria-hidden="true">🗓️</i>일정</button>
-  <button type="button" class="tb" role="tab" aria-selected="false" data-tab="pets" aria-label="유기동물 동행"><i aria-hidden="true">🐶</i>동행</button>
-</div>
-
 <script src="data.js"></script>
 <script>
 (function(){
@@ -1294,7 +1036,7 @@ footer b{color:#a9b8cb}
   const $ = s => document.querySelector(s);
   const el = (t, c, h) => { const e = document.createElement(t); if(c) e.className = c; if(h!==undefined) e.innerHTML = h; return e; };
   const won = n => n==null ? '-' : Math.round(n).toLocaleString('ko-KR');
-  const pctTxt = n => (n>0?'+':'') + n.toFixed(2) + '%';
+  const pctTxt = n => (n==null || !isFinite(n)) ? '—' : ((n>0?'+':'') + n.toFixed(2) + '%');
   const cls = n => n>0?'up':(n<0?'dn':'flat');
   const amt = n => n>=10000 ? (n/10000).toFixed(1)+'조' : Math.round(n).toLocaleString('ko-KR');
   const tmap = {}; (D.themes||[]).forEach(t => t.rows.forEach(r => { tmap[r.c] = tmap[r.c] || []; tmap[r.c].push(t.name); }));
@@ -1482,9 +1224,7 @@ footer b{color:#a9b8cb}
      모두 같은 syncView()로 문구·상태를 맞추기 때문에 검색·5분 갱신 뒤에도 어긋나지 않는다. */
   function boardScrollTop(){
     const b = document.getElementById('board');
-    if (!b) return;
-    showTab('themes', { noScroll:true });   /* 다른 탭에서 검색·테마 이동해도 전광판을 먼저 연다 */
-    b.scrollIntoView({behavior:'smooth', block:'start'});
+    if (b) b.scrollIntoView({behavior:'smooth', block:'start'});
   }
   function setSlim(next, scroll){
     slim = !!next;
@@ -1644,7 +1384,7 @@ footer b{color:#a9b8cb}
 
   /* ---------- 검색 (테마·종목) ---------- */
   search.addEventListener('input', buildBoard);
-  function jumpSearch(q){ search.value = q; buildBoard(); showTab('themes', { noScroll:true }); document.getElementById('board').scrollIntoView({behavior:'smooth'}); }
+  function jumpSearch(q){ search.value = q; buildBoard(); document.getElementById('board').scrollIntoView({behavior:'smooth'}); }
 
   /* ---------- 전체 종목 실시간 검색 (Worker /search) ---------- */
   const sall = $('#searchAll');
@@ -2043,9 +1783,7 @@ footer b{color:#a9b8cb}
         <div class="bar"><span class="k">외인</span><span class="track"><span class="fill" style="width:${Math.min(100,Math.abs(d.fv)/maxTot*100)}%;background:${dualFill(d.fv,'f')}"></span></span><span class="v">${dualVal(d.fv)}억</span></div>
         <div class="bar"><span class="k">기관</span><span class="track"><span class="fill" style="width:${Math.min(100,Math.abs(d.ov)/maxTot*100)}%;background:${dualFill(d.ov,'o')}"></span></span><span class="v">${dualVal(d.ov)}억</span></div>
       </div>
-      <div style="margin-top:6px;font-size:10px;color:#64748b;display:flex;gap:6px;align-items:center;flex-wrap:wrap">합산 순매수 <b style="color:#fde68a">${d.tot}억</b>${
-        (function(){ const f = FUND_BY_CODE[d.c]; const r = (f && f.ratio != null) ? f.ratio : null; const st = fundStrength(r);
-          return `<span class="fbadge ${st.cls}" title="시총대비 = (외인+기관) 합산 순매수 ÷ 시가총액">시총대비 ${r==null?'-':r.toFixed(2)+'%'}</span>`; })()}</div>`;
+      <div style="margin-top:6px;font-size:10px;color:#64748b">합산 순매수 <b style="color:#fde68a">${d.tot}억</b></div>`;
       dg.appendChild(box);
       box._d = d;
     });
@@ -2056,219 +1794,32 @@ footer b{color:#a9b8cb}
       basis.innerHTML = `${meta.asOf} — 외국인·기관이 동시에 순매수한 종목 중 합산 순매수 <b>상위 ${rows.length}종목</b>(시총 상위 ${meta.universe || 400}종목 유니버스) · 막대 = 순매수 금액(억원) · 무료 자동 수집(${meta.collectedAt || ''})이 화면 값에 우선 적용됩니다`;
     }
   }
-  /* ---------- 시총대비 수급 강도 (data.js 시가총액·외인·기관 순매수) ---------- */
-  const FUND_MAP = new Map();
-  (D.themes || []).forEach(t => (t.rows || []).forEach(r => {
-    const cur = FUND_MAP.get(r.c);
-    if (!cur) {
-      FUND_MAP.set(r.c, {
-        n: r.n, c: r.c,
-        p: (r.p == null ? null : r.p), pct: (r.pct == null ? null : r.pct),
-        v: (typeof r.v === 'number' ? r.v : null),
-        f: (typeof r.f === 'number' ? r.f : null),
-        o: (typeof r.o === 'number' ? r.o : null),
-        cap: (typeof r.cap === 'number' && r.cap > 0 ? r.cap : null),
-        th: r.th || 0, themes: [t.name]
-      });
-    } else if (cur.themes.indexOf(t.name) < 0) cur.themes.push(t.name);
-  }));
-  const FUND = [];
-  FUND_MAP.forEach(x => {
-    const sum = (x.f != null || x.o != null) ? ((x.f || 0) + (x.o || 0)) : null;
-    const ratio = (x.cap != null && sum != null) ? (sum / x.cap * 100) : null;
-    FUND.push(Object.assign({}, x, { sum: sum, ratio: ratio }));
-  });
-  const FUND_BY_CODE = {};
-  FUND.forEach(x => { FUND_BY_CODE[x.c] = x; });
-  function fundStrength(r){
-    if (r == null) return { cls: 'na', label: '-' };
-    if (r >= 1) return { cls: 'hot', label: '🔥 강' };
-    if (r >= 0.5) return { cls: 'strong', label: '강' };
-    if (r >= 0.2) return { cls: 'mid', label: '보통' };
-    if (r > 0) return { cls: 'weak', label: '약' };
-    if (r < 0) return { cls: 'out', label: '이탈' };
-    return { cls: 'na', label: '-' };
-  }
-  const fundSgn = v => (v == null ? '—' : (v > 0 ? '+' : '') + Math.round(v).toLocaleString());
-  let fundFilter = 'all', fundSort = 'ratio', fundQ = '', fundShow = 30;
-  function fundPass(x){
-    if (fundQ){
-      const q = fundQ.toLowerCase();
-      if (x.n.toLowerCase().indexOf(q) < 0 && String(x.c).indexOf(q) < 0 && x.themes.join(' ').toLowerCase().indexOf(q) < 0) return false;
-    }
-    if (fundFilter === 'both') return x.f != null && x.o != null && x.f > 0 && x.o > 0;
-    if (fundFilter === 'strong') return x.ratio != null && x.ratio >= 0.5;
-    if (fundFilter === 'out') return x.sum != null && x.sum < 0;
-    return true;
-  }
-  function fundKey(x, k){
-    if (k === 'f') return x.f;
-    if (k === 'o') return x.o;
-    if (k === 'pct') return x.pct;
-    return x.ratio;
-  }
-  function renderFund(){
-    const body = document.getElementById('fundRows');
-    if (!body) return;
-    const all = FUND.filter(fundPass);
-    const rows = all.slice().sort((a, b) => {
-      const x = fundKey(a, fundSort), y = fundKey(b, fundSort);
-      if (x == null && y == null) return (b.pct || 0) - (a.pct || 0);
-      if (x == null) return 1;
-      if (y == null) return -1;
-      return y - x;
-    });
-    const shown = rows.slice(0, fundShow);
-    body.innerHTML = shown.map(x => {
-      const st = fundStrength(x.ratio);
-      const w = x.ratio == null ? 0 : Math.min(100, Math.abs(x.ratio) / 2.5 * 100);
-      return '<tr>'
-        + '<td class="l nm">' + x.n + '<em>' + x.themes.length + '개 테마</em>'
-        + '<span class="cd">' + x.c + '</span></td>'
-        + '<td class="cp">' + won(x.p) + '</td>'
-        + '<td class="' + cls(x.pct) + '">' + (x.pct == null ? '—' : pctTxt(x.pct)) + '</td>'
-        + '<td class="colm" style="color:#94a3b8">' + (x.cap == null ? '—' : amt(x.cap)) + '</td>'
-        + '<td class="cf ' + cls(x.f) + '">' + fundSgn(x.f) + '</td>'
-        + '<td class="' + cls(x.o) + ' colm">' + fundSgn(x.o) + '</td>'
-        + '<td class="cs" style="font-weight:800">' + fundSgn(x.sum) + '</td>'
-        + '<td style="font-weight:900;color:' + (x.ratio > 0 ? '#f87171' : (x.ratio < 0 ? '#60a5fa' : '#94a3b8')) + '">'
-        + (x.ratio == null ? '—' : x.ratio.toFixed(2) + '%')
-        + (x.ratio == null ? '' : '<span class="minibar ' + (x.ratio < 0 ? 'neg' : '') + '"><span style="width:' + w.toFixed(0) + '%"></span></span>')
-        + '</td>'
-        + '<td><span class="fbadge ' + st.cls + '">' + st.label + '</span></td>'
-        + '</tr>';
-    }).join('');
-    if (!shown.length) body.innerHTML = '<tr><td colspan="9" class="empty">조건에 맞는 종목이 없습니다.</td></tr>';
-    const cnt = document.getElementById('fundCount');
-    if (cnt) cnt.textContent = rows.length + '종목' + (rows.length > shown.length ? ' 중 ' + shown.length + '개 표시' : '');
-    const more = document.getElementById('fundMore');
-    if (more) more.hidden = rows.length <= shown.length;
-    const counts = {
-      all: FUND.length,
-      both: FUND.filter(x => x.f != null && x.o != null && x.f > 0 && x.o > 0).length,
-      strong: FUND.filter(x => x.ratio != null && x.ratio >= 0.5).length,
-      out: FUND.filter(x => x.sum != null && x.sum < 0).length
-    };
-    document.querySelectorAll('#fundFilters .fchip').forEach(b => {
-      const on = b.dataset.f === fundFilter;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      const i = b.querySelector('i');
-      if (i) i.textContent = counts[b.dataset.f] == null ? '' : counts[b.dataset.f];
-    });
-    document.querySelectorAll('#fundSorts .fchip').forEach(b => {
-      const on = b.dataset.s === fundSort;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  (function wireFund(){
-    const box = document.getElementById('fundFilters');
-    if (box) box.addEventListener('click', e => {
-      const b = e.target.closest('.fchip'); if (!b) return;
-      fundFilter = b.dataset.f; fundShow = 30; renderFund();
-    });
-    const sorts = document.getElementById('fundSorts');
-    if (sorts) sorts.addEventListener('click', e => {
-      const b = e.target.closest('.fchip'); if (!b) return;
-      fundSort = b.dataset.s; renderFund();
-    });
-    const q = document.getElementById('fundSearch');
-    if (q) q.addEventListener('input', () => { fundQ = q.value.trim(); fundShow = 30; renderFund(); });
-    const more = document.getElementById('fundMore');
-    if (more) more.addEventListener('click', () => { fundShow += 40; renderFund(); });
-    renderFund();
-  })();
-
   paintDual(D.dual);
+  paintDataStamps();   /* AI 뉴스·테마 기준 시각을 data.js asOf(마지막 정기 갱신)로 표기 */
 
-  /* ---------- 급등 (32종목 · 사유 3키 필터/정렬) ---------- */
+  /* ---------- 급등 ---------- */
   const sg = $('#surgeGrid');
   const tipV = s => ({n:s.n,c:s.c,p:s.p,pct:s.pct,v:s.v,f:s.f,o:s.o,news:s.news,th:s.th,nxt:s.nxt,rp:s.rp,rr:s.rr,
                        reason:s.reason,reasonSrc:s.reasonSrc,reasonConf:s.reasonConf});
-  const surgeGroup = s => {
-    const c = String((s && s.reasonConf) || '');
-    if (/보도|공시|실적/.test(c)) return 'conf';
-    if (/리포트|테마/.test(c)) return 'rep';
-    return 'none';
-  };
-  const surgeCap = s => {
-    const f = FUND_BY_CODE[s.c];
-    return (f && f.ratio != null) ? f.ratio : null;
-  };
-  let surgeFilter = 'all', surgeSort = 'pct';
-  function renderSurge(){
-    if (!sg) return;
-    const all = D.surge || [];
-    let list = all.filter(s => surgeFilter === 'all' || surgeGroup(s) === surgeFilter);
-    list = list.slice();
-    if (surgeSort === 'val') list.sort((a,b) => (b.v||0) - (a.v||0));
-    else if (surgeSort === 'ratio') list.sort((a,b) => {
-      const x = surgeCap(a), y = surgeCap(b);
-      if (x == null && y == null) return (b.pct||0) - (a.pct||0);
-      if (x == null) return 1;
-      if (y == null) return -1;
-      return y - x;
-    });
-    else list.sort((a,b) => (b.pct||0) - (a.pct||0));
-    sg.innerHTML = '';
-    list.forEach(s => {
-      const card = el('div','card');
-      const head = el('div','ch',
-        `<span class="nm">🚀 ${s.n} <em>${s.th?s.th+'개 테마':'테마 외'}</em></span>
-         <span class="st"><span class="am">${amt(s.v)}</span><span class="rt ${s.pct>0?'up':(s.pct<0?'dn':'flat')}">${pctTxt(s.pct)}</span></span>`);
-      head.dataset.tip = JSON.stringify({k:'s', v:tipV(s)});
-      if (s.reason) head.title = `왜 오르나요? ${s.reason}${s.reasonSrc?' ('+s.reasonSrc+')':''}`;
-      const tb = el('table','surgetbl');
-      tb.innerHTML = `<tbody><tr><td class="name">현재가</td><td class="pv">${won(s.p)}</td><td style="color:#8b98ab">외인 ${s.f>0?'+':''}${s.f}억</td><td class="pc ${s.pct>0?'up':(s.pct<0?'dn':'flat')}" style="font-weight:800">${pctTxt(s.pct)}</td></tr></tbody>`;
-      const cap = surgeCap(s);
-      const st = fundStrength(cap);
-      const meta = el('div','smeta',
-        `<span class="fbadge ${st.cls}" title="시총대비 수급 = (외인+기관) 순매수 ÷ 시가총액">시총대비 ${cap==null?'-':cap.toFixed(2)+'%'}</span>
-         <span class="cftag ${surgeGroup(s)}">${s.reasonConf||'근거 미확인'}</span>
-         <span class="mut">기관 ${s.o>0?'+':''}${s.o}억</span>`);
-      card.append(head, tb, meta);
-      if (s.reason){
-        const wy = el('div','why', `<i aria-hidden="true">💡</i><span>${s.reason}</span>`);
-        wy.dataset.tip = JSON.stringify({k:'s', v:tipV(s)});
-        wy.title = `${s.reason}${s.reasonSrc?' · 근거: '+s.reasonSrc:''}`;
-        card.appendChild(wy);
-      }
-      card._s = s;
-      sg.appendChild(card);
-    });
-    if (!list.length) sg.innerHTML = '<div class="empty">조건에 맞는 급등 종목이 없습니다. 필터를 ‘전체’로 바꿔 보세요.</div>';
-    const cntAll = all.length;
-    const groupN = { all: cntAll, conf:0, rep:0, none:0 };
-    all.forEach(s => { groupN[surgeGroup(s)]++; });
-    document.querySelectorAll('#surgeFilters .fchip').forEach(b => {
-      const on = b.dataset.f === surgeFilter;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      const i = b.querySelector('i');
-      if (i) i.textContent = groupN[b.dataset.f] == null ? '' : groupN[b.dataset.f];
-    });
-    document.querySelectorAll('#surgeSorts .fchip').forEach(b => {
-      const on = b.dataset.s === surgeSort;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    const sc = document.getElementById('surgeCount');
-    if (sc) sc.textContent = `표시 ${list.length}/${cntAll}종목`;
-  }
-  (function wireSurge(){
-    const fs = document.getElementById('surgeFilters');
-    if (fs) fs.addEventListener('click', e => {
-      const b = e.target.closest('.fchip'); if (!b) return;
-      surgeFilter = b.dataset.f; renderSurge();
-    });
-    const ss = document.getElementById('surgeSorts');
-    if (ss) ss.addEventListener('click', e => {
-      const b = e.target.closest('.fchip'); if (!b) return;
-      surgeSort = b.dataset.s; renderSurge();
-    });
-    renderSurge();
-  })();
+  (D.surge||[]).slice(0,12).forEach(s => {
+    const card = el('div','card');
+    const head = el('div','ch',
+      `<span class="nm">🚀 ${s.n} <em>${s.th?s.th+'개 테마':'테마 외'}</em></span>
+       <span class="st"><span class="am">${amt(s.v)}</span><span class="rt ${s.pct>0?'up':(s.pct<0?'dn':'flat')}">${pctTxt(s.pct)}</span></span>`);
+    head.dataset.tip = JSON.stringify({k:'s', v:tipV(s)});
+    if (s.reason) head.title = `왜 오르나요? ${s.reason}${s.reasonSrc?' ('+s.reasonSrc+')':''}`;
+    const tb = el('table','surgetbl');
+    tb.innerHTML = `<tbody><tr><td class="name">현재가</td><td class="pv">${won(s.p)}</td><td style="color:#8b98ab">외인 ${s.f>0?'+':''}${s.f}억</td><td class="pc ${s.pct>0?'up':(s.pct<0?'dn':'flat')}" style="font-weight:800">${pctTxt(s.pct)}</td></tr></tbody>`;
+    card.append(head, tb);
+    if (s.reason){
+      const wy = el('div','why', `<i aria-hidden="true">💡</i><span>${s.reason}</span>`);
+      wy.dataset.tip = JSON.stringify({k:'s', v:tipV(s)});
+      wy.title = `${s.reason}${s.reasonSrc?' · 근거: '+s.reasonSrc:''}`;
+      card.appendChild(wy);
+    }
+    card._s = s;
+    sg.appendChild(card);
+  });
 
   /* ---------- 유기견 ---------- */
   // 1. 크고 시원한 실종견 HERO 배너
@@ -2438,14 +1989,31 @@ footer b{color:#a9b8cb}
     return true;
   }
   function applyAutoRadar(j){
-    if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return false;
+    if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return Promise.resolve(false);
     const key = r => r.code + '|' + String(r.date) + '|' + (r.broker||'');
     const have = new Set((D.radar||[]).map(key));
     const add = j.items.filter(r => r && r.code && r.price && !have.has(key(r)));
-    if (!add.length) return false;
+    if (!add.length) return Promise.resolve(false);
     D.radar = add.concat(D.radar||[]);
-    buildRadar();
-    return true;
+    /* 새로 붙은 종목은 그 자리에서 시세를 한 번 더 받아온다(첫 화면 0.00% 방지). */
+    return fillQuotesFor(add.map(r => r.code)).then(() => { buildRadar(); return true; })
+      .catch(() => { buildRadar(); return true; });
+  }
+  /* 자동 수집으로 새로 생긴 종목 코드만 골라 즉시 시세를 채운다(LIVE.stk 병합 후 반영). */
+  async function fillQuotesFor(codes){
+    const live = LIVE.stk || {};
+    const need = [...new Set((codes||[]).filter(c => c && /^[0-9A-Za-z]{6}$/.test(c) && !live[c]))];
+    if (!need.length) return 0;
+    const maps = [];
+    for (let i = 0; i < need.length; i += 100){
+      try {
+        const j = await getJSON(WORKER + '/?s=' + need.slice(i, i+100).join(','));
+        if (j && j.stk) maps.push(j.stk);
+      } catch(e){ /* 실패하면 다음 5분 주기 갱신에 맡긴다 */ }
+    }
+    if (!maps.length) return 0;
+    LIVE.stk = Object.assign({}, LIVE.stk || {}, ...maps);
+    return applyStockQuotes();
   }
   function applyAutoThemes(j){
     if (!j || !j.ok || !Array.isArray(j.themes) || !j.themes.length) return false;
@@ -2476,7 +2044,7 @@ footer b{color:#a9b8cb}
     try { applyAutoDual(await getJSON(AUTO + '/dual')); }
     catch(e){ console.warn('[auto] 쌍끌이 갱신 실패 — data.js 값 유지:', e && e.message ? e.message : e); }
     try { applyAutoThemes(await getJSON(AUTO + '/themes')); } catch(e){}
-    try { applyAutoRadar(await getJSON(AUTO + '/radar')); } catch(e){}
+    try { await applyAutoRadar(await getJSON(AUTO + '/radar')); } catch(e){}
   }
 
   const REFRESH_MS = 5 * 60 * 1000;
@@ -2591,8 +2159,125 @@ footer b{color:#a9b8cb}
     return hit;
   }
 
+  /* ---------- 기준 시각 표기(정적 문구 오표시 방지) ---------- */
+  function kstParts(){
+    const d = new Date(Date.now() + 9*3600*1000);
+    return {y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, dd:d.getUTCDate(),
+            wd:'일월화수목금토'[d.getUTCDay()], hm:d.getUTCHours()*100 + d.getUTCMinutes()};
+  }
+  /* 요약 카드 제목의 날짜·장 상태를 실시간 시세 상태로 다시 쓴다.
+     정적 문구(“며칠 개장 전”)가 장중에도 남지 않게 하고, 실시간 수신에 실패하면 정기 갱신 문구를 그대로 둔다. */
+  function refreshMsDate(){
+    const box = document.querySelector('#mktSummary .ms-date');
+    if (!box) return;
+    const kr = (LIVE.idx && (LIVE.idx.kospi || LIVE.idx.kosdaq)) || null;
+    const p = kstParts();
+    let st = '';
+    if (kr && kr.m === 'OPEN') st = '장중';
+    else if (kr && kr.m === 'PREOPEN') st = '개장 전';
+    else if (kr && kr.m === 'CLOSE') st = '마감';
+    else if (LIVE.state !== 'ok' && LIVE.state !== 'partial') return;
+    else st = (p.hm < 900 ? '개장 전' : (p.hm < 1530 ? '장중' : '마감'));
+    const whens = [...document.querySelectorAll('#mktSummary .ms-card .ms-when')];
+    const us = whens[0] ? whens[0].textContent.trim() : '';
+    const krs = whens[1] ? whens[1].textContent.trim() : '';
+    const out = [`${p.y}-${String(p.mo).padStart(2,'0')}-${String(p.dd).padStart(2,'0')} (${p.wd}) ${st}`];
+    if (krs) out.push('국장 ' + krs);
+    if (us) out.push('미장 ' + us);
+    const txt = out.join(' · ');
+    if (box.textContent !== txt) box.textContent = txt;
+  }
+  /* data.js asOf(마지막 정기 갱신 시각) — “11/27 15:50 갱신” 같은 옛 정적 문구를 실제 갱신값으로 바꾼다. */
+  function dataStampTxt(){
+    const s = String(D.asOf || '');
+    const m = s.match(/(\d{4})-(\d{2})-(\d{2})\s*\(([일월화수목금토])\)\s*(\d{2}:\d{2})/);
+    if (m) return `${+m[2]}/${+m[3]}(${m[4]}) ${m[5]} 갱신`;
+    return s.split(' · ')[0] || '정기 갱신';
+  }
+  function dataStampPeriod(){
+    const whens = [...document.querySelectorAll('#mktSummary .ms-card .ms-when')];
+    const us = whens[0] ? whens[0].textContent.trim() : '';
+    const krs = whens[1] ? whens[1].textContent.trim() : '';
+    const parts = [];
+    if (krs) parts.push('국내 ' + krs);
+    if (us) parts.push('미장 ' + us);
+    return parts.length ? '(' + parts.join(' · ') + ')' : '';
+  }
+  function paintDataStamps(){
+    const st = dataStampTxt();
+    const per = dataStampPeriod();
+    ['updNewsStamp', 'newsStamp'].forEach(id => {
+      const e = document.getElementById(id);
+      if (e) e.textContent = st;
+    });
+    const pe = document.getElementById('updDataPeriod');
+    if (pe) pe.textContent = per;
+    const ft = document.getElementById('ftNewsStamp');
+    if (ft) ft.textContent = st + per;
+  }
+
+  /* ---------- 하단 고정 7버튼 바로가기(원페이지 스크롤 점프 + 현재 위치 활성 표시) ---------- */
+  (function jumpBar(){
+    const bar = document.getElementById('jumpBar');
+    if (!bar) return;
+    const btns = [...bar.querySelectorAll('button')];
+    const targets = btns.map(b => document.getElementById(b.dataset.go));
+    const TOP_OFF = () => (window.matchMedia('(max-width:720px)').matches ? 64 : 96);   /* 스티키 상단 바(모바일 칩 바 58px)에 가리지 않게 */
+    function setOn(i){
+      btns.forEach((b, j) => {
+        const on = j === i;
+        b.classList.toggle('on', on);
+        if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    }
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      const t = targets[i];
+      if (!t) return;
+      const y = t.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - TOP_OFF();
+      lock = Date.now() + 900;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      setOn(i);
+      /* 이미지·폰트 로딩으로 위쪽 높이가 바뀌면 한 번 더 자리를 맞춘다 */
+      setTimeout(() => {
+        const d = t.getBoundingClientRect().top - TOP_OFF();
+        if (Math.abs(d) > 8) window.scrollTo({ top: Math.max(0, (window.pageYOffset || 0) + d), behavior: 'auto' });
+        lock = 0;
+      }, 480);
+    }));
+    /* 스크롤 위치 기준 활성 표시: 기준선(TOP_OFF)을 지난 마지막 섹션을 켜고,
+       일정은 시황 카드 안에 있으므로 일정 카드 범위에 들어오면 일정을 켠다. */
+    const schedEl = document.getElementById('msSchedule');
+    const schedIdx = btns.findIndex(b => b.dataset.go === 'msSchedule');
+    const sumIdx = btns.findIndex(b => b.dataset.go === 'mktSummary');
+    let lock = 0;
+    function sync(){
+      if (Date.now() < lock) return;
+      let cur = 0, bestTop = -Infinity;
+      const off = TOP_OFF();
+      targets.forEach((t, i) => {
+        if (!t || i === schedIdx) return;
+        const top = t.getBoundingClientRect().top;
+        if (top <= off + 2 && top > bestTop){ bestTop = top; cur = i; }
+      });
+      if (schedEl && cur === sumIdx){
+        const r = schedEl.getBoundingClientRect();
+        if (r.top <= off + 2 && r.bottom > off) cur = schedIdx;
+      }
+      setOn(cur);
+    }
+    let tick = false;
+    window.addEventListener('scroll', () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(() => { tick = false; sync(); });
+    }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+
   function repaintLive(){
     paintTicker(); setBadge(); setBasis();
+    refreshMsDate(); paintDataStamps();
     rebuildBoardKeepState();
     buildRadar();
     document.querySelectorAll('#dualGrid .dual').forEach(box => {
@@ -2810,153 +2495,6 @@ footer b{color:#a9b8cb}
   window.addEventListener('scroll', snSync, { passive:true });
   window.addEventListener('resize', snSync);
   snSync();
-
-  /* ================= 화면 탭 (2026-11-30 시황카세형 개편) ================= */
-  const PANELS = {};
-  document.querySelectorAll('.tabpanel').forEach(p => { PANELS[p.dataset.panel] = p; });
-  const TAB_BTNS = document.querySelectorAll('.tabbar .tb, .mtabbar .tb');
-  const ANCHOR_TAB = {
-    mktSummary: 'summary', ovGrid: 'summary',
-    board: 'themes',
-    flowstats: 'flow', dual: 'flow', surge: 'flow', fundTable: 'flow',
-    radar: 'radar',
-    liveNews: 'news', news: 'news',
-    scheduleBox: 'calendar',
-    dogs: 'pets'
-  };
-  let curTab = 'summary';
-  function tabTopOffset(){
-    if (window.matchMedia('(max-width:768px)').matches) return 6;
-    const tb = document.querySelector('.topbar'), bar = document.querySelector('.tabbar');
-    return (tb ? tb.getBoundingClientRect().height : 52) + (bar ? bar.getBoundingClientRect().height : 46) + 8;
-  }
-  function scrollPanelTop(k){
-    const p = PANELS[k]; if (!p) return;
-    const y = p.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - tabTopOffset();
-    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
-  }
-  /* 상단 탭 바가 헤더 바로 아래에 붙도록 — 헤더 높이를 실측해 top을 맞춘다(헤더가 접히며 높이가 달라져도 어긋나지 않게) */
-  function syncStickyTop(){
-    const bar = document.querySelector('.tabbar'), tb = document.querySelector('.topbar');
-    if (!bar || !tb) return;
-    if (window.matchMedia('(max-width:768px)').matches){ bar.style.top = ''; return; }
-    bar.style.top = Math.round(tb.getBoundingClientRect().height) + 'px';
-  }
-  syncStickyTop();
-  window.addEventListener('resize', syncStickyTop);
-  window.addEventListener('scroll', syncStickyTop, { passive: true });
-  function showTab(k, opt){
-    opt = opt || {};
-    if (!PANELS[k]) k = 'summary';
-    curTab = k;
-    Object.keys(PANELS).forEach(x => PANELS[x].classList.toggle('on', x === k));
-    TAB_BTNS.forEach(b => {
-      const on = b.dataset.tab === k;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    if (!/^#support$/.test(location.hash)){
-      try { history.replaceState(null, '', location.pathname + location.search + '#tab=' + k); } catch(e){}
-    }
-    if (!opt.noScroll) scrollPanelTop(k);
-    if (k === 'flow') renderFund();
-  }
-  TAB_BTNS.forEach(b => { b.addEventListener('click', () => showTab(b.dataset.tab)); });
-  function tabFromHash(){
-    const h = location.hash || '';
-    const m = /^#tab=([a-z]+)$/.exec(h);
-    if (m) return { k: m[1], anchor: null };
-    const id = h.replace(/^#/, '');
-    if (!id || id === 'support') return null;
-    return ANCHOR_TAB[id] ? { k: ANCHOR_TAB[id], anchor: id } : null;
-  }
-  function applyHash(){
-    const t = tabFromHash();
-    if (!t) return false;
-    showTab(t.k, { noScroll: !!t.anchor });
-    if (t.anchor){
-      const node = document.getElementById(t.anchor);
-      if (node) setTimeout(() => { try { node.scrollIntoView({ block:'start', behavior:'instant' }); } catch(e){} }, 0);
-    }
-    return true;
-  }
-  window.addEventListener('hashchange', () => { if (location.hash === '#support') return; applyHash(); });
-  if (!applyHash()) showTab('summary', { noScroll: true });
-
-  /* ---------- 시황 탭 ‘한눈에’ 카드 ---------- */
-  (function renderOverview(){
-    const box = document.getElementById('ovGrid');
-    if (!box) return;
-    const fundTop = FUND.filter(x => x.ratio != null).slice().sort((a,b) => b.ratio - a.ratio).slice(0,3);
-    const fl = document.getElementById('ovFund');
-    if (fl) fl.innerHTML = fundTop.length
-      ? fundTop.map((x,i) => `<li><span class="rk">${i+1}</span><b>${x.n}</b><span class="v ${cls(x.ratio)}">${x.ratio.toFixed(2)}%</span></li>`).join('')
-      : '<li><span class="v" style="color:#64748b">데이터 없음</span></li>';
-    const dl = document.getElementById('ovDual');
-    if (dl) dl.innerHTML = (D.dual||[]).length
-      ? (D.dual||[]).slice(0,3).map((d,i) => `<li><span class="rk">${i+1}</span><b>${d.n}</b><span class="v ${cls(d.pct)}">${pctTxt(d.pct)}</span></li>`).join('')
-      : '<li><span class="v" style="color:#64748b">데이터 없음</span></li>';
-    const sl = document.getElementById('ovSurge');
-    if (sl) sl.innerHTML = (D.surge||[]).length
-      ? (D.surge||[]).slice().sort((a,b) => (b.pct||0) - (a.pct||0)).slice(0,3).map((s,i) => `<li><span class="rk">${i+1}</span><b>${s.n}</b><span class="v ${cls(s.pct)}">${pctTxt(s.pct)}</span></li>`).join('')
-      : '<li><span class="v" style="color:#64748b">데이터 없음</span></li>';
-    box.addEventListener('click', e => {
-      const b = e.target.closest('[data-go]');
-      if (b) showTab(b.dataset.go);
-    });
-  })();
-
-  /* ---------- 증시 일정 탭 (시황 요약 카드와 자동 동기화) ---------- */
-  (function syncSchedule(){
-    const list = document.getElementById('schedList');
-    if (!list) return;
-    const src = document.querySelectorAll('#msBody .ms-todo li');
-    list.innerHTML = '';
-    if (!src.length){
-      list.innerHTML = '<li><span style="color:#64748b">일정이 아직 비어 있습니다 — 시황 요약 카드가 갱신되면 함께 채워집니다.</span></li>';
-    }
-    src.forEach(li => list.appendChild(li.cloneNode(true)));
-    const h = document.querySelector('#msBody .ms-hint');
-    const hint = document.getElementById('schedHint');
-    if (hint){
-      if (h){ hint.innerHTML = h.innerHTML; hint.hidden = false; } else { hint.hidden = true; }
-    }
-    const d = document.querySelector('#mktSummary .ms-date');
-    const st = document.getElementById('schedStamp');
-    if (st) st.textContent = d ? d.textContent : '기준일 확인 중';
-  })();
-
-  /* ---------- 홈 화면에 추가(PWA) 안내 ---------- */
-  (function pwaTip(){
-    const ab = document.getElementById('appBanner'), st = document.getElementById('appSteps');
-    if (!ab) return;
-    let hide = false;
-    try { hide = localStorage.getItem('bk_app_tip_hide_v1') === '1'; } catch(e){}
-    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-    ab.hidden = hide || standalone;
-    const how = document.getElementById('appHow'), x = document.getElementById('appClose');
-    if (how) how.addEventListener('click', () => {
-      if (!st) return;
-      st.hidden = !st.hidden;
-      how.textContent = st.hidden ? '방법 보기' : '접기';
-    });
-    if (x) x.addEventListener('click', () => {
-      ab.hidden = true;
-      if (st) st.hidden = true;
-      try { localStorage.setItem('bk_app_tip_hide_v1', '1'); } catch(e){}
-    });
-  })();
-
-  /* ---------- 모바일 상단 안내 접기 ---------- */
-  (function noteToggle(){
-    const w = document.getElementById('noteWrap'), b = document.getElementById('noteToggle');
-    if (!w || !b) return;
-    b.addEventListener('click', () => {
-      const open = w.classList.toggle('open');
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      const ar = b.querySelector('.ar'); if (ar) ar.textContent = open ? '▴' : '▾';
-    });
-  })();
 })();
 
 /* ---------- 오늘 시장 핵심 요약 접기/펼치기 ---------- */
@@ -2993,6 +2531,5 @@ footer b{color:#a9b8cb}
     .catch(function () {});
 })();
 </script>
-
 </body>
 </html>

@@ -1,4 +1,10 @@
-/* 버핏카세 /hotdeal 데이터 (2026-11-28 17:25 KST 실사 · 14차 업데이트 — 쿠팡 17건 + 올리브영 6건 + 네이버 5건 + 토스 지면안내)
+/* 버핏카세 /hotdeal 데이터 (2026-11-30 19:05 KST 실사 · 15차 업데이트 — 쿠팡 17건 + 올리브영 6건 + 네이버 12건 + 토스 지면안내)
+   ※ 2026-11-30 19:00 회차(김경림 님 요청): 네이버 공개 샵(cshop.naver.com/buffettlife)을 로그인·자동클릭 없이 열어 상품 목록 34건을 전수 확인.
+      샵이 '9살 소형견 밍키와 함께 고르는 소형견·노견 간식, 사료, 겨울 용품'으로 전면 개편됨
+      (컬렉션 5개: 🎄겨울·연말 선물 픽 6 · 🐾밍키 간식 픽 9 · 🦴소형견 사료 6 · 🪥덴탈-양치 5 · 🐶산책-생활용품 6 = 32건, 컬렉션 밖 2건).
+      기존 5건 중 유지 2건(슬립라인 경추베개 69,000원 · 판테놀 PDRN 크림 19,900원 — 가격 변동 없음),
+      삭제·교체 3건([잇퓨] 요철제로 3종 세트 65,700원 · [잇퓨] 패스트 샴푸 24,900원 · 스텐 빨대 텀블러 10,900원 → 34건 목록에 없음).
+      네이버 섹션을 12건(5개 컬렉션 전부 + 유지 2건)으로 갱신. 쿠팡·올리브영·토스 값은 11-28 실사분 그대로(무변경).
    ※ 2026-11-28 회차: 밍키(@mingki14) 13:31·15:31 수거 후보 #238~#246 + 미반영 후보(#230~#237)를 쿠팡 상세에서 직접 실사.
       신규 2건 편입 — am 이탈리아 스톤 양면 도마 대(12,000원·61%, 후기 7,108),
       한일의료기 프리미엄 전기요 HL-702SJ(22) 대(32,800원·74%, 후기 1,592).
@@ -14,7 +20,7 @@
    ※ naverShop = 네이버 크리에이터샵(buffettlife) 고마진 섹션 / tossShop·tossDeals = 토스쇼핑 쉐어링크.
    ※ oliveyoung = 올리브영 공개 특가 섹션(제휴 아님). 대가성 고지를 섞지 않도록 반드시 별도 섹션으로 렌더한다. */
 window.HOTDEAL = {
-  "asOf": "2026-11-28 17:25 KST",
+  "asOf": "2026-11-28 17:25 KST(쿠팡·올리브영) · 2026-11-30 19:05 KST(네이버 샵)",
   "coupangTag": "AF2387959",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "priceNotice": "표시된 가격 및 할인율은 확인 시점 기준이며, 쿠팡 실시간 판매가·재고에 따라 변동되거나 품절될 수 있습니다. '아낌 금액'은 쿠팡 상세페이지에 함께 표기된 정가(기준가)에서 현재 판매가를 뺀 값이고, 정가 표기가 없는 상품은 정가 대신 확인된 포인트만 적었습니다. '다음 날 도착 보장'은 확인 시점 기준 다음 영업일이며, 실제 도착일은 주문 시점의 결제 화면 안내를 따릅니다. 와우 가입 쿠폰가는 회원 조건이라 대표가로 쓰지 않았습니다. 올리브영 섹션 가격은 올리브영 온라인몰 표기(정가·판매가)를 그대로 적었고, 매장 가격·회원 등급·쿠폰에 따라 달라질 수 있습니다.",
@@ -430,47 +436,96 @@ window.HOTDEAL = {
   ],
   "naverShop": {
     "label": "네이버 쇼핑커넥트 · 크리에이터샵",
-    "title": "월억버핏 네이버 크리에이터샵 추천 · 고마진",
+    "title": "월억버핏 네이버 크리에이터샵 — 밍키와 고른 소형견·노견 용품 34건 중 12건",
     "disclosure": "이 섹션은 네이버 쇼핑 커넥트 활동의 일환으로, 구매가 발생하면 일정액의 수수료를 제공받습니다. 위 쿠팡파트너스 상품과는 다른 스토어이며, 가격은 네이버 크리에이터샵 표시가입니다.",
-    "note": "쿠팡 핫딜과 별개로, 월억버핏이 직접 골라 크리에이터샵에 올린 고마진 상품입니다. 할인율이 아니라 스토어 표시가 그대로 적었습니다. 카테고리 필터는 이 5건을 모두 '생활·위생'으로 묶습니다.",
+    "note": "샵이 2026-11-30에 '9살 소형견 밍키와 함께 고르는 소형견·노견 간식, 사료, 겨울 용품'으로 새로 꾸며졌습니다 — 샵 상품 34건(컬렉션 5개: 겨울·연말 선물 픽 6 · 밍키 간식 픽 9 · 소형견 사료 6 · 덴탈-양치 5 · 산책-생활용품 6)을 전수 확인하고 그중 12건을 골랐습니다. 가격은 샵에 표시된 판매가 그대로이고, 괄호 없이 적은 정가·할인율은 샵 표기입니다. 멤버십·쿠폰을 적용한 '최대할인가'는 가입·쿠폰 조건이라 대표가로 쓰지 않고, 조건이 붙는 값만 따로 적었습니다.",
     "url": "https://cshop.naver.com/buffettlife",
     "shopLabel": "🛍️ 크리에이터샵 전체 보기 (buffettlife)",
-    "checkedAt": "2026-11-22 12:15 KST",
+    "checkedAt": "2026-11-30 19:05 KST (샵 상품 34건 전수 확인)",
     "items": [
       {
         "label": "슬립라인 경추베개 — 목디스크·거북목 기능성 베개",
         "cat": "생활",
         "price": 69000,
-        "note": "트레이딩 데스크에서 목이 굳는 사람용",
-        "url": "https://brandconnect.naver.com/affiliates/1018193119022803?channelProductNo=5059571514&ac=crtshp&cid=1017835745140128&ctid=1018193449229728&t=AWsCXUAAA523WgddoAAAAAEtku86DB_L72OGN_g"
+        "note": "정가 89,000원 → 22% · 쿠폰 3,000원 별도. 트레이딩 데스크에서 목이 굳는 사람용(이전 회차부터 유지)",
+        "url": "https://brandconnect.naver.com/affiliates/1018193119022803?channelProductNo=5059571514&ac=crtshp&cid=1017835745140128&t=AWsNShYAA523WgddoAAAAAEtku868KiSjHtrzE0"
       },
       {
         "label": "판테놀 5% PDRN 리쥬잇 장벽 크림 50ml",
-        "cat": "생활",
+        "cat": "뷰티",
         "price": 19900,
-        "note": "겨울 장벽 크림 · 50ml 1개",
-        "url": "https://brandconnect.naver.com/affiliates/1018193119022797?channelProductNo=13814131092&ac=crtshp&cid=1017835745140128&ctid=1018193449229728&t=AWsCXUAAA523WgddoAAAAAM3YumUX3mcMDUynYc"
+        "note": "정가 45,000원 → 55% · 무료배송 · 멤버십 적용 시 17,900원. 겨울 장벽 크림(이전 회차부터 유지)",
+        "url": "https://brandconnect.naver.com/affiliates/1018193119022797?channelProductNo=13814131092&ac=crtshp&cid=1017835745140128&t=AWsNShYAA523WgddoAAAAAM3YumUgwsw8LI4Y3w"
       },
       {
-        "label": "[잇퓨] 요철제로 3종 세트 (율무 크림 + 앰플 + 토너 패드)",
-        "cat": "생활",
-        "price": 65700,
-        "note": "세트 구성 그대로",
-        "url": "https://brandconnect.naver.com/affiliates/1018193119022796?channelProductNo=13279113795&ac=crtshp&cid=1017835745140128&ctid=1018193449229728&t=AWsCXUAAA523WgddoAAAAAMXfzJDSD9n8YajwOI"
+        "label": "퍼플펫 강아지 딥슬립 방석 (중형)",
+        "cat": "겨울",
+        "price": 15900,
+        "note": "정가 44,000원 → 63%. 겨울·연말 선물 픽 — 폭신한 쿠션 방석",
+        "url": "https://brandconnect.naver.com/affiliates/1022783737509926?channelProductNo=7286934244&ac=crtshp&cid=1017835745140128&t=AWsNSgwAA523WgddoAAAAAGyVcrkWQteIb59Zfs"
       },
       {
-        "label": "[잇퓨] 패스트 샴푸 — 모발 단백질 샴푸",
-        "cat": "생활",
-        "price": 24900,
-        "note": "손상모·두피용 데일리 샴푸",
-        "url": "https://brandconnect.naver.com/affiliates/1018193119022795?channelProductNo=5956679379&ac=crtshp&cid=1017835745140128&ctid=1018193449229728&t=AWsCXUAAA523WgddoAAAAAFjC7bTC_q8djMZvGI"
+        "label": "강아지 이불 블랭킷 (곰돌이 푸푸블랭킷 블루)",
+        "cat": "겨울",
+        "price": 16900,
+        "note": "정가 30,000원 → 43% · 멤버십 적용 시 11,900원. 순면 거즈 사계절 담요",
+        "url": "https://brandconnect.naver.com/affiliates/1022783737509927?channelProductNo=7095169000&ac=crtshp&cid=1017835745140128&t=AWsNSgwAA523WgddoAAAAAGm56_oQycHfOw3aDA"
       },
       {
-        "label": "대용량 스텐 빨대 텀블러 (보온·보냉 · 손잡이형)",
-        "cat": "생활",
-        "price": 10900,
-        "note": "사무실 책상용 · 1개",
-        "url": "https://brandconnect.naver.com/affiliates/1018193119022792?channelProductNo=13336447099&ac=crtshp&cid=1017835745140128&ctid=1018193449229728&t=AWsCXUAAA523WgddoAAAAAMa6gh78Zc23BsEqjg"
+        "label": "[N배송] 울리 몽셸 강아지 패딩 겨울옷",
+        "cat": "겨울",
+        "price": 45900,
+        "note": "정가 59,900원 → 23% · 무료배송. 네이버배송(N배송) 상품이라 도착이 빠릅니다",
+        "url": "https://brandconnect.naver.com/affiliates/1022783737509928?channelProductNo=9315830716&ac=crtshp&cid=1017835745140128&t=AWsNSgwAA523WgddoAAAAAIrREu8H8Bys9Z6Nwg"
+      },
+      {
+        "label": "[선물세트] 펫세븐 강아지 영양 간식·영양제 3종",
+        "cat": "겨울",
+        "price": 36900,
+        "note": "정가 86,000원 → 57% · 무료배송 · 쿠폰 적용 시 31,540원. 연말 선물세트",
+        "url": "https://brandconnect.naver.com/affiliates/1022783737509924?channelProductNo=13031693118&ac=crtshp&cid=1017835745140128&t=AWsNSgwAA523WgddoAAAAAMIv9s-8mO-fAa5MmE"
+      },
+      {
+        "label": "펫어스 강아지고구마·닭가슴살 건조 사사미 1kg",
+        "cat": "반려동물",
+        "price": 12500,
+        "note": "정가 27,000원 → 53% · 쿠폰 적용 시 10,900원. 밍키 간식 픽 대용량",
+        "url": "https://brandconnect.naver.com/affiliates/1022574848191009?channelProductNo=9454873228&ac=crtshp&cid=1017835745140128&t=AWsNShYAA523WgddoAAAAAIzjeqMmGHJYKNuU0w"
+      },
+      {
+        "label": "펫세븐 육포 져키 연어 오메가3 4츄×12봉",
+        "cat": "반려동물",
+        "price": 19900,
+        "note": "정가 43,000원 → 53% · 무료배송 · 쿠폰 적용 시 15,440원",
+        "url": "https://brandconnect.naver.com/affiliates/1022574848191011?channelProductNo=11754877713&ac=crtshp&cid=1017835745140128&t=AWsNShYAA523WgddoAAAAAK8pTMRVTHfKKBJPXw"
+      },
+      {
+        "label": "펫러닝 국내산 닭가슴살 개별포장 대용량",
+        "cat": "반려동물",
+        "price": 34000,
+        "note": "정가 35,300원에서 3%(1,300원)만 내린 값이라 할인 폭은 작고, 쿠폰 적용 시 29,300원입니다",
+        "url": "https://brandconnect.naver.com/affiliates/1022574848191012?channelProductNo=12006581838&ac=crtshp&cid=1017835745140128&t=AWsNShYAA523WgddoAAAAALLpeZOH1nrBgzRIxE"
+      },
+      {
+        "label": "닥터바이 지중해 오븐베이크 소형견 사료",
+        "cat": "반려동물",
+        "price": 32500,
+        "note": "정가 39,000원 → 16% · 쿠폰 적용 시 26,500원. 소형견 사료 컬렉션",
+        "url": "https://brandconnect.naver.com/affiliates/1022783737509923?channelProductNo=13649004205&ac=crtshp&cid=1017835745140128&t=AWsNSgwAA523WgddoAAAAAMti0atDq6Uygv5l_Q"
+      },
+      {
+        "label": "포켄스 덴티페어리 벌크팩 1.02kg 덴탈껌",
+        "cat": "반려동물",
+        "price": 53000,
+        "note": "정가 60,000원 → 11% · 무료배송 · 쿠폰 적용 시 48,000원. 덴탈-양치 컬렉션 대용량",
+        "url": "https://brandconnect.naver.com/affiliates/1017849663031465?channelProductNo=10573369565&ac=crtshp&cid=1017835745140128&t=AWsNShYAA523WgddoAAAAAJ2ONDdJJA9Nw8fyZE"
+      },
+      {
+        "label": "유봉펫 H형 앞섬방지 하네스 소형견 가슴줄 XS",
+        "cat": "반려동물",
+        "price": 18400,
+        "note": "정가 29,900원 → 38% · 쿠폰 적용 시 17,400원. 산책-생활용품 컬렉션",
+        "url": "https://brandconnect.naver.com/affiliates/1022575197435744?channelProductNo=4599612368&ac=crtshp&cid=1017835745140128&t=AWsNSgwAA523WgddoAAAAAESKIPQofLaasdOHnM"
       }
     ]
   },

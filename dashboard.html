@@ -292,17 +292,17 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .scrollnav button:hover{border-color:#4a6382;color:#fff}
 .scrollnav button:hover i{color:#cbd5e1}
 .scrollnav button.off{opacity:.25;pointer-events:none}
-@media(max-width:480px){.scrollnav{right:8px;bottom:82px;gap:5px}.scrollnav button{width:40px;height:37px}.scrollnav button b{font-size:13px}}
+@media(max-width:480px){.scrollnav{gap:5px}.scrollnav button{width:40px;height:37px}.scrollnav button b{font-size:13px}}
 /* ===== 하단 고정 7버튼 바로가기(원페이지 점프) ===== */
 .jumpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom));z-index:130;
   display:grid;grid-template-columns:repeat(7,1fr);gap:1px;width:min(580px,calc(100% - 14px));
   background:rgba(12,18,29,.97);backdrop-filter:blur(10px);border:1px solid #2a3646;border-radius:15px;
   padding:5px 3px 3px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .jumpbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  background:none;border:0;border-radius:10px;padding:6px 2px 4px;cursor:pointer;color:#93a3b8;font-family:inherit;
+  min-width:0;background:none;border:0;border-radius:10px;padding:6px 2px 4px;cursor:pointer;color:#93a3b8;font-family:inherit;
   transition:color .15s}
 .jumpbar button em{font-style:normal;font-size:18px;line-height:1;filter:saturate(1.05)}
-.jumpbar button span{font-size:10px;font-weight:800;letter-spacing:-.25px;white-space:nowrap}
+.jumpbar button span{display:block;max-width:100%;overflow:hidden;font-size:10px;font-weight:800;letter-spacing:-.25px;white-space:nowrap}
 .jumpbar button::before{content:'';position:absolute;top:0;left:50%;width:26px;height:3px;border-radius:3px;
   background:#3b82f6;transform:translateX(-50%) scaleX(0);transition:transform .16s}
 .jumpbar button:hover{color:#dbe4ef}
@@ -310,7 +310,20 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .jumpbar button.on::before{transform:translateX(-50%) scaleX(1)}
 .jumpbar button.on span{color:#93c5fd}
 @media(min-width:769px){.scrollnav{bottom:88px}}
-@media(max-width:480px){.jumpbar{padding:4px 2px 2px}.jumpbar button em{font-size:17px}.jumpbar button span{font-size:9.5px}}
+/* 모바일(≤768px): 바를 화면 최하단에 빈틈 없이 도킹(중앙정렬 transform 제거) +
+   7버튼을 repeat(7,minmax(0,1fr))로 균등 배치 → 320~430px 어떤 폭에서도 잘림 0 */
+@media(max-width:768px){
+  .jumpbar{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;margin:0;
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+    border-radius:14px 14px 0 0;border-bottom:0;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    background:#0c121d;box-shadow:0 -8px 22px rgba(0,0,0,.45)}
+  .jumpbar button{min-width:0;padding:4px 2px;font-size:10.5px;border-radius:8px}
+  .jumpbar button em{font-size:17px}
+  .jumpbar button span{font-size:10.5px;letter-spacing:-.3px;line-height:1.25}
+  .jumpbar button::before{width:16px;height:2.5px;top:-1px}
+  .scrollnav{right:8px;bottom:calc(70px + env(safe-area-inset-bottom))}
+}
 .wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 
@@ -2277,6 +2290,34 @@ footer b{color:#a9b8cb}
     }, { passive: true });
     window.addEventListener('resize', sync);
     sync();
+
+    /* 인앱 브라우저(Threads·인스타 등)에서 화면이 확대(핀치줌)된 상태에서는 position:fixed 바가
+       layout viewport 기준으로 잡혀 위로 떠 보이고 오른쪽이 잘린다 → 보이는 화면(visualViewport)에
+       맞춰 다시 붙인다. 확대가 없으면 인라인 스타일을 지워 CSS 도킹 그대로 둔다. */
+    const vv = window.visualViewport;
+    if (vv) {
+      let raf = 0, docked = false;
+      const undock = () => {
+        if (!docked) return;
+        bar.style.left = bar.style.right = bar.style.width = bar.style.bottom = '';
+        docked = false;
+      };
+      const dock = () => {
+        raf = 0;
+        const mobile = window.matchMedia('(max-width:768px)').matches;
+        if (!mobile || !(vv.scale > 1.02)) { undock(); return; }
+        const bottom = Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height));
+        bar.style.left = Math.round(vv.offsetLeft) + 'px';
+        bar.style.right = 'auto';
+        bar.style.width = Math.round(vv.width) + 'px';
+        bar.style.bottom = bottom + 'px';
+        docked = true;
+      };
+      const onVv = () => { if (!raf) raf = requestAnimationFrame(dock); };
+      vv.addEventListener('resize', onVv);
+      vv.addEventListener('scroll', onVv);
+      dock();
+    }
   })();
 
   function repaintLive(){

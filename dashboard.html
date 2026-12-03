@@ -282,7 +282,7 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 @media(max-width:760px){.blgrid{grid-template-columns:1fr;gap:9px}.biglinks{padding:16px 13px 14px;margin-top:20px}.blcard{padding:14px 14px}}
 
 /* ===== 플로팅 맨 위/맨 아래 버튼 ===== */
-.scrollnav{position:fixed;right:10px;bottom:14px;z-index:120;display:flex;flex-direction:column;gap:6px}
+.scrollnav{position:fixed;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:140;display:flex;flex-direction:column;gap:6px}
 .scrollnav button{width:44px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   border-radius:11px;border:1px solid #33465e;background:rgba(13,22,38,.93);color:#cbd5e1;cursor:pointer;font-family:inherit;
   line-height:1;backdrop-filter:blur(6px);box-shadow:0 8px 20px -12px rgba(0,0,0,.9);
@@ -294,10 +294,10 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .scrollnav button.off{opacity:.25;pointer-events:none}
 @media(max-width:480px){.scrollnav{gap:5px}.scrollnav button{width:40px;height:37px}.scrollnav button b{font-size:13px}}
 /* ===== 하단 고정 7버튼 바로가기(원페이지 점프) ===== */
-.jumpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom));z-index:130;
+.jumpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:130;
   display:grid;grid-template-columns:repeat(7,1fr);gap:1px;width:min(580px,calc(100% - 14px));
-  background:rgba(12,18,29,.97);backdrop-filter:blur(10px);border:1px solid #2a3646;border-radius:15px;
-  padding:5px 3px 3px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+  background:rgba(12,18,29,.97);backdrop-filter:blur(10px);border:1px solid #2a3646;border-bottom:0;border-radius:15px 15px 0 0;
+  padding:5px 3px calc(3px + env(safe-area-inset-bottom));box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .jumpbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-width:0;background:none;border:0;border-radius:10px;padding:6px 2px 4px;cursor:pointer;color:#93a3b8;font-family:inherit;
   transition:color .15s}
@@ -309,7 +309,7 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .jumpbar button.on{color:#fff}
 .jumpbar button.on::before{transform:translateX(-50%) scaleX(1)}
 .jumpbar button.on span{color:#93c5fd}
-@media(min-width:769px){.scrollnav{bottom:88px}}
+@media(min-width:769px){.scrollnav{bottom:calc(62px + env(safe-area-inset-bottom))}}
 /* 모바일(≤768px): 바를 화면 최하단에 빈틈 없이 도킹(중앙정렬 transform 제거) +
    7버튼을 repeat(7,minmax(0,1fr))로 균등 배치 → 320~430px 어떤 폭에서도 잘림 0 */
 @media(max-width:768px){
@@ -322,7 +322,7 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
   .jumpbar button em{font-size:17px}
   .jumpbar button span{font-size:10.5px;letter-spacing:-.3px;line-height:1.25}
   .jumpbar button::before{width:16px;height:2.5px;top:-1px}
-  .scrollnav{right:8px;bottom:calc(70px + env(safe-area-inset-bottom))}
+  .scrollnav{right:8px;bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 .wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -672,7 +672,7 @@ footer b{color:#a9b8cb}
       정규장 전후에는 <b>넥스트레이드(NXT) 프리마켓 08:00~08:50 · 애프터마켓 15:40~20:00</b> 체결가를 반영하고, 그 시세를 쓰는 종목 이름 옆에 <b>NXT</b> 표시가 붙습니다.
       값 옆 ⓘ/칸에 마우스를 올리면 그 값의 <b>기준 시각</b>이 나옵니다.
       <b>실시간 시장 속보</b>는 네이버 금융 주요뉴스에서 5분마다 자동으로 받아오고, 검색창에 종목명을 입력하면 <b>코스피·코스닥·ETF 전체</b>에서 찾아 실시간 시세와 함께 보여 줍니다.
-      <i>단, <b>종목별 외인·기관 수급</b>은 <b>쌍끌이 TOP10이 2026-12-02(수) 정규장 마감 확정 기준</b>(12-02 종목별 전수 집계는 12-03 07:30 공개 · 급등 카드 수급도 12-02 확정치, 화면에 자동 수집 값이 있으면 그 값 우선), <b>테마 해설·시세와 AI 뉴스·증권사 목표주가 레이더</b>는 <b id="updNewsStamp">2026-12-03(목) 07:30 개장 전 갱신</b><span id="updDataPeriod">(국내 시세·테마·급등은 12/2 정규장 마감, 미국 지수·금리·VIX는 12/2 미장 마감)</span>으로 정기 업데이트됩니다. 상단 <b>시장 전체 수급 막대</b>(코스피·코스닥 외국인·기관·개인)는 장중 <b>5분마다 자동 갱신</b>되는 집계이며(라벨에 기준 시각 표시), 개장 전·수급 서버 오류 시에는 아래 기준치를 그대로 표시합니다. 정적 데이터·뉴스 카드의 종목 가격은 <b>12/2 정규장 마감 시세</b>이고, 실시간 보드의 등락률은 <b>현재 시세(지연 0~20분, 15:40 이후 NXT 애프터마켓 체결 포함)</b>라 두 값이 다를 수 있습니다. 거래소 지연 시세라 장중·마감 후 값이 실제 체결가와 다를 수 있으니 “왜 올랐는지 · 어디로 수급이 몰리는지” 방향성 참고용으로 봐 주세요.</i>
+      <i>단, <b>종목별 외인·기관 수급</b>은 <b>쌍끌이 TOP10이 2026-12-02(수) 정규장 마감 확정 기준</b>(12-03 종목별 전수 집계는 12-04 07:30 공개 · 급등 카드 수급도 12-02 확정치, 화면에 자동 수집 값이 있으면 그 값 우선), <b>테마 해설·시세와 AI 뉴스·증권사 목표주가 레이더</b>는 <b id="updNewsStamp">2026-12-03(목) 15:50 정규장 마감 갱신</b><span id="updDataPeriod">(국내 시세·테마·급등은 12/3 정규장 마감, 미국 지수·금리·VIX는 12/2 미장 마감)</span>으로 정기 업데이트됩니다. 상단 <b>시장 전체 수급 막대</b>(코스피·코스닥 외국인·기관·개인)는 장중 <b>5분마다 자동 갱신</b>되는 집계이며(라벨에 기준 시각 표시), 개장 전·수급 서버 오류 시에는 아래 기준치를 그대로 표시합니다. 정적 데이터·뉴스 카드의 종목 가격은 <b>12/3 정규장 마감 시세</b>이고, 실시간 보드의 등락률은 <b>현재 시세(지연 0~20분, 15:40 이후 NXT 애프터마켓 체결 포함)</b>라 두 값이 다를 수 있습니다. 거래소 지연 시세라 장중·마감 후 값이 실제 체결가와 다를 수 있으니 “왜 올랐는지 · 어디로 수급이 몰리는지” 방향성 참고용으로 봐 주세요.</i>
       <div id="flowLine" style="margin-top:7px;font-size:11.5px;line-height:1.6;color:#94a3b8"></div>
     </div>
   </div>
@@ -680,7 +680,7 @@ footer b{color:#a9b8cb}
   <!-- ================= MARKET SUMMARY (오늘 시장 핵심 요약) ================= -->
   <section class="mkt-summary" id="mktSummary" aria-labelledby="msTitle">
     <div class="ms-head">
-      <h2 id="msTitle">📌 오늘 시장 핵심 요약 <span class="ms-date">2026-12-03 (목) 개장 전 · 국장 12/2 정규장 마감 확정 · 미장 12/2 정규장 마감</span></h2>
+      <h2 id="msTitle">📌 오늘 시장 핵심 요약 <span class="ms-date">2026-12-03 (목) 마감 · 국장 12/3 정규장 마감 확정 · 미장 12/2 정규장 마감</span></h2>
       <button class="ms-toggle" id="msToggle" type="button" aria-expanded="true" aria-controls="msBody">접기 ▴</button>
     </div>
     <div class="ms-body" id="msBody">
@@ -695,22 +695,22 @@ footer b{color:#a9b8cb}
         <p class="ms-note">12/2(현지) 뉴욕증시는 AI·반도체 약세 속에 <b>혼조 마감</b>했습니다. 다우는 321.99포인트(0.63%) 오른 <b>51,257.32</b>로 <b>7거래일 연속 상승</b>(2025년 5월 이후 최장)했지만, S&amp;P500(0.04%)·나스닥(0.45%)은 <b>4거래일 만에 하락</b>했습니다. 젠슨 황 CEO가 하원 비공개 조사에서 자사 칩의 <b>중국 우회 유입을 인정</b>하고 미 법무부 소환장 보도까지 겹치며 <b>엔비디아 -3.00%(151.7달러)</b>·<b>SOX -2.59%</b>였고, 마벨 가이던스 실망에 <b>샌디스크 -4.0%·웨스턴디지털 -4.2%·인텔 -3.3%·퀄컴 -2.4%</b>가 밀렸습니다. 반대로 빠져나온 자금은 <b>헬스케어(+1.7%)·금융</b>으로 순환매돼 암젠 +3.4%·유나이티드헬스 +2.5%·비자 +1.9%가 올랐습니다. 미 10년물은 <b>5.08%</b>(이틀째 5%대), <b>WTI 86.99달러(+0.67%)</b>·금 3,662달러(+1.5%)·비트코인 5만9,487달러(-1.4%)였고, 장 마감 후 <b>세일즈포스가 4분기 가이던스 실망으로 시간외 -10%</b> 급락했습니다. 12/1 별세한 워런 버핏의 버크셔 A주는 첫 거래일 <b>+0.66%</b>였습니다. 오늘(12/3) 미장은 <b>23:30 개장</b>합니다.</p>
       </article>
       <article class="ms-card">
-        <div class="ms-ct">🇰🇷 전날(12/2) 국내 증시 <span class="ms-when">12/2(수) 정규장 마감 확정 · NXT 애프터 15:40~20:00</span></div>
+        <div class="ms-ct">🇰🇷 오늘(12/3) 국내 증시 <span class="ms-when">12/3(목) 정규장 마감 확정 · NXT 애프터 15:40~20:00</span></div>
         <ul class="ms-idx">
-          <li><span>코스피</span><b>5,348.86</b><i class="up">+1.22%</i></li>
-          <li><span>코스닥</span><b>732.20</b><i class="up">+0.07%</i></li>
+          <li><span>코스피</span><b>5,518.27</b><i class="up">+3.17%</i></li>
+          <li><span>코스닥</span><b>756.13</b><i class="up">+3.27%</i></li>
         </ul>
         <div class="ms-flows">
-          <span>외국인 <b class="up">+1조197억</b></span>
-          <span>기관 <b class="dn">-9,737억</b></span>
-          <span>개인 <b class="dn">-9,320억</b></span>
+          <span>외국인 <b class="up">+7,396억</b></span>
+          <span>기관 <b class="up">+7,315억</b></span>
+          <span>개인 <b class="dn">-2조4,042억</b></span>
         </div>
-        <p class="ms-note">12/2 코스피는 <b>64.28포인트(1.22%)</b> 오른 <b>5,348.86</b>으로 <b>5거래일 연속 상승</b>(5일 누적 +13.87%)했고, 코스닥은 0.48포인트(0.07%) 오른 <b>732.20</b>으로 강보합 마감했습니다. 장중 <b>5,427.55</b>까지 올랐다가 오후 들어 상승분을 반납했고, 삼성전자·SK하이닉스가 각각 <b>20만원·130만원</b>을 터치한 뒤 밀렸습니다. 수급은 외국인 <b>+1조197억(4거래일 누적 6.1조)</b>이 홀로 사고 기관 <b>-9,737억</b>·개인 <b>-9,320억</b>이 팔았으며, 상승 466·하락 387·상한가 3종목, 거래대금 코스피 <b>18.47조</b>·코스닥 <b>6.66조</b>입니다. 테마 상위는 <b>초전도체 +9.8%·남북경협 +6.4%·AI 전력인프라 +5.94%·반도체 전공정 +4.0%</b>, 하위는 <b>사이버보안 -3.42%·배터리 소재 -3.05%·이차전지 -2.8%</b>로, BAAJA 수혜 전력기기에서 차익실현이 나오고 반도체·소부장으로 순환했습니다. 원/달러는 <b>1,327.5원(-0.11%)</b>, 투자자예탁금 <b>89.4조</b>·신용융자 <b>24.5조</b>(10거래일 연속 감소, 고점 대비 -36.5%)입니다.</p>
+        <p class="ms-note">12/3 코스피는 <b>169.41포인트(3.17%)</b> 오른 <b>5,518.27</b>로 <b>6거래일 연속 상승</b>하며 한 달 만에 5,500선을 회복했습니다(장중 5,548.02). 코스닥도 23.93포인트(3.27%) 오른 <b>756.13</b>으로 마감했습니다. 수급은 <b>외국인 +7,390억·기관 +7,320억</b> 쌍끌이, 개인 <b>-2조4,040억</b> 차익실현이었고 거래대금은 <b>코스피 17.90조·코스닥 6.71조</b>입니다. <b>삼성전자 20만1,000원(+2.81%)·SK하이닉스 133만7,000원(+3.56%)·삼성전기 106만원(+6.53%)</b>이 지수를 끌었고, <b>HD현대일렉트릭 +20.08%·대한전선 +17.28%·효성중공업 +13.61%·LS ELECTRIC +13.38%</b> 등 전력·전선이 이틀째 폭등했습니다(美 BAAJA 하원 통과 + 구글 조지아 170억달러 DC). <b>방산</b>(현대로템 +10.54%, 호르무즈 교전·국방비 +7.3%), <b>지역화폐·핀테크</b>(코나아이 상한가, 예산 2배), <b>보안·양자암호</b>(엑스게이트·케이사인·드림시큐리티 상한가권), <b>토큰증권</b>(LG씨엔에스 +20.58%)까지 순환매가 이어졌습니다. 테마 상위는 <b>양자컴퓨팅·양자암호 +17.25%·사이버보안 +14.12%·AI 전력인프라 +10.31%·원전·SMR +9.52%</b>, 하위는 <b>엔터·미디어 -1.52%·생활용품 -0.33%·식음료 -0.15%·화장품 ODM +0.05%</b>입니다. 원/달러는 <b>1,321.3원(-4.9원)</b>으로 하락했습니다.</p>
       </article>
       <article class="ms-card" id="msSchedule">
         <div class="ms-ct">🗓️ 오늘·이번 주 일정과 대응</div>
         <ul class="ms-todo">
-          <li><span class="tm">오늘(12/3 목) 07:30</span><span><b>시황판 개장 전 갱신</b> → 08:00 NXT 프리마켓 → 09:00 정규장 — 외국인 4거래일 순매수 지속 여부, 반도체 순환매 vs 전력기기 차익실현이 관전점</span></li>
+          <li><span class="tm d2">내일(12/4 금) 07:30</span><span><b>시황판 개장 전 갱신</b> → 08:00 NXT 프리마켓 → 09:00 정규장 — 외국인·기관 쌍끌이(각 +7,400억·+7,300억) 지속 여부와 전력·보안 단기과열 차익실현이 관전점</span></li>
           <li><span class="tm">오늘(12/3) 밤</span><span><b>젠슨 황 미 상원 은행위 공개 청문회</b> — 엔비디아 칩 중국 우회 반출·수출통제 추궁, 반도체 수급의 분수령</span></li>
           <li><span class="tm d2">12/4(금) 22:30</span><span><b>미 11월 고용보고서</b> — 시장 예상 +8.6만·실업률 4.1%, 12월 인상 명분 강화 여부</span></li>
           <li><span class="tm d2">12/9(화) 미장</span><span><b>브로드컴 실적</b>(한국 12/10 새벽) — AI 설비투자 계획과 조달 여건 점검</span></li>
@@ -721,7 +721,7 @@ footer b{color:#a9b8cb}
           <li><span class="tm d2">2027/1/1</span><span><b>거래소 상장규정 개정 시행</b>(시총 미달이라도 세전이익 코스피 30억·코스닥 10억 이상이면 관리종목 제외) — 저가 관리종목 테마 재료</span></li>
         </ul>
       </article>
-      <p class="ms-hint"><b>대응</b> — 12/2 국장은 <b>5거래일 연속 상승(+1.22%)</b>이지만 장중 <b>5,427→5,349</b>로 밀린 <b>위꼬리</b>이고, 간밤 미장은 AI 반도체가 꺾이고 <b>헬스케어·금융으로 순환매</b>가 일어난 '자리바꿈' 장세였습니다(엔비디아 -3.00%·SOX -2.59%). 오늘 아침 변수는 ① <b>젠슨 황 상원 청문회(오늘 밤)</b> — 수출통제 추궁이 반도체 수급 변수 ② <b>외국인 4거래일 6.1조 순매수 지속 여부</b>(예탁금 89.4조·신용융자 24.5조로 실탄은 찬 상태) ③ <b>전력기기 차익실현 vs 반도체 소부장 순환매</b>입니다. 대응은 반도체 대형주·소부장 <b>눌림 분할</b>, 전력기기·전선은 BAAJA 수혜지만 선도전기·대원전선 상한가 이후라 <b>추격 금지</b>, 헬스케어·바이오는 순환매 초입 정도로 보고, <b>현금 10~20%</b> 유지가 안전합니다. 미 10년물 <b>5.08%</b>·WTI <b>86.99달러</b>·<b>FOMC 25bp 인상(91.5%)</b>은 여전히 상단 부담입니다. 아래 전광판에서 테마·수급 흐름을 확인하시면 됩니다.</p>
+      <p class="ms-hint"><b>대응</b> — 12/3 코스피는 <b>+3.17%</b>로 한 달 만에 5,500선을 회복했고, 상승 축이 ① <b>전력·전선</b>(BAAJA·구글 DC 170억달러) ② <b>반도체 대형주·기판</b>(삼전 20만·하닉 130만·삼전기 106만) ③ <b>방산</b>(호르무즈·국방비 +7.3%) ④ <b>지역화폐·보안·토큰증권</b> 테마 순환매로 넓게 퍼진 하루였습니다. 다만 6거래일 누적 상승폭이 커졌고 외국인 순매수의 <b>76%가 삼전닉스</b>에 쏠려 있어, 오늘 밤 <b>젠슨 황 청문회</b>·12/4 고용·12/10 FOMC 전까지는 추격보다 <b>눌림 분할</b>이 유리합니다. 대응은 ① 반도체·기판 보유 유지, 신규는 조정 시 ② 전력기기는 수주잔고 기반이나 <b>이틀 급등 후 추격 금지</b> ③ 보안·양자암호·지역화폐는 당일 상한가 다수로 <b>재료 소멸 시 변동성 큼</b> ④ <b>현금 10~20%</b> 유지입니다. 미 10년물 <b>5.08%</b>·WTI <b>86.8달러</b>·FOMC 25bp 인상 경계는 여전히 상단 부담입니다. 아래 전광판에서 테마·수급 흐름을 확인하시면 됩니다.</p>
     </div>
   </section>
 
@@ -860,7 +860,7 @@ footer b{color:#a9b8cb}
   <section id="news">
     <div class="sec-head">
       <h2>🤖 AI 뉴스 &amp; 감성 태깅 <span class="tag">퀀티랩 벤치마크</span></h2>
-      <p>3줄 요약 · 시장 영향도 배지 · 감성 필터(최신순 / 긍정 / 부정 / 중립) · 관련 수혜주 태그(누르면 전광판에서 바로 검색) <span class="nfnote">· AI 감성 태깅 기준 <b id="newsStamp">2026-12-02(수) 15:50 갱신</b></span></p>
+      <p>3줄 요약 · 시장 영향도 배지 · 감성 필터(최신순 / 긍정 / 부정 / 중립) · 관련 수혜주 태그(누르면 전광판에서 바로 검색) <span class="nfnote">· AI 감성 태깅 기준 <b id="newsStamp">2026-12-03(목) 15:50 갱신</b></span></p>
     </div>
     <div class="nfilter" id="newsFilter" role="group" aria-label="AI 뉴스 감성 필터">
       <button type="button" class="nfchip on" data-sent="all" aria-pressed="true" title="감성 구분 없이 전체 기사를 최신 발행순으로">최신순(전체) <i>0</i></button>
@@ -888,10 +888,10 @@ footer b{color:#a9b8cb}
   <!-- ================= DUAL ================= -->
   <section id="dual">
     <div class="sec-head">
-      <h2>🤝 외인·기관 쌍끌이 순매수 TOP10 <span class="tag" id="dualTag">12-01 수급 확정 · 12-02 종가</span></h2>
-      <p id="dualBasis">2026-12-01(화) 정규장 마감 확정 — 외국인·기관이 동시에 순매수한 종목 중 합산 순매수 <b>상위 10종목</b>(코스피·코스닥 시총 상위 771종목 유니버스, ETF 제외) · 막대 = 순매수 금액(억원) · 당일 종목별 전수 집계는 익일 07:30 공개돼 <b>12-01 확정치</b>로 반영, 카드 가격은 <b>12-02 정규장 종가</b> 기준</p>
+      <h2>🤝 외인·기관 쌍끌이 순매수 TOP10 <span class="tag" id="dualTag">12-02 수급 확정 · 12-03 종가</span></h2>
+      <p id="dualBasis">2026-12-02(수) 정규장 마감 확정 — 외국인·기관이 동시에 순매수한 종목 중 합산 순매수 <b>상위 10종목</b>(코스피·코스닥 시총 상위 718종목 유니버스, ETF 제외) · 막대 = 순매수 금액(억원) · 당일 종목별 전수 집계는 익일 07:30 공개돼 <b>12-02 확정치</b>로 반영, 카드 가격은 <b>12-03 정규장 종가</b> 기준</p>
       <p class="duallegend"><span class="lg"><i style="background:linear-gradient(90deg,#ef4444,#fb7185)"></i>외인 순매수</span><span class="lg"><i style="background:linear-gradient(90deg,#10b981,#34d399)"></i>기관 순매수</span><span class="lg"><i style="background:linear-gradient(90deg,#3b82f6,#60a5fa)"></i>순매도(파랑은 매도일 때만)</span></p>
-      <p id="dualStory" style="margin-top:3px;font-size:11px;color:#94a3b8">12-01 확정 수급 기준, 유니버스 771종목 가운데 외국인·기관이 함께 담은 종목은 89개(ETF 제외)였고 그중 합산 순매수 상위 10종목입니다. <b>삼성전기</b>에 외인 +1,008억·기관 +886억이 함께 들어와 1위(1,895억)였고, 효성중공업·한미반도체·SK·심텍·에이피알·아이씨티케이·셀트리온·포스코퓨처엠·현대오토에버로 전력기기·반도체 부품·화장품·바이오·2차전지에 동반 매수가 붙었습니다. 카드 등락률은 12-01 정규장 마감 기준입니다.</p>
+      <p id="dualStory" style="margin-top:3px;font-size:11px;color:#94a3b8">12-02 확정 수급 기준, 유니버스 718종목 가운데 외국인·기관이 함께 담은 종목은 92개(ETF 제외)였고 그중 합산 순매수 상위 10종목입니다. <b>삼성전자</b>에 외인 +2,454억·기관 +143억이 함께 들어와 1위(2,597억)였고, 효성중공업 301억·심텍 206억·이수페타시스 144억·SK텔레콤 135억·OCI홀딩스 117억·한화솔루션 116억 순으로 반도체 대형주와 전력기기·부품·통신에 동반 매수가 붙었습니다. 카드 등락률은 12-03 정규장 마감 기준입니다.</p>
     </div>
     <div class="dualgrid" id="dualGrid"></div>
   </section>
@@ -900,7 +900,7 @@ footer b{color:#a9b8cb}
   <section id="surge">
     <div class="sec-head">
       <h2>🚀 오늘의 급등 &amp; 왜 오르나요?</h2>
-      <p>12-02 <b>정규장 마감(15:30)</b> 등락률 +8% 이상 &amp; 거래대금 100억 이상(상한가 종목은 거래대금 무관 포함) · 외인·기관 수급은 12-01 정규장 마감 확정 기준(집계 없는 신규상장·소형주는 0억) · 카드 아래 <b>💡 한 줄 = 그날 실제 상승 사유</b>(보도·공시·리포트 확인, 확인되지 않은 종목은 '재료 미확인'으로 표기) · 마우스를 올리면 사유·근거와 최근 보도</p>
+      <p>12-03 <b>정규장 마감(15:30)</b> 등락률 +8% 이상 &amp; 거래대금 100억 이상(상한가 종목은 거래대금 무관 포함) · 외인·기관 수급은 12-02 정규장 마감 확정 기준(집계 없는 신규상장·소형주는 0억) · 카드 아래 <b>💡 한 줄 = 그날 실제 상승 사유</b>(보도·공시·리포트 확인, 확인되지 않은 종목은 '재료 미확인'으로 표기) · 마우스를 올리면 사유·근거와 최근 보도</p>
     </div>
     <div class="board" id="surgeGrid"></div>
   </section>
@@ -1000,7 +1000,7 @@ footer b{color:#a9b8cb}
   <footer>
     <div class="vcount" id="vcount"><span aria-hidden="true">👀</span> 오늘 <b id="vcToday">–</b> <span class="vcsep">·</span> 누적 <b id="vcTotal">–</b></div>
     <b>전업투자자 월억버핏의 실전 트레이딩 연구소 @chatstrange9</b> · 15년 직장근무를 마무리하고 월백·월천·월억에 도전하는 사람<br>
-    지수·국내 종목 시세: 네이버 금융 실시간(지연 0~20분) · 미국 10년물·나스닥 야간선물: 야후 파이낸스 · 실시간 속보: 네이버 금융 주요뉴스 · AI 뉴스·증권사 리포트·테마 시세·급등: <span id="ftNewsStamp">2026-12-02(수) 15:50 정규장 마감 갱신(국내 12/2 정규장 마감 · 미장 12/1 마감)</span> · 종목별 외인·기관 수급: 2026-12-01(화) 정규장 마감 확정 · 쌍끌이 TOP10: 네이버 금융 공개 수급 자동 수집 · 시장 전체 수급(코스피·코스닥 막대): 네이버 금융 5분 자동 갱신(개장 전·오류 시 확정치 폴백)<br>
+    지수·국내 종목 시세: 네이버 금융 실시간(지연 0~20분) · 미국 10년물·나스닥 야간선물: 야후 파이낸스 · 실시간 속보: 네이버 금융 주요뉴스 · AI 뉴스·증권사 리포트·테마 시세·급등: <span id="ftNewsStamp">2026-12-03(목) 15:50 정규장 마감 갱신(국내 12/3 정규장 마감 · 미장 12/2 마감)</span> · 종목별 외인·기관 수급: 2026-12-02(수) 정규장 마감 확정 · 쌍끌이 TOP10: 네이버 금융 공개 수급 자동 수집 · 시장 전체 수급(코스피·코스닥 막대): 네이버 금융 5분 자동 갱신(개장 전·오류 시 확정치 폴백)<br>
     본 페이지는 투자 참고용 데이터 전광판이며 투자 권유가 아닙니다. 모든 투자의 판단과 책임은 투자자 본인에게 있습니다.<br>
     제휴·광고 문의: ribelo1311@naver.com
     <div class="flinks">

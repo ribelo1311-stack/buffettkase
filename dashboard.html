@@ -282,7 +282,7 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 @media(max-width:760px){.blgrid{grid-template-columns:1fr;gap:9px}.biglinks{padding:16px 13px 14px;margin-top:20px}.blcard{padding:14px 14px}}
 
 /* ===== 플로팅 맨 위/맨 아래 버튼 ===== */
-.scrollnav{position:fixed;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:140;display:flex;flex-direction:column;gap:6px}
+.scrollnav{position:fixed;right:10px;bottom:64px;z-index:140;display:flex;flex-direction:column;gap:6px}
 .scrollnav button{width:44px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   border-radius:11px;border:1px solid #33465e;background:rgba(13,22,38,.93);color:#cbd5e1;cursor:pointer;font-family:inherit;
   line-height:1;backdrop-filter:blur(6px);box-shadow:0 8px 20px -12px rgba(0,0,0,.9);
@@ -297,7 +297,7 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .jumpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:130;
   display:grid;grid-template-columns:repeat(7,1fr);gap:1px;width:min(580px,calc(100% - 14px));
   background:rgba(12,18,29,.97);backdrop-filter:blur(10px);border:1px solid #2a3646;border-bottom:0;border-radius:15px 15px 0 0;
-  padding:5px 3px calc(3px + env(safe-area-inset-bottom));box-shadow:0 10px 26px rgba(0,0,0,.5)}
+  padding:5px 3px 5px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .jumpbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-width:0;background:none;border:0;border-radius:10px;padding:6px 2px 4px;cursor:pointer;color:#93a3b8;font-family:inherit;
   transition:color .15s}
@@ -309,23 +309,23 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .jumpbar button.on{color:#fff}
 .jumpbar button.on::before{transform:translateX(-50%) scaleX(1)}
 .jumpbar button.on span{color:#93c5fd}
-@media(min-width:769px){.scrollnav{bottom:calc(62px + env(safe-area-inset-bottom))}}
+@media(min-width:769px){.scrollnav{bottom:62px}}
 /* 모바일(≤768px): 바를 화면 최하단에 빈틈 없이 도킹(중앙정렬 transform 제거) +
    7버튼을 repeat(7,minmax(0,1fr))로 균등 배치 → 320~430px 어떤 폭에서도 잘림 0 */
 @media(max-width:768px){
   .jumpbar{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;margin:0;
     display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
     border-radius:14px 14px 0 0;border-bottom:0;
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    padding:6px 4px 5px;
     background:#0c121d;box-shadow:0 -8px 22px rgba(0,0,0,.45)}
   .jumpbar button{min-width:0;padding:4px 2px;font-size:10.5px;border-radius:8px}
   .jumpbar button em{font-size:17px}
   .jumpbar button span{font-size:10.5px;letter-spacing:-.3px;line-height:1.25}
   .jumpbar button::before{width:16px;height:2.5px;top:-1px}
-  .scrollnav{right:8px;bottom:calc(76px + env(safe-area-inset-bottom))}
+  .scrollnav{right:8px;bottom:72px}
 }
-.wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-.toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+.wrap{padding-bottom:92px}
+.toast{bottom:92px}
 
 /* ===== TOOLTIP ===== */
 #tip{position:fixed;z-index:200;max-width:340px;background:#0d1626;border:1px solid #33465e;
@@ -639,17 +639,16 @@ footer b{color:#a9b8cb}
 
 <style id="bk-bottomnav-css">
 /* ===== 버핏카세 공통 하단 바로가기 + 맨 위/맨 아래 (2026-12-03 통일) =====
-   WebView 호환: 그리드/min()/transform 미사용, flex 균등분배, env() 폴백 2단 선언,
-   바는 항상 left/right/bottom 0 도킹(미디어쿼리 의존 없음). */
+   WebView 호환: 그리드/min()/transform 미사용, flex 균등분배,
+   바는 항상 left/right/bottom 0 도킹(미디어쿼리 의존 없음).
+   2026-12-03 18:4x: 안드로이드 Edge-to-Edge 에서 safe-area inset 값이
+   시스템 내비게이션 바 높이(40~50px)만큼 바/본문 아래에 색 띠를 만들던 문제 → 고정값으로 교체. */
 body{padding-bottom:58px}
-body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .jumpbar{position:fixed;top:auto;right:0;bottom:0;left:0;margin:0;width:auto;max-width:none;
   z-index:130;display:flex;flex-wrap:nowrap;align-items:stretch;
   background:#0c121d;border:0;border-top:1px solid #2a3646;border-radius:0;
   box-shadow:0 -8px 22px rgba(0,0,0,.35);
-  padding:5px 5px 4px;
-  padding-bottom:4px;
-  padding-bottom:calc(4px + env(safe-area-inset-bottom,0px));
+  padding:5px 5px 5px;
   -webkit-transform:none;transform:none;
   font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
 .jumpbar>*{flex:1 1 0%;min-width:0;max-width:100%}
@@ -668,7 +667,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .jumpbar button.on::before,.jumpbar a.on::before{width:16px;height:2.5px;margin-left:-8px;top:0;
   border-radius:0 0 3px 3px;background:#3b82f6;-webkit-transform:none;transform:none}
 .scrollnav{position:fixed;top:auto;right:8px;left:auto;
-  bottom:62px;bottom:calc(62px + env(safe-area-inset-bottom,0px));
+  bottom:62px;
   z-index:140;display:flex;flex-direction:column;gap:5px;margin:0}
 .scrollnav button{display:block;box-sizing:border-box;width:38px;height:34px;margin:0;padding:0;
   border-radius:10px;border:1px solid #33465e;background:#101c2f;color:#cbd5e1;cursor:pointer;
@@ -679,7 +678,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
   margin-top:2px;letter-spacing:-.2px}
 .scrollnav button.off{opacity:.3}
 @media(max-width:768px){
-  .scrollnav{bottom:76px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .scrollnav{bottom:72px}
   .jumpbar button,.jumpbar a{padding:5px 1px 4px}
   .jumpbar button em,.jumpbar a em{font-size:17px}
   .jumpbar button span,.jumpbar a span{font-size:10px;letter-spacing:-.35px}
@@ -2629,22 +2628,8 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
     })
     .catch(function () {});
 })();
-</script>
-<!-- bk-bottomnav-start v20261203 -->
+</script><!-- bk-bottomnav-start v20261203 -->
 <!-- 시황판은 기존 7버튼 마크업/스크립트 유지, 공통 CSS만 적용 -->
-<script>
-(function(){
-  var bBot=document.getElementById('snBottom');
-  if(!bBot) return;
-  function yNow(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
-  function goBottom(){
-    try{ window.scrollTo({top:document.documentElement.scrollHeight, behavior:'smooth'}); }
-    catch(e){ window.scrollTo(0, document.documentElement.scrollHeight); }
-  }
-  function nudge(){ if((document.documentElement.scrollHeight - window.innerHeight) - yNow() > 40) goBottom(); }
-  bBot.addEventListener('click', function(){ setTimeout(nudge, 700); setTimeout(nudge, 1600); });
-})();
-</script>
 <!-- bk-bottomnav-end -->
 </body>
 </html>

@@ -118,17 +118,16 @@
 
 <style id="bk-bottomnav-css">
 /* ===== 버핏카세 공통 하단 바로가기 + 맨 위/맨 아래 (2026-12-03 통일) =====
-   WebView 호환: 그리드/min()/transform 미사용, flex 균등분배, env() 폴백 2단 선언,
-   바는 항상 left/right/bottom 0 도킹(미디어쿼리 의존 없음). */
+   WebView 호환: 그리드/min()/transform 미사용, flex 균등분배,
+   바는 항상 left/right/bottom 0 도킹(미디어쿼리 의존 없음).
+   2026-12-03 18:4x: 안드로이드 Edge-to-Edge 에서 safe-area inset 값이
+   시스템 내비게이션 바 높이(40~50px)만큼 바/본문 아래에 색 띠를 만들던 문제 → 고정값으로 교체. */
 body{padding-bottom:58px}
-body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .jumpbar{position:fixed;top:auto;right:0;bottom:0;left:0;margin:0;width:auto;max-width:none;
   z-index:130;display:flex;flex-wrap:nowrap;align-items:stretch;
   background:#0c121d;border:0;border-top:1px solid #2a3646;border-radius:0;
   box-shadow:0 -8px 22px rgba(0,0,0,.35);
-  padding:5px 5px 4px;
-  padding-bottom:4px;
-  padding-bottom:calc(4px + env(safe-area-inset-bottom,0px));
+  padding:5px 5px 5px;
   -webkit-transform:none;transform:none;
   font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
 .jumpbar>*{flex:1 1 0%;min-width:0;max-width:100%}
@@ -147,7 +146,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .jumpbar button.on::before,.jumpbar a.on::before{width:16px;height:2.5px;margin-left:-8px;top:0;
   border-radius:0 0 3px 3px;background:#3b82f6;-webkit-transform:none;transform:none}
 .scrollnav{position:fixed;top:auto;right:8px;left:auto;
-  bottom:62px;bottom:calc(62px + env(safe-area-inset-bottom,0px));
+  bottom:62px;
   z-index:140;display:flex;flex-direction:column;gap:5px;margin:0}
 .scrollnav button{display:block;box-sizing:border-box;width:38px;height:34px;margin:0;padding:0;
   border-radius:10px;border:1px solid #33465e;background:#101c2f;color:#cbd5e1;cursor:pointer;
@@ -158,7 +157,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
   margin-top:2px;letter-spacing:-.2px}
 .scrollnav button.off{opacity:.3}
 @media(max-width:768px){
-  .scrollnav{bottom:76px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .scrollnav{bottom:72px}
   .jumpbar button,.jumpbar a{padding:5px 1px 4px}
   .jumpbar button em,.jumpbar a em{font-size:17px}
   .jumpbar button span,.jumpbar a span{font-size:10px;letter-spacing:-.35px}
@@ -487,8 +486,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
       })
       .catch(function () {});
   })();
-  </script>
-<!-- bk-bottomnav-start v20261203 -->
+  </script><!-- bk-bottomnav-start v20261203 -->
 <nav class="jumpbar" id="jumpBar" aria-label="화면 바로가기">
   <button type="button" data-go="resultCard" class="on" aria-current="true" aria-label="계산결과"><em aria-hidden="true">💧</em><span>계산결과</span></button>
   <a href="season2026" aria-label="시즌"><em aria-hidden="true">📅</em><span>시즌</span></a>
@@ -556,12 +554,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
     if(bBot) bBot.classList.toggle('off', max-y<40);
   }
   if(bTop) bTop.addEventListener('click', function(){ goY(0); });
-  if(bBot) bBot.addEventListener('click', function(){
-    goY(document.documentElement.scrollHeight);
-    // 이미지·지연 로딩으로 문서 높이가 늘어나면 바닥까지 한 번 더 맞춘다
-    setTimeout(function(){ if((document.documentElement.scrollHeight - window.innerHeight) - yNow() > 40) goY(document.documentElement.scrollHeight); }, 700);
-    setTimeout(function(){ if((document.documentElement.scrollHeight - window.innerHeight) - yNow() > 40) goY(document.documentElement.scrollHeight); }, 1600);
-  });
+  if(bBot) bBot.addEventListener('click', function(){ goY(document.documentElement.scrollHeight); });
   window.addEventListener('scroll', syncSn, {passive:true});
   window.addEventListener('resize', syncSn);
   syncSn();

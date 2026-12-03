@@ -337,6 +337,56 @@ footer .links a:hover{border-color:#c9d2e4}
 </style>
 <meta name="google-adsense-account" content="ca-pub-5446199859929899">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5446199859929899" crossorigin="anonymous"></script>
+
+<style id="bk-bottomnav-css">
+/* ===== 버핏카세 공통 하단 바로가기 + 맨 위/맨 아래 (2026-12-03 통일) =====
+   WebView 호환: 그리드/min()/transform 미사용, flex 균등분배, env() 폴백 2단 선언,
+   바는 항상 left/right/bottom 0 도킹(미디어쿼리 의존 없음). */
+body{padding-bottom:58px}
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.jumpbar{position:fixed;top:auto;right:0;bottom:0;left:0;margin:0;width:auto;max-width:none;
+  z-index:130;display:flex;flex-wrap:nowrap;align-items:stretch;
+  background:#0c121d;border:0;border-top:1px solid #2a3646;border-radius:0;
+  box-shadow:0 -8px 22px rgba(0,0,0,.35);
+  padding:5px 5px 4px;
+  padding-bottom:4px;
+  padding-bottom:calc(4px + env(safe-area-inset-bottom,0px));
+  -webkit-transform:none;transform:none;
+  font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+.jumpbar>*{flex:1 1 0%;min-width:0;max-width:100%}
+.jumpbar button,.jumpbar a{position:relative;display:block;box-sizing:border-box;
+  background:none;border:0;border-radius:9px;padding:6px 2px 5px;
+  text-align:center;text-decoration:none;color:#93a3b8;cursor:pointer;
+  font-family:inherit;font-size:12px;font-weight:700;line-height:1.1;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-appearance:none;appearance:none}
+.jumpbar button em,.jumpbar a em{display:block;font-style:normal;font-size:18px;line-height:1.15;filter:saturate(1.05)}
+.jumpbar button span,.jumpbar a span{display:block;overflow:hidden;font-size:10.5px;font-weight:800;
+  letter-spacing:-.3px;line-height:1.25;white-space:nowrap}
+.jumpbar .on,.jumpbar a.on{color:#fff}
+.jumpbar .on span,.jumpbar a.on span{color:#93c5fd}
+.jumpbar .on::before{content:'';position:absolute;left:50%;top:0;width:16px;height:2.5px;margin-left:-8px;
+  border-radius:0 0 3px 3px;background:#3b82f6}
+.jumpbar button.on::before,.jumpbar a.on::before{width:16px;height:2.5px;margin-left:-8px;top:0;
+  border-radius:0 0 3px 3px;background:#3b82f6;-webkit-transform:none;transform:none}
+.scrollnav{position:fixed;top:auto;right:8px;left:auto;
+  bottom:62px;bottom:calc(62px + env(safe-area-inset-bottom,0px));
+  z-index:140;display:flex;flex-direction:column;gap:5px;margin:0}
+.scrollnav button{display:block;box-sizing:border-box;width:38px;height:34px;margin:0;padding:0;
+  border-radius:10px;border:1px solid #33465e;background:#101c2f;color:#cbd5e1;cursor:pointer;
+  font-family:inherit;line-height:1;
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.9);-webkit-appearance:none;appearance:none}
+.scrollnav button b{display:block;font-size:13px;font-weight:900;line-height:1}
+.scrollnav button i{display:block;font-style:normal;font-size:7px;font-weight:800;color:#8b98ab;
+  margin-top:2px;letter-spacing:-.2px}
+.scrollnav button.off{opacity:.3}
+@media(max-width:768px){
+  .scrollnav{bottom:76px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .jumpbar button,.jumpbar a{padding:5px 1px 4px}
+  .jumpbar button em,.jumpbar a em{font-size:17px}
+  .jumpbar button span,.jumpbar a span{font-size:10px;letter-spacing:-.35px}
+}
+.toast{bottom:70px}.toast{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+</style>
 </head>
 <body>
 
@@ -883,5 +933,85 @@ render();
   }).join('');
 })();
 </script>
+<!-- bk-bottomnav-start v20261203 -->
+<nav class="jumpbar" id="jumpBar" aria-label="화면 바로가기">
+  <button type="button" data-go="lost" aria-label="실종견"><em aria-hidden="true">🚨</em><span>실종견</span></button>
+  <button type="button" data-go="grid" class="on" aria-current="true" aria-label="보호동물"><em aria-hidden="true">🐾</em><span>보호동물</span></button>
+  <button type="button" data-go="shop" aria-label="용품"><em aria-hidden="true">🛒</em><span>용품</span></button>
+  <button type="button" data-go="partners" aria-label="파트너"><em aria-hidden="true">🤝</em><span>파트너</span></button>
+  <a href="dashboard" aria-label="시황"><em aria-hidden="true">📊</em><span>시황</span></a>
+</nav>
+<script>
+(function(){
+  var bar=document.getElementById('jumpBar');
+  var bTop=document.getElementById('snTop'), bBot=document.getElementById('snBottom');
+  function yNow(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function goY(y){
+    y=Math.max(0,y);
+    if ('scrollBehavior' in document.documentElement.style){
+      window.scrollTo({top:y, behavior:'smooth'});
+    } else { window.scrollTo(0,y); }
+  }
+  function jumpTarget(id){
+    var t=document.getElementById(id);
+    if(!t) return false;
+    var barH=bar ? bar.offsetHeight : 54;
+    goY(t.getBoundingClientRect().top + yNow() - (barH ? 10 : 0) - 8);
+    return true;
+  }
+  if(bar){
+    var btns=[].slice.call(bar.querySelectorAll('button[data-go],a[data-go]'));
+    btns.forEach(function(b){
+      b.addEventListener('click', function(ev){
+        var id=b.getAttribute('data-go');
+        var pre=b.getAttribute('data-pre');
+        ev.preventDefault();
+        btns.forEach(function(x){ x.classList.remove('on'); x.removeAttribute('aria-current'); });
+        b.classList.add('on'); b.setAttribute('aria-current','true');
+        if(pre){
+          var p=null;
+          try{ p=document.querySelector(pre); }catch(e){ p=null; }
+          if(p){ p.click(); setTimeout(function(){ jumpTarget(id); }, 380); return; }
+        }
+        jumpTarget(id);
+      });
+    });
+    // 스크롤 위치에 따라 현재 섹션 표시
+    var ticking=false;
+    window.addEventListener('scroll', function(){
+      if(ticking || !btns.length) return;
+      ticking=true;
+      setTimeout(function(){
+        ticking=false;
+        var off=(window.innerHeight||0)*0.32, cur=null;
+        btns.forEach(function(b){
+          var id=b.getAttribute('data-go'), t=document.getElementById(id);
+          if(!t) return;
+          var r=t.getBoundingClientRect();
+          if(r.top<=off && r.bottom>off) cur=b;
+        });
+        if(!cur) return;
+        btns.forEach(function(x){ x.classList.toggle('on', x===cur); });
+      }, 120);
+    }, {passive:true});
+  }
+  function syncSn(){
+    var y=yNow(), max=document.documentElement.scrollHeight-window.innerHeight;
+    if(bTop) bTop.classList.toggle('off', y<40);
+    if(bBot) bBot.classList.toggle('off', max-y<40);
+  }
+  if(bTop) bTop.addEventListener('click', function(){ goY(0); });
+  if(bBot) bBot.addEventListener('click', function(){
+    goY(document.documentElement.scrollHeight);
+    // 이미지·지연 로딩으로 문서 높이가 늘어나면 바닥까지 한 번 더 맞춘다
+    setTimeout(function(){ if((document.documentElement.scrollHeight - window.innerHeight) - yNow() > 40) goY(document.documentElement.scrollHeight); }, 700);
+    setTimeout(function(){ if((document.documentElement.scrollHeight - window.innerHeight) - yNow() > 40) goY(document.documentElement.scrollHeight); }, 1600);
+  });
+  window.addEventListener('scroll', syncSn, {passive:true});
+  window.addEventListener('resize', syncSn);
+  syncSn();
+})();
+</script>
+<!-- bk-bottomnav-end -->
 </body>
 </html>

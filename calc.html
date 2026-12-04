@@ -86,6 +86,19 @@
     .flinks a:hover { color: #CBD5E1; border-color: rgba(148, 163, 184, 0.42); }
     .flinks .sep { opacity: 0.3; }
 
+    /* ===== 크몽 1호 · 물타기 엑셀 시트 안내 카드 ===== */
+    .kmcard { display: block; margin: 0 0 16px; padding: 12px 14px 14px; border-radius: 14px;
+      border: 1px solid rgba(16, 185, 129, 0.38); background: linear-gradient(150deg, rgba(16, 185, 129, 0.13), rgba(19, 31, 55, 0.85));
+      text-decoration: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+    .kmcard .km-top { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .kmcard .km-ic { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      background: rgba(16, 185, 129, 0.18); font-size: 14px; line-height: 1; }
+    .kmcard .km-badge { font-size: 10.5px; font-weight: 900; color: #6EE7B7; letter-spacing: -0.2px; white-space: nowrap; }
+    .kmcard .km-go { margin-left: auto; font-size: 11px; font-weight: 900; color: #6EE7B7; white-space: nowrap; }
+    .kmcard b { display: block; font-size: 13.5px; font-weight: 900; color: #F1F5F9; letter-spacing: -0.3px; line-height: 1.4; word-break: keep-all; }
+    .kmcard .km-desc { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; color: #94A3B8; line-height: 1.55; word-break: keep-all; }
+    .kmcard:active { transform: scale(0.995); }
+
     /* ===== 하단 큰 바로가기 3종 (푸터 바로 위) ===== */
     .biglinks { margin-top: 22px; padding: 16px 14px 15px; border: 1px solid #26374f; border-radius: 16px; background: linear-gradient(160deg, #101b2e, #0d1626); }
     .biglinks .bh { font-size: 13.5px; font-weight: 900; letter-spacing: -0.3px; margin-bottom: 11px; color: #f1f5f9; }
@@ -303,6 +316,17 @@ body{padding-bottom:58px}
         </tbody>
       </table>
     </div>
+
+    <!-- 크몽 1호 · 물타기 엑셀 시트 안내 (새 탭) -->
+    <a class="kmcard" id="kmongSheetCard" href="https://kmong.com/gig/865547" target="_blank" rel="noopener noreferrer">
+      <span class="km-top">
+        <span class="km-ic" aria-hidden="true">📗</span>
+        <span class="km-badge">크몽 1호 · 엑셀 템플릿</span>
+        <span class="km-go">크몽에서 보기 →</span>
+      </span>
+      <b>이 계산을 매일 한다면 — 물타기 계산기 엑셀 시트 + 가이드PDF</b>
+      <span class="km-desc">목표 평단 역산 · 비중 도넛차트 · 3회 분할 시뮬레이터 · 시트 5개 + A4 13쪽 가이드 · 5,000원</span>
+    </a>
 
     <!-- 구글 애드센스 광고 영역 자리 -->
     <div class="ad-placeholder">

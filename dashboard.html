@@ -438,6 +438,32 @@ td.name .d{display:inline-block;width:5px;height:5px;border-radius:50%;margin-ri
 .nempty{grid-column:1/-1;padding:22px 14px;text-align:center;font-size:12px;color:#8b98ab;line-height:1.6;
   background:#0f1725;border:1px dashed #2d3a4b;border-radius:9px}
 .nempty b{color:#c7d2e0}
+/* 이전 날짜 AI 뉴스 접기/펼치기 */
+.nmore{display:flex;justify-content:center;padding:11px 0 1px}
+.nmore[hidden]{display:none}
+.nmorebtn{font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.3;padding:8px 18px;border-radius:22px;
+  border:1px solid var(--line2);background:#16202f;color:#cbd5e1;cursor:pointer;max-width:100%}
+.nmorebtn:hover{background:#1c2a3c;color:#fff;border-color:#4a6382}
+.nmorebtn:focus-visible{outline:2px solid #38bdf8;outline-offset:1px}
+.nmorebtn b{color:#fde68a;font-variant-numeric:tabular-nums}
+.ncard.nold{display:none}
+#newsCards.newsopen .ncard.nold{display:flex}
+/* '유기견 카더라' 블로그 배너 (반려용품 코너 자리) */
+.kdblog{margin:16px 0 0}
+.kdb{display:flex;align-items:center;gap:13px;padding:15px 17px;text-decoration:none;
+  background:linear-gradient(115deg,#161207,#1d1709 45%,#0d1826);border:1px solid #4a3a12;border-radius:11px;
+  transition:border-color .15s}
+.kdb:hover{border-color:#8a6a1e}
+.kdb-ic{flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;
+  background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.32);border-radius:50%}
+.kdb-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.kdb-tx b{font-size:13px;font-weight:900;color:#fde68a;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.kdb-tx b em{font-style:normal;font-size:10px;font-weight:800;color:#0b1220;background:#f6dfa0;border-radius:20px;padding:2px 8px}
+.kdb-tx>span{font-size:11.5px;color:#c7b189;line-height:1.5}
+.kdb-go{flex:0 0 auto;margin-left:auto;font-size:11.5px;font-weight:900;color:#fde68a;white-space:nowrap;
+  border:1px solid rgba(240,180,41,.4);background:rgba(240,180,41,.1);border-radius:20px;padding:7px 13px}
+.kdb:hover .kdb-go{background:rgba(240,180,41,.22);color:#fff}
+@media(max-width:560px){.kdb{flex-wrap:wrap;gap:10px;padding:13px 14px}.kdb-go{margin-left:0;width:100%;text-align:center}}
 @media(max-width:480px){.nfilter{gap:5px;padding:7px 8px}.nfchip{font-size:10.5px;padding:4px 8px}
   .nfnote{margin-left:0;width:100%;order:9}.nempty{padding:18px 12px}}
 
@@ -824,7 +850,6 @@ body{padding-bottom:58px}
     <a href="#news">🤖 AI 뉴스·감성</a>
     <a href="#dual">🤝 외인·기관 쌍끌이</a>
     <a href="#surge">🚀 오늘의 급등</a>
-    <a href="#dogs">🐶 동행 레이더</a>
   </nav>
 
   <!-- ================= AD BANNER 1 (TOP) ================= -->
@@ -928,7 +953,7 @@ body{padding-bottom:58px}
   <section id="news">
     <div class="sec-head">
       <h2>🤖 AI 뉴스 &amp; 감성 태깅 <span class="tag">퀀티랩 벤치마크</span></h2>
-      <p>3줄 요약 · 시장 영향도 배지 · 감성 필터(최신순 / 긍정 / 부정 / 중립) · 관련 수혜주 태그(누르면 전광판에서 바로 검색) <span class="nfnote">· AI 감성 태깅 기준 <b id="newsStamp">2026-12-11(금) 07:30 갱신</b></span></p>
+      <p>3줄 요약 · 시장 영향도 배지 · 감성 필터(최신순 / 긍정 / 부정 / 중립) · 관련 수혜주 태그(누르면 전광판에서 바로 검색) · 기본은 <b>최근 발행일 2일치</b>만 펼치고 <b>이전 AI 뉴스는 접어</b> 둡니다(아래 버튼으로 펼치기/접기) <span class="nfnote">· AI 감성 태깅 기준 <b id="newsStamp">2026-12-11(금) 07:30 갱신</b></span></p>
     </div>
     <div class="nfilter" id="newsFilter" role="group" aria-label="AI 뉴스 감성 필터">
       <button type="button" class="nfchip on" data-sent="all" aria-pressed="true" title="감성 구분 없이 전체 기사를 최신 발행순으로">최신순(전체) <i>0</i></button>
@@ -938,6 +963,9 @@ body{padding-bottom:58px}
       <span class="nfnote" id="newsFilterNote">최신 발행순 ↓</span>
     </div>
     <div class="ncards" id="newsCards"></div>
+    <div class="nmore" id="newsMoreWrap" hidden>
+      <button type="button" class="nmorebtn" id="newsMoreBtn" aria-controls="newsCards" aria-expanded="false">이전 AI 뉴스 <b>0</b>건 더보기 ▾</button>
+    </div>
   </section>
 
   <!-- ================= AD BANNER 2 (MIDDLE) ================= -->
@@ -973,40 +1001,16 @@ body{padding-bottom:58px}
     <div class="board" id="surgeGrid"></div>
   </section>
 
-  <!-- ================= DOGS ================= -->
-  <section id="dogs">
-    <div class="sec-head">
-      <h2>🐶 월억버핏의 동행 <span class="tag g">긴급 구조 &amp; 평생 가족 찾기</span>
-        <a href="pets.html" style="font-size:11.5px;font-weight:900;color:#fde68a;background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.35);border-radius:20px;padding:3px 10px;white-space:nowrap">🐾 유기동물 전용관 (/pets) →</a></h2>
-      <p>전국 보호소 공고(경기·인천·서울·부산·울산·제주) + 평택 보호소 공고중 6마리 · 실제 사진 · 사지 말고 입양해 주세요</p>
-    </div>
-    <div class="dogwrap">
-      <!-- 1. 크고 시원한 실종견/주인 찾는 아이 HERO 배너 -->
-      <div id="lostHero"></div>
-
-      <!-- 1-2. 임보·구조(PAWARDING) 미리보기 — /pets 혼합 개편과 같은 기준(강아지·고양이만) -->
-      <div class="pawstrip" id="pawStrip"></div>
-
-      <!-- 2. 오정보 방지 및 보호소 유선 안내 -->
-      <div class="dognote">
-        <b>🚨 오정보 방지 및 보호소 유선 문의 안내</b> — 보호소에 전화하실 때는 반드시 공고의 <b>'공고번호'</b>를 메모하신 후 말씀해 주셔야 착오 없이 즉시 해당 아이를 찾으실 수 있습니다. 방문 전 유선 상담 및 「동물사랑배움터」 온라인 교육 수료가 필수입니다.
-      </div>
-
-      <!-- 3. 전국 보호소 지역별 긴급 공고 아이들 실사 카드 그리드 (data.js dogs.urgentDogs) -->
-      <div class="ps-head" style="margin:2px 0 8px"><b style="color:#fde68a">🏢 전국 동물보호센터 · 지역별 긴급 공고</b><span>카드마다 해당 보호소명·연락처가 표시됩니다 · 공고번호를 메모해 그 보호소로 문의하세요 · 2026-11-27 최신 공고로 정리했습니다(마감 지난 공고는 새 공고로 교체)</span></div>
-      <div class="dogs" id="dogGrid"></div>
-
-      <!-- 4. 더 사랑스러운 강아지 더보기 배너 -->
-      <div id="moreDogsBanner"></div>
-
-      <!-- 5. 반려용품 / 간식 (Weekly Pick + 쿠팡 + 네이버) -->
-      <div class="cpbanner">
-        <div class="t" id="cpTitle">🐾 월억버핏's Weekly Pick : 이번 주 인기 반려용품 &amp; 밍키 최애 꿀템</div>
-        <div class="d" id="cpSubtitle">매주 클릭수와 판매량이 가장 높은 베스트 상품으로 엄선 교체됩니다 · 월억버핏 실구매템 포함</div>
-        <div class="cplinks" id="cpLinks"></div>
-        <div class="disclosure" id="cpDisclosure"></div>
-      </div>
-    </div>
+  <!-- ================= 유기견 카더라 블로그 배너 ================= -->
+  <section class="kdblog" id="karderaBlog" aria-label="유기견 카더라 블로그">
+    <a class="kdb" href="https://blog.naver.com/PostList.naver?blogId=ribelo1311&amp;categoryNo=9" target="_blank" rel="noopener">
+      <span class="kdb-ic" aria-hidden="true">🐾</span>
+      <span class="kdb-tx">
+        <b>유기견 카더라 <em>월억버핏 네이버 블로그</em></b>
+        <span>유기견 임보 이야기와 밍키 간식·용품·훈련 노하우 — 블로그 '유기견 임보와 댕댕이 이야기'에 쌓고 있습니다</span>
+      </span>
+      <span class="kdb-go">블로그에서 보기 →</span>
+    </a>
   </section>
 
   <!-- ================= BUSINESS & SPONSORSHIP ================= -->
@@ -1100,7 +1104,7 @@ body{padding-bottom:58px}
   <button type="button" data-go="radar" aria-label="목표가 레이더"><em aria-hidden="true">🎯</em><span>레이더</span></button>
   <button type="button" data-go="news" aria-label="AI 뉴스"><em aria-hidden="true">📰</em><span>뉴스</span></button>
   <button type="button" data-go="msSchedule" aria-label="증시 일정"><em aria-hidden="true">📅</em><span>일정</span></button>
-  <button type="button" data-go="dogs" aria-label="유기동물 동행"><em aria-hidden="true">🐶</em><span>동행</span></button>
+  <a href="pets.html" aria-label="유기동물 전용관으로 이동"><em aria-hidden="true">🐾</em><span>동행</span></a>
 </nav>
 
 <!-- TOOLTIP -->
@@ -1777,18 +1781,45 @@ body{padding-bottom:58px}
       <div class="ntags">${(n.tags||[]).map(t=>`<span class="ntag" data-q="${t.q||t.label}">${t.label}</span>`).join('')}</div>
       <div class="nmeta">${n.link?`<a href="${n.link}" target="_blank" rel="noopener" style="color:#93c5fd">원문 보기 ↗</a>`:''}<span>${n.date||''}</span></div>`;
   }
+  /* 최근 발행일 2일치(예: 12/11·12/10)만 펼치고, 그 이전 날짜 뉴스는 접어 둔다. */
+  const newsDayOf = o => Math.floor(o.k / 10000);
+  const newsDayKeys = [...new Set(newsAll.map(newsDayOf).filter(Boolean))].sort((a,b) => b - a);
+  const newsFreshDays = new Set(newsDayKeys.slice(0, 2));
+  const newsDayLabel = k => String(k).slice(4,6) + '/' + String(k).slice(6,8);
+  const newsFreshLabel = newsDayKeys.slice(0, 2).map(newsDayLabel).join('·');
+  let newsOlderOpen = false;   /* '이전 AI 뉴스 더보기'로 펼친 상태 */
+  const newsMoreWrap = $('#newsMoreWrap');
+  const newsMoreBtn = $('#newsMoreBtn');
+
   function renderNews(){
     const rows = newsAll.filter(o => newsSent === 'all' || newsSentOf(o.n) === newsSent);
+    const freshRows = rows.filter(o => newsFreshDays.has(newsDayOf(o)));
+    const olderRows = rows.filter(o => !newsFreshDays.has(newsDayOf(o)));
+    /* 감성 필터 결과가 이전 날짜에만 있으면 숨은 채로 두지 않고 자동으로 펼친다. */
+    if (!freshRows.length && olderRows.length) newsOlderOpen = true;
     newsBox.innerHTML = '';
-    rows.forEach(({ n }) => {
+    newsBox.classList.toggle('newsopen', newsOlderOpen);
+    rows.forEach(o => {
       const card = el('div','ncard');
-      card.innerHTML = newsCardHTML(n);
+      if (!newsFreshDays.has(newsDayOf(o))) card.classList.add('nold');
+      card.innerHTML = newsCardHTML(o.n);
       newsBox.appendChild(card);
     });
     if (!rows.length){
       newsBox.innerHTML = `<div class="nempty">${newsSent === 'all'
         ? '표시할 <b>AI 뉴스</b>가 아직 없습니다. 잠시 후 다시 확인해 주세요.'
         : `이번에는 <b>${NEWS_LABEL[newsSent]}</b> 감성 뉴스가 없습니다. <b>최신순(전체)</b>를 누르면 전체 뉴스를 볼 수 있습니다.`}</div>`;
+    }
+    if (newsMoreWrap && newsMoreBtn){
+      if (olderRows.length){
+        newsMoreWrap.hidden = false;
+        newsMoreBtn.setAttribute('aria-expanded', newsOlderOpen ? 'true' : 'false');
+        newsMoreBtn.innerHTML = newsOlderOpen
+          ? `AI 뉴스 접기 ▴ <b>${olderRows.length}</b>건 이전 날짜 숨기기`
+          : `이전 AI 뉴스 <b>${olderRows.length}</b>건 더보기 ▾`;
+      } else {
+        newsMoreWrap.hidden = true;
+      }
     }
     if (newsFilter){
       newsFilter.querySelectorAll('.nfchip').forEach(b => {
@@ -1798,16 +1829,27 @@ body{padding-bottom:58px}
         const i = b.querySelector('i'); if (i) i.textContent = newsCount[b.dataset.sent];
       });
       const note = $('#newsFilterNote');
-      if (note) note.textContent = (newsSent === 'all')
-        ? `최신 발행순 \u2193 \u00b7 전체 ${newsCount.all}건`
-        : `${NEWS_LABEL[newsSent]} ${newsCount[newsSent]}건 \u00b7 최신 발행순 \u2193`;
+      if (note){
+        const head = (newsSent === 'all')
+          ? `최신 발행순 \u2193 \u00b7 전체 ${newsCount.all}건`
+          : `${NEWS_LABEL[newsSent]} ${newsCount[newsSent]}건 \u00b7 최신 발행순 \u2193`;
+        const tail = [];
+        if (freshRows.length && newsFreshLabel) tail.push(`${newsFreshLabel} ${freshRows.length}건 펼침`);
+        if (olderRows.length) tail.push(`이전 날짜 ${olderRows.length}건 ${newsOlderOpen ? '펼침' : '접힘'}`);
+        note.textContent = tail.length ? head + ' \u00b7 ' + tail.join(' \u00b7 ') : head;
+      }
     }
   }
   renderNews();
+  if (newsMoreBtn) newsMoreBtn.addEventListener('click', () => {
+    newsOlderOpen = !newsOlderOpen;
+    renderNews();
+  });
   if (newsFilter) newsFilter.addEventListener('click', e => {
     const b = e.target.closest('.nfchip'); if (!b) return;
     const s = b.dataset.sent;
     newsSent = (s === 'pos' || s === 'neg' || s === 'neu') ? s : 'all';
+    newsOlderOpen = false;   /* 필터를 바꾸면 최근 2일 보기로 되돌리고, 필요하면 위에서 자동 펼침 */
     renderNews();
   });
   newsBox.addEventListener('click', e => {
@@ -1921,158 +1963,10 @@ body{padding-bottom:58px}
     sg.appendChild(card);
   });
 
-  /* ---------- 유기견 ---------- */
-  // 1. 크고 시원한 실종견 HERO 배너
-  const lh = $('#lostHero');
-  const fl = (D.dogs && D.dogs.featuredLost) ? D.dogs.featuredLost : null;
-  if (fl && lh) {
-    lh.innerHTML = `<div class="lost-hero">
-      <div class="lh-photo">
-        <img src="${fl.photo}" alt="${fl.title}" onerror="this.onerror=null;this.src='${fl.remotePhoto||fl.photo}'">
-        <span class="lh-badge">🚨 주인을 찾습니다</span>
-      </div>
-      <div class="lh-content">
-        <h3>${fl.title} <span style="font-size:11px;color:#38bdf8;font-weight:700">(${fl.id})</span></h3>
-        <div class="lh-loc">📍 발견 장소: ${fl.location}</div>
-        <div class="lh-desc">${fl.traits}</div>
-        <div class="lh-actions">
-          <a class="lh-btn call" href="tel:${fl.tel}">📞 전화 제보 (${fl.tel})</a>
-          <a class="lh-btn site" href="${fl.url||'https://pawday.kr/shelters/pyeongtaeksidongmulbohosenteo'}" target="_blank" rel="noopener">🌐 실종 공고 사이트 ↗</a>
-          <span style="font-size:11px;color:#94a3b8;margin-left:4px">관할: ${fl.center}</span>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  // 2. 임보·구조(PAWARDING) 미리보기 — /pets 혼합 개편과 같은 기준(강아지·고양이만, 거북한 사진 제외)
-  //    data.js의 dogs 객체는 07:30·13:00·15:50 정기 갱신이 새로 만들기 때문에, 이 미리보기 데이터는
-  //    dashboard.html 안에 둔다(정기 갱신에도 사라지지 않게). 원천은 projects/_build/pets_mix/paw_data.json.
-  const PAW_PREVIEW = [
-    { name:'서초 인형 같은 푸들', sp:'강아지', flair:'보호소공고', badge:'공고 12/07 마감', status:'서울 서초 · 2026년생 · 수컷',
-      info:'2026년생 · 수컷 · 3.5kg · 서울 서초',
-      summary:'11월 27일 서초 본마을길에서 구조된 갈색 푸들. 기록에 "온순하고 사람을 좋아함, 인형같이 생긴 미견"이라고 적혀 있습니다.',
-      posted:'2026-11-27', author:'서초 동물사랑센터', url:'https://pawarding.com/ko/post/55136', photo:'assets/pets/pw/55136.webp' },
-    { name:'인천 부평 러시안 블루', sp:'고양이', flair:'보호소공고', badge:'공고 12/07 마감', status:'인천 남동 · 2026년생(60일 미만)',
-      info:'2026년생(60일 미만) · 암컷 · 5.00kg · 인천 남동',
-      summary:'11월 26일 남동구 논현동에서 보호된 회색 러시안 블루. "눈이 땡그랗고 보들말랑하게 생겼음, 잘 늘어남"이라고 기록돼 있습니다.',
-      posted:'2026-11-27', author:'시민동물병원', url:'https://pawarding.com/ko/post/55148', photo:'assets/pets/pw/55148.webp' },
-    { name:'김제 말티즈', sp:'강아지', flair:'보호소공고', badge:'공고 12/14 마감', status:'전북 김제 · 2022년생 · 암컷',
-      info:'2022년생 · 암컷 · 2kg · 전북 김제',
-      summary:'11월 27일 김제 용지면 부근에서 보호된 흰색 말티즈. 보호소 기록에 "머리가 멋짐"이라고 적힌 2kg 소형견입니다.',
-      posted:'2026-11-27', author:'전북 말 산업복합센터', url:'https://pawarding.com/ko/post/55169', photo:'assets/pets/pw/55169.webp' }
-  ];
-  const pawStrip = $('#pawStrip');
-  if (pawStrip) {
-    pawStrip.innerHTML = `<div class="ps-head">
-        <b>🏠 임보·구조 · 전국 (PAWARDING)</b>
-        <span>2026-11-27 최신 보호소 공고 12건 중 3건 미리보기 · 사진은 각 글의 실제 첨부 이미지</span>
-        <a href="pets.html">전체 18건 보기 →</a>
-      </div>
-      <div class="dogs">${PAW_PREVIEW.map(p => `
-        <div class="dog paw">
-          <div class="ph"><img src="${p.photo}" alt="${p.name} (${p.sp})" loading="lazy"></div>
-          <span class="b">🏠 ${p.flair}</span>
-          <span class="dd" style="background:linear-gradient(135deg,#0d9488,#047857);border-color:#0d9488;color:#fff">${p.badge}</span>
-          <div class="info">
-            <h4>${p.name} <em style="font-size:10.5px;color:#94a3b8;font-weight:400">(${p.sp})</em></h4>
-            <div class="meta" style="color:#5eead4;font-weight:800;font-size:10.5px">${p.info}</div>
-            <div class="traits">${p.summary}</div>
-            <div class="shelter">📌 ${p.status} · 원문 등록 ${p.posted} · 작성자 ${p.author}</div>
-            <div class="dog-actions">
-              <a class="dog-btn paw" href="${p.url}" target="_blank" rel="noopener">PAWARDING 원문·연락 ↗</a>
-            </div>
-          </div>
-        </div>`).join('')}</div>`;
-  }
-
-  // 3. 긴급 아이들 실사 카드 그리드
-  const dgrid = $('#dogGrid');
-  const urgentList = (D.dogs && D.dogs.urgentDogs) ? D.dogs.urgentDogs : [];
-  /* 공고 마감일(M/D)에서 남은 날짜를 화면에서 다시 계산 — data.js를 갱신하지 않아도 D-day 배지와 빨간 배지가 어깋나지 않게 힌다 */
-  const daysLeftOf = (d) => {
-    const m = /\((\d{1,2})\/(\d{1,2})\s*마감\)/.exec(d.dday || '');
-    if (!m) return null;
-    const now = new Date();
-    let t = new Date(now.getFullYear(), +m[1]-1, +m[2]);
-    if (t - now < -180*86400000) t = new Date(now.getFullYear()+1, +m[1]-1, +m[2]);
-    const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.round((t - a)/86400000);
-  };
-  const ddayText = (d) => {
-    const n = daysLeftOf(d);
-    const mm = /\((\d{1,2}\/\d{1,2})\s*마감\)/.exec(d.dday || '');
-    if (n === null || !mm) return d.dday;
-    const head = n > 0 ? ('D-' + n) : (n === 0 ? 'D-DAY' : '공고 종료');
-    return head + ' (' + mm[1] + ' 마감)';
-  };
-  urgentList.forEach(d => {
-    const c = el('div','dog');
-    const left = daysLeftOf(d);
-    const isUrgent = d.urgent || (left !== null && left <= 5) || (d.dday && d.dday.includes('만료'));
-    c.innerHTML = `<div class="ph">
-        <img src="${d.photo}" alt="${d.breed}" loading="lazy" onerror="this.onerror=null;this.src='${d.remotePhoto||d.photo}'">
-      </div>
-      <span class="b">${d.found||'경기 평택'}</span>
-      <span class="dd" style="background:${isUrgent?'rgba(239,68,68,.25)':'rgba(234,179,8,.2)'};border-color:${isUrgent?'#ef4444':'#eab308'};color:${isUrgent?'#fca5a5':'#fde68a'}">${ddayText(d)}</span>
-      <div class="info">
-        <h4>${d.breed} <em style="font-size:10.5px;color:#94a3b8;font-weight:400">(${d.age}, ${d.weight})</em></h4>
-        <div class="meta" style="color:#38bdf8;font-weight:800;font-size:10.5px">📋 ${d.id}</div>
-        <div class="traits">${d.traits}</div>
-        <div class="shelter" style="font-size:10px;color:#64748b;margin-bottom:6px">보호: ${d.center}</div>
-        <div class="dog-actions">
-          <a class="dog-btn call" href="tel:${d.tel}">📞 입양 문의</a>
-          <a class="dog-btn site" href="${d.url||'https://pawday.kr/shelters/pyeongtaeksidongmulbohosenteo'}" target="_blank" rel="noopener">🌐 상세 사이트 ↗</a>
-        </div>
-      </div>`;
-    dgrid.appendChild(c);
-  });
-
-  // 3. 더 사랑스러운 강아지 더보기 배너
-  const mdb = $('#moreDogsBanner');
-  const ms = (D.dogs && D.dogs.moreSection) ? D.dogs.moreSection : null;
-  if (ms && mdb) {
-    mdb.innerHTML = `<div class="more-dogs-banner">
-      <div class="mdb-text">
-        <b>${ms.title}</b>
-        <span>${ms.desc}</span>
-      </div>
-      <div class="mdb-actions">
-        <a class="mdb-btn call" href="tel:${ms.tel}">📞 평택 보호센터 (${ms.tel})</a>
-        <a class="mdb-btn site" href="${ms.shelterUrl||'https://pawday.kr/shelters/pyeongtaeksidongmulbohosenteo'}" target="_blank" rel="noopener">🐶 보호동물 전체 보기 ↗</a>
-        <a class="mdb-btn portal" href="${ms.portalUrl||'https://www.animal.go.kr/front/index.do'}" target="_blank" rel="noopener">🏛️ 국가동물보호시스템 ↗</a>
-      </div>
-    </div>`;
-  }
-
-  // 4. 반려용품 (Weekly Pick + 쿠팡 + 네이버)
-  if (D.coupangTitle && $('#cpTitle')) $('#cpTitle').textContent = D.coupangTitle;
-  if (D.coupangSubtitle && $('#cpSubtitle')) $('#cpSubtitle').textContent = D.coupangSubtitle;
-  const cpl = $('#cpLinks');
-  (D.coupang||[]).forEach(p => {
-    const item = el('div','cpitem');
-    if (p.label) {
-      const nm = el('div','cpname');
-      nm.appendChild(document.createTextNode(p.label));
-      if (p.price) { const b = el('b'); b.textContent = p.price; nm.appendChild(document.createTextNode(' ')); nm.appendChild(b); }
-      item.appendChild(nm);
-    }
-    const row = el('div','cprow');
-    if (p.naverUrl) {
-      const a = el('a','cplink cp-store');
-      a.href = p.naverUrl; a.target = '_blank'; a.rel = 'noopener sponsored';
-      a.textContent = (p.naverText || '네이버 스토어') + ' ↗';
-      row.appendChild(a);
-    }
-    if (p.url) {
-      const a = el('a','cplink cp-main');
-      a.href = p.url; a.target = '_blank'; a.rel = 'noopener nofollow sponsored';
-      a.textContent = (p.urlText || (p.label || '상품') + ' · 쿠팡') + ' ↗';
-      row.appendChild(a);
-    }
-    item.appendChild(row);
-    cpl.appendChild(item);
-  });
-  $('#cpDisclosure').textContent = D.coupangNote || '';
+  /* ---------- 유기견 동행 ----------
+     대시보드 안의 동행 섹션(#dogs)과 반려용품 코너(.cpbanner)를 없애고, 유기동물 동선은
+     독립 전용관(pets.html = /pets)과 '유기견 카더라' 블로그 배너로 모았다.
+     pets.html·data.js는 말랑이 영역이라 이 페이지에서는 읽지도 쓰지도 않는다. */
 
   /* ================= 실시간 시세 연동 (Cloudflare Worker, 무료) ================= */
   const WORKER = 'https://buffettkase-quote.ribelo1311.workers.dev';

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>문의 · 버핏카세 (월억버핏)</title>
+<meta name="naver-site-verification" content="179eab886c7dde3e52341835dab2969e66cdc807" />
+<meta name="google-site-verification" content="_ft3sJsLoNq8qK5OzqchVg0ZBUdR3TMiyNhJTISoV9o" />
+<meta name="description" content="버핏카세 문의·제안·오류 제보 창구입니다. 메일 주소를 페이지에 노출하지 않고 폼으로만 접수합니다.">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="문의 · 버핏카세">
+<meta property="og:description" content="물타기 계산기 · 실시간 시황판 · 유기동물 보호소 레이더 — 무엇을, 왜, 어떻게 만드는지 안내합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buffettkase.pages.dev/contact">
+<meta property="og:site_name" content="버핏카세 · 월억버핏">
+<link rel="canonical" href="https://buffettkase.pages.dev/contact">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa; --card:#fff; --line:#e6e9f2; --line2:#eef0f6;
+  --tx:#171d2b; --tx2:#3d465c; --mut:#6f7a90;
+  --brand:#f0b429; --brand2:#b45309; --mint:#10b981; --mint2:#047857;
+  --rose:#e11d48; --rose2:#be123c; --blue:#2563eb;
+  --sh:0 1px 2px rgba(23,29,43,.04), 0 8px 24px -12px rgba(23,29,43,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-size:14px;line-height:1.65;
+  background-image:radial-gradient(680px 380px at 12% -8%,rgba(240,180,41,.12),transparent 65%),radial-gradient(620px 360px at 92% -4%,rgba(16,185,129,.10),transparent 62%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+
+/* HEADER */
+.topbar{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.93);backdrop-filter:blur(12px) saturate(1.2);
+  border-bottom:1px solid var(--line);padding:0 16px}
+.topbar .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand .paw{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(135deg,#fff3cf,#ffe08a);border:1px solid #f6dfa0;flex:0 0 auto}
+.brand .bt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand b{font-size:15.5px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
+.brand span{font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navm{margin-left:auto;display:flex;gap:7px;flex-wrap:nowrap}
+.navm a{font-size:12px;font-weight:800;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+  color:var(--tx2);background:#fff;white-space:nowrap;transition:.15s}
+.navm a:hover{border-color:#c9d2e4;color:var(--tx);transform:translateY(-1px)}
+@media(max-width:640px){
+  .topbar .in{height:auto;padding:9px 0;flex-wrap:wrap;gap:8px}
+  .brand span{display:none}
+  .navm{width:100%;margin-left:0}
+  .navm a{flex:1;text-align:center;padding:7px 6px;font-size:11.5px}
+}
+
+/* HERO */
+.hero{padding:26px 0 4px}
+.hero .kick{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--brand2);
+  background:#fffaec;border:1px solid #f6e0ae;border-radius:999px;padding:5px 11px}
+.hero h1{margin-top:11px;font-size:27px;line-height:1.3;font-weight:900;letter-spacing:-.9px}
+.hero h1 em{font-style:normal;color:var(--brand2);background:linear-gradient(180deg,transparent 62%,rgba(240,180,41,.38) 62%)}
+.hero p.lead{margin-top:10px;font-size:13.5px;color:var(--tx2)}
+@media(max-width:760px){.hero h1{font-size:21px}}
+
+/* WHO */
+.who{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh);
+  display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.who .av{flex:0 0 auto;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:27px;
+  background:linear-gradient(135deg,#fff3cf,#ffe08a);border:1px solid #f6dfa0}
+.who .txt{flex:1 1 260px;min-width:0}
+.who .txt .nm{font-size:15px;font-weight:900;letter-spacing:-.4px}
+.who .txt .nm span{font-size:11.5px;font-weight:800;color:var(--mut);margin-left:6px}
+.who .txt p{margin-top:7px;font-size:13px;color:var(--tx2)}
+.who .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.who .tags span{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#f7f9fc;border:1px solid var(--line);color:var(--tx2)}
+
+/* SECTION */
+section{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--sh)}
+section > h2{font-size:15.5px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+section > h2 .n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;
+  background:#fff7e3;border:1px solid #f4dfae;color:#8a5a06}
+section h3{font-size:13px;font-weight:900;color:var(--tx2);margin:13px 0 6px}
+section p{font-size:13px;color:var(--tx2);margin-bottom:8px}
+section p:last-child{margin-bottom:0}
+section ul{margin:0 0 8px 0;padding-left:17px;font-size:13px;color:var(--tx2)}
+section li{margin-bottom:5px}
+section li::marker{color:#c2b393}
+b,strong{font-weight:900;color:var(--tx)}
+a.lk{color:var(--blue);font-weight:800;border-bottom:1px solid rgba(37,99,235,.28)}
+a.lk:hover{border-bottom-color:var(--blue)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#f4f6fb;border:1px solid var(--line2);
+  border-radius:5px;padding:1px 5px;color:var(--tx2)}
+
+/* FEATURE CARDS */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.fc{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;transition:.15s}
+.fc:hover{transform:translateY(-2px);border-color:#d9e2f1;box-shadow:0 2px 4px rgba(23,29,43,.04),0 16px 30px -18px rgba(23,29,43,.28)}
+.fc .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;border:1px solid var(--line);background:#f7fbff}
+.fc h3{margin:9px 0 5px;font-size:13.5px;color:var(--tx)}
+.fc p{font-size:12.5px;color:var(--tx2);margin:0 0 9px}
+.fc ul{margin:0 0 10px;padding-left:16px;font-size:12px}
+.fc .go{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:900;padding:7px 11px;border-radius:9px;
+  background:linear-gradient(135deg,#fff6dd,#ffe9ae);border:1px solid #f2d894;color:#7c4a03}
+.fc .go:hover{filter:brightness(1.04)}
+.fc.blue .ic{background:#f2f7ff;border-color:#dbe7fb}
+.fc.mint .ic{background:#f1fbf6;border-color:#cceedd}
+
+/* CALLOUTS */
+.box{margin-top:10px;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6}
+.box .h{display:block;font-weight:900;margin-bottom:4px}
+.box.ok{background:#f1fbf6;border:1px solid #cceedd;color:#0d5c42}
+.box.ok .h{color:var(--mint2)}
+.box.warn{background:#fffbf0;border:1px solid #f7e5ba;color:#7a5310}
+.box.warn .h{color:#8a5a06}
+.box.info{background:#f3f7ff;border:1px solid #d9e5fb;color:#294a86}
+.box.info .h{color:#1d4ed8}
+
+/* RULES */
+.rules{counter-reset:r;margin-top:10px}
+.rules .r{display:flex;gap:11px;padding:11px 0;border-top:1px dashed var(--line2)}
+.rules .r:first-child{border-top:0;padding-top:2px}
+.rules .r .num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:900;
+  background:#fff7e3;border:1px solid #f4dfae;color:#8a5a06;margin-top:1px}
+.rules .r .bd{flex:1 1 auto;min-width:0}
+.rules .r .bd b{display:block;font-size:12.8px;margin-bottom:2px}
+.rules .r .bd p{font-size:12.5px;margin:0}
+
+/* CONTACT */
+.contact{margin-top:12px;border:1px solid #f2dfae;background:linear-gradient(105deg,#fffdf6,#fff8e6 70%);border-radius:14px;padding:14px 16px}
+.contact .row{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--tx2);margin-bottom:5px}
+.contact .row:last-child{margin-bottom:0}
+.contact .k{font-weight:900;color:#8a5a06;min-width:64px}
+
+/* BIZ CONTACT (배너·제휴 문의 · 복사 버튼) */
+.bizcontact{margin-top:12px;border:1px solid #d9e5fb;background:linear-gradient(105deg,#f7fbff,#eef4ff 70%);border-radius:14px;padding:14px 16px}
+.bizcontact .bc-h{font-size:13.5px;font-weight:900;color:#1d4ed8;margin-bottom:6px}
+.bizcontact p{font-size:12.5px;color:var(--tx2);margin-bottom:8px}
+.bizcontact .bc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.bizcontact code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:800;color:#0f172a;
+  background:#fff;border:1px solid #cfdcf3;border-radius:8px;padding:8px 12px;word-break:break-all;
+  user-select:all;-webkit-user-select:all}
+.bc-copy{font-family:inherit;font-size:12px;font-weight:900;padding:8px 13px;border-radius:9px;cursor:pointer;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);border:1px solid #1e40af;color:#fff;transition:.15s}
+.bc-copy:hover{filter:brightness(1.07)}
+.bc-copy:active{transform:translateY(1px)}
+.bc-copy.ok{background:linear-gradient(135deg,#10b981,#047857);border-color:#047857}
+.bizcontact .bc-note{font-size:12px;color:#4b5a75;margin-bottom:0}
+
+/* FOOTER */
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:11px;color:var(--mut);line-height:1.75}
+footer b{color:var(--tx2)}
+footer .links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--tx2)}
+footer .links a:hover{border-color:#c9d2e4}
+footer .links a.on{background:#fffaec;border-color:#f2dfae;color:#8a5a06}
+
+/* ===== 플로팅 맨 위/맨 아래 버튼 ===== */
+footer{padding-bottom:44px}
+.scrollnav{position:fixed;right:10px;bottom:14px;z-index:120;display:flex;flex-direction:column;gap:6px}
+.scrollnav button{width:44px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.95);color:var(--tx2);cursor:pointer;font-family:inherit;
+  line-height:1;backdrop-filter:blur(6px);box-shadow:0 8px 20px -14px rgba(23,29,43,.8);transition:opacity .15s,border-color .15s,color .15s}
+.scrollnav button b{font-size:14px;font-weight:900;line-height:1}
+.scrollnav button i{font-style:normal;font-size:7.5px;font-weight:800;color:var(--mut);margin-top:3px;letter-spacing:-.2px}
+.scrollnav button:hover{border-color:#c9d2e4;color:var(--tx)}
+.scrollnav button.off{opacity:.3;pointer-events:none}
+@media(max-width:480px){.scrollnav{right:8px;bottom:10px;gap:5px}.scrollnav button{width:40px;height:37px}.scrollnav button b{font-size:13px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-5446199859929899">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5446199859929899" crossorigin="anonymous"></script>
+
+<style id="bk-bottomnav-css">
+/* ===== 버핏카세 공통 하단 바로가기 + 맨 위/맨 아래 (2026-12-03 통일) =====
+   WebView 호환: 그리드/min()/transform 미사용, flex 균등분배,
+   바는 항상 left/right/bottom 0 도킹(미디어쿼리 의존 없음).
+   2026-12-03 18:4x: 안드로이드 Edge-to-Edge 에서 safe-area inset 값이
+   시스템 내비게이션 바 높이(40~50px)만큼 바/본문 아래에 색 띠를 만들던 문제 → 고정값으로 교체. */
+body{padding-bottom:58px}
+.jumpbar{position:fixed;top:auto;right:0;bottom:0;left:0;margin:0;width:auto;max-width:none;
+  z-index:130;display:flex;flex-wrap:nowrap;align-items:stretch;
+  background:#0c121d;border:0;border-top:1px solid #2a3646;border-radius:0;
+  box-shadow:0 -8px 22px rgba(0,0,0,.35);
+  padding:5px 5px 5px;
+  -webkit-transform:none;transform:none;
+  font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+.jumpbar>*{flex:1 1 0%;min-width:0;max-width:100%}
+.jumpbar button,.jumpbar a{position:relative;display:block;box-sizing:border-box;
+  background:none;border:0;border-radius:9px;padding:6px 2px 5px;
+  text-align:center;text-decoration:none;color:#93a3b8;cursor:pointer;
+  font-family:inherit;font-size:12px;font-weight:700;line-height:1.1;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-appearance:none;appearance:none}
+.jumpbar button em,.jumpbar a em{display:block;font-style:normal;font-size:18px;line-height:1.15;filter:saturate(1.05)}
+.jumpbar button span,.jumpbar a span{display:block;overflow:hidden;font-size:10.5px;font-weight:800;
+  letter-spacing:-.3px;line-height:1.25;white-space:nowrap}
+.jumpbar .on,.jumpbar a.on{color:#fff}
+.jumpbar .on span,.jumpbar a.on span{color:#93c5fd}
+.jumpbar .on::before{content:'';position:absolute;left:50%;top:0;width:16px;height:2.5px;margin-left:-8px;
+  border-radius:0 0 3px 3px;background:#3b82f6}
+.jumpbar button.on::before,.jumpbar a.on::before{width:16px;height:2.5px;margin-left:-8px;top:0;
+  border-radius:0 0 3px 3px;background:#3b82f6;-webkit-transform:none;transform:none}
+.scrollnav{position:fixed;top:auto;right:8px;left:auto;
+  bottom:62px;
+  z-index:140;display:flex;flex-direction:column;gap:5px;margin:0}
+.scrollnav button{display:block;box-sizing:border-box;width:38px;height:34px;margin:0;padding:0;
+  border-radius:10px;border:1px solid #33465e;background:#101c2f;color:#cbd5e1;cursor:pointer;
+  font-family:inherit;line-height:1;
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.9);-webkit-appearance:none;appearance:none}
+.scrollnav button b{display:block;font-size:13px;font-weight:900;line-height:1}
+.scrollnav button i{display:block;font-style:normal;font-size:7px;font-weight:800;color:#8b98ab;
+  margin-top:2px;letter-spacing:-.2px}
+.scrollnav button.off{opacity:.3}
+@media(max-width:768px){
+  .scrollnav{bottom:72px}
+  .jumpbar button,.jumpbar a{padding:5px 1px 4px}
+  .jumpbar button em,.jumpbar a em{font-size:17px}
+  .jumpbar button span,.jumpbar a span{font-size:10px;letter-spacing:-.35px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="in">
+    <a class="brand" href="/" aria-label="버핏카세 홈">
+      <span class="paw" aria-hidden="true">🐂</span>
+      <span class="bt"><b>월억버핏 · 버핏카세</b><span>물타기 계산기 · 시황판 · 유기동물 레이더</span></span>
+    </a>
+    <nav class="navm" aria-label="주요 페이지">
+      <a href="/calc">💧 물타기 계산기</a>
+      <a href="/dashboard">📊 시황판</a>
+      <a href="/pets">🐾 유기동물</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="kick">✉️ 문의 · 제안 · 오류 제보</span>
+    <h1>틀린 숫자, 불편한 곳, <em>같이 해보고 싶은 것</em>을 보내 주세요</h1>
+    <p class="lead">아래 폼으로 보내시면 운영자 <b>월억버핏</b>이 직접 읽습니다. 메일 주소를 페이지에 그대로 적지 않으려고 <b>폼으로만</b> 받고 있습니다.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>문의 보내기</h2>
+    <p>보내실 내용의 종류를 골라 주세요. 회신이 필요하면 메일 주소를 남겨 주시고, 아니면 내용만 보내셔도 됩니다.</p>
+    <form id="ctForm" novalidate>
+      <style>
+      #ctForm{margin-top:12px}
+      #ctForm label{display:block;font-size:12px;font-weight:900;color:#3d465c;margin:10px 0 5px}
+      #ctForm select,#ctForm input[type=email],#ctForm input[type=text],#ctForm textarea{
+        width:100%;padding:11px 12px;border:1px solid #e6e9f2;border-radius:11px;font-size:13.5px;background:#fff;
+        color:#171d2b;font-family:inherit}
+      #ctForm textarea{min-height:130px;resize:vertical;line-height:1.6}
+      #ctForm .hint{font-size:11.5px;color:#8b98ab;margin-top:4px}
+      #ctForm button{margin-top:14px;padding:12px 20px;border:0;border-radius:11px;background:#f0b429;color:#3a2a00;
+        font-weight:900;font-size:14px;cursor:pointer}
+      #ctForm button:disabled{opacity:.6;cursor:default}
+      #ctForm .msg{font-size:12.5px;font-weight:800;margin-top:10px}
+      #ctForm .msg.ok{color:#047857}#ctForm .msg.err{color:#be123c}
+      </style>
+      <label for="ctKind">문의 종류</label>
+      <select id="ctKind" name="kind">
+        <option value="오류 제보">오류 제보 — 숫자가 틀렸어요</option>
+        <option value="기능 제안">기능·페이지 제안</option>
+        <option value="제휴·광고">제휴·광고 문의</option>
+        <option value="기타">기타</option>
+      </select>
+      <label for="ctEmail">메일 주소 <span style="color:#8b98ab;font-weight:700">(회신이 필요할 때만 · 선택)</span></label>
+      <input type="email" id="ctEmail" name="email" placeholder="you@example.com" autocomplete="email">
+      <label for="ctBody">내용</label>
+      <textarea id="ctBody" name="body" placeholder="예) /dashboard 테마 등락률이 12/11 종가와 0.5%p 달라 보입니다. 화면 캡처와 함께 확인 부탁드려요."></textarea>
+      <p class="hint">숫자 오류를 알려 주실 때는 <b>페이지 주소 · 화면의 값 · 기준 시각</b>을 함께 적어 주시면 바로 확인할 수 있습니다.</p>
+      <button type="submit" id="ctBtn">문의 보내기</button>
+      <p class="msg" id="ctMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="box info"><span class="h">ℹ️ 이 폼에 저장되는 것</span>문의 종류·내용과 (적어 주신 경우) 메일 주소만 저장합니다. 이름·전화번호·주소는 받지 않습니다. 처리 방식은 <a class="lk" href="/privacy">개인정보처리방침</a>에 적어 두었습니다.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>답변은 언제 오나요</h2>
+    <ul>
+      <li><b>영업일 기준 3일 이내</b>에 회신드립니다. 주말·공휴일에 접수된 문의는 다음 영업일에 확인합니다.</li>
+      <li><b>오류 제보</b>는 확인 후 바로 고치고, 고친 내용을 해당 페이지에 남깁니다. 시황 숫자는 장 마감 확정치와 지연 0~20분 시세가 섞여 있어 차이가 날 수 있습니다.</li>
+      <li><b>제휴·광고</b>는 대시보드 배너, 브랜디드 콘텐츠 모두 이 폼으로 받습니다. 제목에 <b>[배너 제휴 문의]</b>처럼 종류를 적어 주세요.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="calc.html">💧 물타기 계산기</a>
+      <a href="dashboard.html">📊 시황판</a>
+      <a href="pets.html">🐾 유기동물 전용관</a>
+      <a href="about.html">ℹ️ 사이트 소개</a>
+      <a class="on" href="contact.html">✉️ 문의</a>
+      <a href="privacy.html">🔒 개인정보처리방침</a>
+      <a href="terms.html">📜 이용약관</a>
+    </div>
+    <div><b>월억버핏 · 버핏카세</b> — 15년 직장 생활을 마무리하고 월백·월천·월억에 도전하는 사람이 직접 만들고 운영하는 페이지입니다.</div>
+    <div>© 2026 월억버핏. All rights reserved. · 문의는 이 페이지의 폼으로만 받습니다.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var f = document.getElementById('ctForm'); if (!f) return;
+  var m = document.getElementById('ctMsg'), b = document.getElementById('ctBtn');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body = (document.getElementById('ctBody').value || '').trim();
+    var em = (document.getElementById('ctEmail').value || '').trim();
+    var kind = document.getElementById('ctKind').value;
+    if (body.length < 5) { m.className = 'msg err'; m.textContent = '내용을 5자 이상 적어 주세요.'; return; }
+    if (em && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)) {
+      m.className = 'msg err'; m.textContent = '메일 주소 형식을 확인해 주세요.'; return;
+    }
+    b.disabled = true; m.className = 'msg'; m.textContent = '보내는 중…';
+    fetch('/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: kind, email: em, body: body, source: location.pathname })
+    }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        b.disabled = false;
+        if (d && d.ok) {
+          m.className = 'msg ok'; m.textContent = '✅ 접수됐습니다. 영업일 기준 3일 이내에 확인합니다.';
+          f.reset();
+        } else {
+          m.className = 'msg err';
+          m.textContent = (d && d.message) || '지금은 접수를 받을 수 없습니다. 잠시 뒤 다시 시도해 주세요.';
+        }
+      })
+      .catch(function () {
+        b.disabled = false; m.className = 'msg err';
+        m.textContent = '네트워크 오류입니다. 잠시 뒤 다시 시도해 주세요.';
+      });
+  });
+})();
+</script>
+
+<!-- 플로팅 맨 위/맨 아래 이동 버튼 -->
+<div class="scrollnav" aria-label="페이지 이동">
+  <button type="button" id="snTop" aria-label="맨 위로" title="맨 위로"><b>↑</b><i>맨 위로</i></button>
+  <button type="button" id="snBottom" aria-label="맨 아래로" title="맨 아래로"><b>↓</b><i>맨 아래</i></button>
+</div>
+<script>
+(function () {
+  var top = document.getElementById('snTop'), bot = document.getElementById('snBottom');
+  function sync() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (top) top.classList.toggle('off', y < 40);
+    if (bot) bot.classList.toggle('off', max - y < 40);
+  }
+  if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (bot) bot.addEventListener('click', function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+  window.addEventListener('scroll', sync, { passive: true }); sync();
+})();
+</script>
+</body>
+</html>

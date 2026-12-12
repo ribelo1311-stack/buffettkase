@@ -251,6 +251,7 @@
   .dc { font-size:11.5px; font-weight:900; color:#FB7185;
          background:rgba(251,113,133,.12); padding:2px 6px; border-radius:6px; }
   .unit { font-size:11px; color:#7C8CA6; font-weight:700; }
+  .meta b.stale { color:#FBBF24; font-weight:900; font-size:10.5px; letter-spacing:-.2px; }
   .badges { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
   .bdg { font-size:10px; font-weight:800; color:#A7F3D0; background:rgba(16,185,129,.12);
           border:1px solid rgba(16,185,129,.25); padding:2.5px 7px; border-radius:999px; }
@@ -470,8 +471,28 @@ body{padding-bottom:58px}
     <div class="hd-badge">🔥 카더라 통신 제1호</div>
     <h1>핫딜이라 <em>카더라</em></h1>
     <p class="sub">최저가일껄.?.? — 직접 열어보고 확인한 것만 올립니다</p>
-    <p class="asof">가격 확인 — 신규 6건 2026-12-12 05:10 KST(상품 페이지·검색 표기가) · 기존 쿠팡 18건 2026-12-02 11:55 KST · 알리 3건 2026-12-01 08:15 KST · 네이버 샵 2026-11-30 19:05 KST<br>전체 39건 (쿠팡 24 · 알리 3 · 네이버 12) + 겨울 전기요 5종 비교표<br>페이지 갱신 2026-12-12 20:15 KST — 카드 가격은 카드에 적힌 확인 시각 기준이고 그 뒤 값이 바뀌었으면 판매 페이지가 맞습니다. 신규 6건 중 5건은 상품 페이지를 열지 못해 검색 표기가로 적었습니다(카드에 표시).</p>
+    <p class="asof">가격 확인 — <b>12/12 16:24~16:30 재확인 2건</b>(쿠팡 발열조끼 · 네이버 경추베개) · 쿠팡 23건 2026-12-02~12-11 확인가(현재가 미확인) · 알리 3건 2026-12-01 확인가 · 네이버 11건 2026-11-30 확인가<br>전체 39건 (쿠팡 24 · 알리 3 · 네이버 12) + 겨울 전기요 5종 비교표<br>페이지 갱신 2026-12-12 20:15 KST — 카드 가격은 카드에 적힌 확인 시각 기준이고 그 뒤 값이 바뀌었으면 판매 페이지가 맞습니다. 신규 6건 중 5건은 상품 페이지를 열지 못해 검색 표기가로 적었습니다(카드에 표시).</p>
   </header>
+
+  <!-- ▼ 가격 신선도 안내 (2026-12-12 프리뷰 · 뮤즈 요청) -->
+  <div class="fresh" role="note">
+    <style>
+    .fresh{margin:14px 0 4px;background:#fffaf0;border:1px solid #f6dfa0;border-radius:14px;padding:13px 15px}
+    .fresh b.h{display:block;font-size:13.5px;font-weight:900;color:#7c4a03}
+    .fresh ul{margin:7px 0 0 16px}
+    .fresh li{font-size:12px;color:#5b6478;margin-top:3px;line-height:1.6}
+    .fresh p{font-size:11.5px;color:#8b6b2e;margin-top:7px}
+    .fresh a{color:#b45309;text-decoration:underline}
+    </style>
+    <b class="h">🧾 가격 새로고침 상태 — 2026-12-12 16:35 KST 기준</b>
+    <ul>
+      <li><b>쿠팡 24건</b> — 이 중 <b>1건(발열조끼)</b>만 12/12 16:24에 판매 페이지에서 직접 재확인했습니다. 나머지 23건은 <b>12/02~12/11 확인가</b>이고, 쿠팡이 12/11~12/12에 상품 페이지 자동 조회를 차단해 <b>현재가를 확인하지 못했습니다.</b> 카드에 <b>‘현재가 미확인’</b>으로 표시해 두었습니다.</li>
+      <li><b>알리익스프레스 3건</b> — 12/01 확인가. 현재가 미확인(알리는 링크가 광고 경유라 서버에서 금액을 읽을 수 없습니다).</li>
+      <li><b>네이버 샵 12건</b> — 1건(경추베개)은 12/12 16:30에 판매 페이지에서 재확인해 <b>가격이 그대로</b>였고, 나머지 11건은 11/30 확인가입니다.</li>
+    </ul>
+    <p>표시가는 <b>확인한 시점의 값</b>입니다. 결제 전 판매 페이지에서 한 번 더 확인해 주세요. 다시 확인한 회차는 확인 시각을 새로 적습니다 —
+      <a href="#refresh">자동 갱신은 이렇게 돌아갑니다 ↓</a></p>
+  </div>
 
   <div class="bans">
     <a class="ban nv" href="https://cshop.naver.com/buffettlife" target="_blank" rel="noopener noreferrer sponsored"
@@ -541,15 +562,15 @@ body{padding-bottom:58px}
         <span class="hotb">⚡ 50%↑ 특가</span>
         <span class="cat">겨울</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">확인 2026-12-12 16:24 KST</span>
       </div>
       <h3 class="tit">Mosashoe 발열조끼 20구역</h3>
       <p class="opt">S~XXXL · 블랙 · USB/DC 겸용 3단 온도조절</p>
-            <div class="savebar"><span class="save">77,480원 아낌</span><span class="off">-77%</span><span class="base">정가 <s>100,000원</s></span></div>
-            <div class="price"><b>22,520원</b><span class="unit">쿠폰할인 포함 · 무료배송</span></div>
+            <div class="savebar"><span class="save">73,480원 아낌</span><span class="off">-73%</span><span class="base">정가 <s>100,000원</s></span></div>
+            <div class="price"><b>26,520원</b><span class="unit">일반할인가 · 무료배송</span></div>
       <div class="badges"><span class="bdg">내일 도착 보장</span><span class="bdg">무료배송</span><span class="bdg">KCs 자율안전확인 PFg-20223</span></div>
-            <p class="meta">⭐ 806건 · 700명 이상 만족<br>🚚 무료배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
-            <p class="note"><span aria-hidden="true">💬</span> 보조배터리만 꽂으면 등판 20구역이 따뜻해진다 카더라. 확인 시점 22,520원(쿠폰할인 27,280원 적용가)입니다. 보조배터리는 별매라 같이 담아야 하고, 상품평은 806건입니다.</p>
+            <p class="meta">⭐ 826건 · 700명 이상 만족<br>🚚 무료배송 · 내일(일) 12/13 도착</p>
+            <p class="note"><span aria-hidden="true">💬</span> 보조배터리만 꽂으면 등판 20구역이 따뜻해진다 카더라. <b>12/12 16:24 판매 페이지 직접 확인</b> — 일반할인가 26,520원(정가 100,000원 대비 73%), 와우 가입 쿠폰할인가는 10,520원(89%)으로 표시됩니다. 쿠폰은 회원 조건이라 대표가로 쓰지 않았고, 같은 시각 <b>재고 ‘단 1개 남음’</b>이었습니다. 보조배터리는 별매이고 상품평은 826건입니다.</p>
             <p class="ship">판매자 장부코퍼레이션 유한회사 · 무료배송. 표시가는 상세페이지에 함께 적용된 쿠폰할인가이며, 쿠폰이 끝나면 값이 오를 수 있습니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iTWGrHcE8G" target="_blank" rel="noopener noreferrer sponsored"
          aria-label="Mosashoe 발열조끼 20구역 쿠팡에서 보기 (새 창)">쿠팡에서 보기 →</a>
@@ -564,14 +585,14 @@ body{padding-bottom:58px}
         <span class="hotb">⚡ 50%↑ 특가</span>
         <span class="cat">IT</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">KLIFE 고속충전 대용량 보조배터리 20000mAh</h3>
       <p class="opt">PD 22.5W QC3.0 잔량표시 · PD-Q2 블랙</p>
       <div class="savebar"><span class="save">38,000원 아낌</span><span class="off">-66%</span><span class="base">정가 <s>56,800원</s></span></div>
       <div class="price"><b>18,800원</b><span class="unit">3포트 · LCD 잔량표시</span></div>
       <div class="badges"><span class="bdg">한 달 1,000명 이상 구매</span><span class="bdg">로켓배송</span><span class="bdg">KC 인증</span></div>
-            <p class="meta">⭐ 9,905건 · 한 달 1,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 9,905건 · 한 달 1,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 2만 밀리암페어를 2만 원 아래로 사는 건 흔한 일이 아니다 카더라. 잔량이 숫자로 보이는 것도 은근 편하고.</p>
       <p class="ship">로켓배송 19,800원 이상 무료 — 1,000원 차이로 기준 미달입니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iPtqGEgPvw" target="_blank" rel="noopener noreferrer sponsored"
@@ -587,14 +608,14 @@ body{padding-bottom:58px}
         <span class="hotb">⚡ 50%↑ 특가</span>
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">포트메리온 보타닉가든 머그컵 4종 세트</h3>
       <p class="opt">혼합색상 · 머그 4개 · 1세트 · 도자기</p>
       <div class="savebar"><span class="save">37,150원 아낌</span><span class="off">-60%</span><span class="base">정가 <s>61,250원</s></span></div>
       <div class="price"><b>24,100원</b><span class="unit">4개 1세트 · 개당 6,025원</span></div>
       <div class="badges"><span class="bdg">한 달 2,000명 이상 구매</span><span class="bdg">골드박스</span><span class="bdg">무료배송</span></div>
-      <p class="meta">⭐ 3,432건 · 한 달 2,000명 이상 구매<br>🚚 무료배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 3,432건 · 한 달 2,000명 이상 구매<br>🚚 무료배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 연말 선물로 무난한 포트메리온 머그 4종이 60% 내렸다 카더라. 정가 61,250원에서 24,100원, 머그 하나에 6,025원꼴입니다. 상품평 3,432건, 한 달 2,000명 이상 구매했습니다.</p>
       <p class="ship">무료배송. 골드박스 특가라 수량이 소진되면 값이 바뀔 수 있습니다. 와우 할인가 19,890원(-67%)은 와우 전용이라 대표가로 쓰지 않았습니다.</p>
       <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF2387959&pageKey=8364002397" target="_blank" rel="noopener noreferrer sponsored"
@@ -610,14 +631,14 @@ body{padding-bottom:58px}
         <span class="hotb">⚡ 50%↑ 특가</span>
         <span class="cat">겨울</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">인라이프 국내 제조 ZooPark 포켓용 핫팩 35g 40개</h3>
       <p class="opt">포켓형 · 35g × 40개 · 국내 제조</p>
       <div class="savebar"><span class="save">14,100원 아낌</span><span class="off">-58%</span><span class="base">정가 <s>24,000원</s></span></div>
       <div class="price"><b>9,900원</b><span class="unit">1개당 248원</span></div>
       <div class="badges"><span class="bdg">한 달 8,000명 이상 구매</span><span class="bdg">골드박스</span><span class="bdg">로켓배송</span></div>
-      <p class="meta">⭐ 3,483건 · 한 달 8,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 3,483건 · 한 달 8,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 출근길 주머니 핫팩 40개가 1만 원 아래라 카더라. 정가 24,000원에서 58% 내려 9,900원, 한 개 248원입니다. 골드박스 상품으로 확인 시점(2026-12-02)에 32% 판매된 상태였고, 상품평은 3,483건입니다. 유통기한 2028-03-02 이후 표기분.</p>
       <p class="ship">판매자 쿠팡 · 로켓배송 19,800원 이상 무료 — 단품 9,900원은 배송비가 붙습니다(다른 로켓상품과 묶으면 면제). 골드박스 특가는 하루 단위로 바뀌어 값이 달라질 수 있습니다. 와우 할인가 8,410원은 와우 전용이라 대표가로 쓰지 않았습니다.</p>
       <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF2387959&pageKey=9093082547" target="_blank" rel="noopener noreferrer sponsored"
@@ -633,14 +654,14 @@ body{padding-bottom:58px}
         <span class="hotb">⚡ 50%↑ 특가</span>
         <span class="cat">식품</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">덴마크 테이크얼라이브 아사이베리 멸균 120ml 24개</h3>
       <p class="opt">120ml × 24개 · 1세트 · 멸균</p>
       <div class="savebar"><span class="save">11,700원 아낌</span><span class="off">-54%</span><span class="base">정가 <s>21,600원</s></span></div>
       <div class="price"><b>9,900원</b><span class="unit">100ml당 344원</span></div>
       <div class="badges"><span class="bdg">54% 할인</span><span class="bdg">한 달 1,000명 이상 구매</span><span class="bdg">로켓배송</span></div>
-            <p class="meta">⭐ 848건 · 한 달 1,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 848건 · 한 달 1,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 아사이베리 음료 120ml 24개입, 정가 21,600원에서 54% 내려 9,900원입니다. 100ml당 344원으로 아침에 한 병씩 마시는 소용량 구성이고, 후기 800건에 한 달 1,000명 이상 구매했습니다. 참고로 투데모아 표기는 '200ml 24개 7,900원'이었는데 실제 링크 상품은 120ml 24개 9,900원입니다 — 용량과 값이 다릅니다.</p>
       <p class="ship">판매자 쿠팡 · 로켓배송 19,800원 이상 무료배송 — 단품 9,900원만 담으면 배송비가 붙습니다. 48개(14,900원)로 담으면 개당 7,450원, 72개(22,350원)면 무료배송선을 넘습니다.</p>
       <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF2387959&pageKey=9574238859" target="_blank" rel="noopener noreferrer sponsored"
@@ -656,14 +677,14 @@ body{padding-bottom:58px}
         <span class="hotb">⚡ 50%↑ 특가</span>
         <span class="cat">겨울</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">한일의료기 프리미엄 전기요 HL-702SJ(22) 대(135×180cm)</h3>
       <p class="opt">육각별 · 대(135 × 180cm) · 침대용 · 170W</p>
             <div class="savebar"><span class="save">33,360원 아낌</span><span class="off">-50%</span><span class="base">정가 <s>66,140원</s></span></div>
             <div class="price"><b>32,780원</b><span class="unit">과열방지 · 온도조절기 분리형</span></div>
             <div class="badges"><span class="bdg">한 달 1,000명 이상 구매</span><span class="bdg">무료배송</span><span class="bdg">품절임박 8개</span></div>
-            <p class="meta">⭐ 1,623건 · 한 달 1,000명 이상 구매<br>🚚 무료배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 1,623건 · 한 달 1,000명 이상 구매<br>🚚 무료배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
             <p class="note"><span aria-hidden="true">💬</span> 겨울 침대 전기요 135×180cm가 3만 원대라 카더라. 쿠팡 표기 정가가 66,140원으로 바뀌어 할인율은 50%로 보이지만, 판매가는 직전 확인가(32,800원)와 거의 같은 32,780원입니다. 상품평 1,623건에 한 달 1,000명 이상 구매, 확인 시점 대형 사이즈는 '품절임박 8개'였습니다. 중(100×180cm) 옵션은 일시품절.</p>
             <p class="ship">무료배송. 판매자 배송 상품이라 반품·교환 조건은 상세페이지를 확인하세요. 와우 가입 쿠폰가는 가입 조건이라 대표가로 쓰지 않았습니다.</p>
       <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF2387959&pageKey=9738764143" target="_blank" rel="noopener noreferrer sponsored"
@@ -679,14 +700,14 @@ body{padding-bottom:58px}
 
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">am 이탈리아 스톤 양면 도마 중(325×200mm)</h3>
             <p class="opt">혼합색상 · 중(325 × 200mm) · 1개 · 양면</p>
             <div class="savebar"><span class="save">9,290원 아낌</span><span class="off">-49%</span><span class="base">정가 <s>18,700원</s></span></div>
             <div class="price"><b>9,410원</b><span class="unit">1개 · 중형(325×200mm)</span></div>
       <div class="badges"><span class="bdg">한 달 700명 이상 구매</span><span class="bdg">6,000명 이상 만족</span><span class="bdg">로켓배송</span></div>
-            <p class="meta">⭐ 7,148건 · 한 달 700명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 7,148건 · 한 달 700명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
             <p class="note"><span aria-hidden="true">💬</span> 칼집이 잘 안 나는 스톤 소재 양면 도마라 카더라. 링크가 기본으로 여는 중(325×200mm) 사이즈 기준 9,410원(-49%)으로 고쳐 적었습니다. 상품평 7,148건. 열에 약해 뜨거운 냄비를 바로 올리면 안 됩니다.</p>
             <p class="ship">판매자 쿠팡(주) · 로켓배송 19,800원 이상 무료 — 단품은 배송비가 붙습니다. 대(400×245mm) 사이즈는 상세페이지에서 옵션을 바꿔 가격을 확인하세요.</p>
       <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF2387959&pageKey=8816667559" target="_blank" rel="noopener noreferrer sponsored"
@@ -702,14 +723,14 @@ body{padding-bottom:58px}
 
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">일리윤 세라마이드 비건 핸드크림 무향 50ml</h3>
       <p class="opt">50ml · 1개 · 무향 · 세라마이드</p>
             <div class="savebar"><span class="save">5,680원 아낌</span><span class="off">-44%</span><span class="base">정가 <s>12,900원</s></span></div>
             <div class="price"><b>7,220원</b><span class="unit">10ml당 1,444원</span></div>
       <div class="badges"><span class="bdg">한 달 5,000명 이상 구매</span><span class="bdg">로켓배송</span></div>
-            <p class="meta">⭐ 2,977건 · 한 달 5,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 2,977건 · 한 달 5,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
             <p class="note"><span aria-hidden="true">💬</span> 손 트는 계절 무향 핸드크림이라 카더라. 직전 확인가 6,060원에서 7,220원(-44%)으로 올랐습니다. 2개 묶음은 12,900원(쿠폰 1,000원 적용)이라 하나당 6,450원으로 더 쌉니다. 상품평 2,977건, 한 달 5,000명 이상 구매.</p>
             <p class="ship">판매자 쿠팡(주) · 로켓배송 19,800원 이상 무료 — 단품은 배송비가 붙습니다. 사용기한 2028-04-05 이후 표기분입니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iZCzTTxSkT" target="_blank" rel="noopener noreferrer sponsored"
@@ -725,14 +746,14 @@ body{padding-bottom:58px}
 
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">레이비 산양유 바디로션 플로럴향 350ml</h3>
       <p class="opt">350ml · 1개 · 플로럴향 · 산양유 단백질</p>
             <div class="savebar"><span class="save">5,920원 아낌</span><span class="off">-35%</span><span class="base">정가 <s>16,900원</s></span></div>
             <div class="price"><b>10,980원</b><span class="unit">100ml당 3,137원</span></div>
             <div class="badges"><span class="bdg">한 달 5,000명 이상 구매</span><span class="bdg">후기 1만 6,978건</span><span class="bdg">로켓배송</span></div>
-            <p class="meta">⭐ 1만 6,978건 · 한 달 5,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 1만 6,978건 · 한 달 5,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
             <p class="note"><span aria-hidden="true">💬</span> 산양유 단백질 라인의 350ml 바디로션입니다. 정가 16,900원에서 35% 내려 10,980원(직전 확인가 10,580원보다 400원 오름), 후기 1만 6,978건에 한 달 5,000명이 넘게 사 갔습니다. 100ml당 3,137원이라 1L대 대용량보다 단가는 비쌉니다 — '최저가'는 아닙니다.</p>
             <p class="ship">판매자 쿠팡 · 로켓배송 19,800원 이상 무료배송 — 단품만 담으면 배송비가 붙습니다(다른 로켓상품과 묶으면 면제). 2개 21,800원.</p>
       <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF2387959&pageKey=4629892339" target="_blank" rel="noopener noreferrer sponsored"
@@ -748,14 +769,14 @@ body{padding-bottom:58px}
 
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">깨끗한나라 순수 시그니처 천연펄프 3겹 롤화장지 27m 30롤</h3>
       <p class="opt">27m · 30개입 · 1개 · 3겹 천연펄프</p>
             <div class="savebar"><span class="save">10,480원 아낌</span><span class="off">-37%</span><span class="base">정가 <s>27,900원</s></span></div>
             <div class="price"><b>17,420원</b><span class="unit">10m당 215원</span></div>
       <div class="badges"><span class="bdg">한 달 4만명 이상 구매</span><span class="bdg">10만명 이상 만족</span><span class="bdg">로켓배송</span></div>
-            <p class="meta">⭐ 18만 7,829건 · 한 달 4만명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 18만 7,829건 · 한 달 4만명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
             <p class="note"><span aria-hidden="true">💬</span> 겨울에 화장지 떨어지면 난리라 30롤씩 쟁여둔다 카더라. 27m×30롤 17,420원(-37%, 직전 확인가보다 520원 오름)으로 10m당 215원입니다. 상품평 18만 7천 건에 한 달 4만 명 이상 구매. 매당 단가만 보면 더 싼 화장지도 있어 '최저가'는 아닙니다.</p>
             <p class="ship">판매자 쿠팡(주) · 로켓배송 19,800원 이상 무료 — 단품만 담으면 배송비가 붙습니다(다른 로켓상품과 묶으면 면제). 와우 카드 즉시할인가는 와우 전용이라 대표가로 쓰지 않았습니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iZBEwIEqjI" target="_blank" rel="noopener noreferrer sponsored"
@@ -771,14 +792,14 @@ body{padding-bottom:58px}
 
         <span class="cat">식품</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">오뚜기옛날 사골곰탕 500g 10개</h3>
       <p class="opt">500g × 10개 · 1세트 · 실온보관</p>
             <div class="savebar"><span class="save">10,530원 아낌</span><span class="off">-48%</span><span class="base">정가 <s>21,800원</s></span></div>
             <div class="price"><b>11,270원</b><span class="unit">100g당 225원</span></div>
       <div class="badges"><span class="bdg">5만명 이상 만족</span><span class="bdg">한 달 3,000명 이상 구매</span><span class="bdg">로켓배송</span></div>
-            <p class="meta">⭐ 6만 2,872건 · 한 달 3,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 6만 2,872건 · 한 달 3,000명 이상 구매<br>🚚 로켓배송 · 다음 날 도착(서울·경기, 주문 마감 전)</p>
             <p class="note"><span aria-hidden="true">💬</span> 찬 바람 불 때 국물 한 그릇 값이라 카더라. 500g 10개 11,270원(-48%, 직전 확인가보다 410원 내림)이면 100g당 225원이고, 상품평 6만 2,872건, 소비기한 2027-01-04 이후입니다. 18개 19,250원·20개 21,220원 옵션도 있습니다.</p>
             <p class="ship">판매자 쿠팡 · 로켓배송 19,800원 이상 무료 — 단품 11,270원은 배송비가 붙습니다(20개 옵션은 무료배송선 넘김).</p>
       <a class="buy" href="https://link.coupang.com/a/iZCxk5PoC4" target="_blank" rel="noopener noreferrer sponsored"
@@ -794,14 +815,14 @@ body{padding-bottom:58px}
 
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">액츠 퍼펙트 실내건조 액상세제 3.2L</h3>
       <p class="opt">3.2L · 1개 · 프레시 플로럴향 · 일반용</p>
       <div class="savebar"><span class="save">7,000원 아낌</span><span class="off">-39%</span><span class="base">정가 <s>17,900원</s></span></div>
       <div class="price"><b>10,900원</b><span class="unit">100ml당 341원</span></div>
       <div class="badges"><span class="bdg">한 달 4만명 이상 구매</span><span class="bdg">10만명 이상 만족</span><span class="bdg">로켓배송</span></div>
-      <p class="meta">⭐ 11만 9,250건 · 최고 85% · 좋음 11%<br>🚚 로켓배송 · 다음 날 도착 보장(밤 12시 전 주문 시)</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 11만 9,250건 · 최고 85% · 좋음 11%<br>🚚 로켓배송 · 다음 날 도착 보장(밤 12시 전 주문 시)</p>
       <p class="note"><span aria-hidden="true">💬</span> 실내건조용이라 겨울에 방 안에서 말려도 냄새가 덜하다 카더라. 3.2L 10,900원이면 100ml당 341원이고, 상품평 11만 9,250건에 한 달 4만 명 이상 구매입니다. 용량 단가로는 퍼플리 2.5L×4 7,620원(100ml당 76원)·탐사 파워워시 2.5L×4 10,990원(110원)이 훨씬 싸서 '최저가'는 아닙니다(농축도·브랜드 차이).</p>
       <p class="ship">판매자 쿠팡(주) · 로켓배송 19,800원 이상 무료 — 단품 10,900원은 배송비가 붙습니다(묶음배송 가능, 도서산간 추가비용 없음). 와우 가입 쿠폰할인가는 가입 조건이라 대표가로 쓰지 않았습니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iZCyPyWWwm" target="_blank" rel="noopener noreferrer sponsored"
@@ -817,14 +838,14 @@ body{padding-bottom:58px}
 
         <span class="cat">IT</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">홈플래닛 LED 모니터 조명 터치식 스크린바</h3>
       <p class="opt">블랙 · 터치식 · 유선(동봉 케이블) · 모니터 두께 45mm 이하</p>
       <div class="savebar"><span class="save">11,770원 아낌</span><span class="off">-41%</span><span class="base">정가 <s>28,500원</s></span></div>
       <div class="price"><b>16,730원</b><span class="unit">1개 · 블랙</span></div>
       <div class="badges"><span class="bdg">한 달 900명 이상 구매</span><span class="bdg">내일 도착 보장</span><span class="bdg">로켓배송</span></div>
-      <p class="meta">⭐ 760건 · 최고 85% · 700명 이상 만족<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 760건 · 최고 85% · 700명 이상 만족<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 모니터 위에 얹으면 책상만 밝혀주는 스크린바라 카더라. 상품평 760건(최고 85%)에 한 달 900명 이상 구매, 16,730원이면 정가 대비 41%입니다. 다만 상위 후기에 '고정이 약하다'·'수평이 안 맞는다'는 평이 있어 모니터 두께와 후면 형태를 먼저 확인하세요.</p>
       <p class="ship">로켓배송 19,800원 이상 무료 — 단품 16,730원은 배송비가 붙습니다(와우 회원 제외). 판매자 쿠팡(주). 충전식이 아니라 동봉 케이블을 꽂아 쓰는 유선형이고, 모니터 두께 45mm 이하·후면이 평평한 모델에 거치됩니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iVHflhZEnQ" target="_blank" rel="noopener noreferrer sponsored"
@@ -840,14 +861,14 @@ body{padding-bottom:58px}
 
         <span class="cat">IT</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">코딩 대용량 무드등 초음파 가습기 4.5L</h3>
       <p class="opt">4.5L · 올리브그린 · 2중 분무·상부급수 · kd001</p>
       <div class="savebar"><span class="save">11,420원 아낌</span><span class="off">-46%</span><span class="base">정가 <s>24,800원</s></span></div>
       <div class="price"><b>13,380원</b><span class="unit">4.5L · 3W</span></div>
       <div class="badges"><span class="bdg">200명 이상 만족</span><span class="bdg">로켓배송</span><span class="bdg">무료배송(19,800원 이상)</span></div>
-      <p class="meta">⭐ 332건 · 최고 83%<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 332건 · 최고 83%<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 4.5L 가습기가 1만 3천원대라 카더라. 후기 요약이 세척 편리성 91%·소음 85%·가습 용량 90%로 좋은 편이고 200명 이상 만족 표시가 붙었습니다. 다만 상부급수 초음파식이라 필터를 물에 적셔 관리해야 하고(문의 게시판에 분사가 안 된다는 질문과 판매자의 '필터를 물에 2분 담그라' 답변이 있습니다), 단품 구매 시 배송비가 붙습니다.</p>
       <p class="ship">로켓배송 19,800원 이상 무료 — 단품 13,380원은 배송비가 붙습니다. 모델명 kd001·KC 인증 R-R-8CD-kd07001, 판매자 주식회사 코딩. 같은 화면의 와우 가입 쿠폰가는 가입 조건이라 대표가로 쓰지 않았습니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iVBnWRrj1E" target="_blank" rel="noopener noreferrer sponsored"
@@ -863,14 +884,14 @@ body{padding-bottom:58px}
 
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">코멧 오리지널 유아용 아기물티슈 캡형</h3>
       <p class="opt">50g · 100매 · 10개</p>
       <div class="savebar"><span class="save">7,110원 아낌</span><span class="off">-39%</span><span class="base">정가 <s>18,000원</s></span></div>
       <div class="price"><b>10,890원</b><span class="unit">1매당 11원</span></div>
       <div class="badges"><span class="bdg">한 달 10만명 이상 구매</span><span class="bdg">로켓배송</span></div>
-      <p class="meta">⭐ 49만 2,567건 · 최고 85%<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 49만 2,567건 · 최고 85%<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 아기 있는 집은 이거 10팩 쌓아두고 겨울 난다 카더라. 1매당 11원이면 물티슈값 걱정은 접는 셈.</p>
       <p class="ship">로켓배송 19,800원 이상 무료 — 단품 10,890원만 담으면 배송비가 붙습니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iR9DRSjjem" target="_blank" rel="noopener noreferrer sponsored"
@@ -886,14 +907,14 @@ body{padding-bottom:58px}
 
         <span class="cat">겨울</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">한일의료기 1인용 전기방석 HL-100(20)</h3>
       <p class="opt">45 × 45cm · 황토</p>
       <div class="savebar"><span class="save">14,900원 아낌</span><span class="off">-48%</span><span class="base">정가 <s>30,800원</s></span></div>
       <div class="price"><b>15,900원</b><span class="unit">코드분리형 · 인조가죽</span></div>
       <div class="badges"><span class="bdg">한 달 3,000명 이상 구매</span><span class="bdg">국산 탄소열선</span><span class="bdg">KC 인증</span></div>
-      <p class="meta">⭐ 7,737건 · 최고 79%<br>🚚 로켓배송 · 주문 마감 전 주문 시 다음 영업일 도착</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 7,737건 · 최고 79%<br>🚚 로켓배송 · 주문 마감 전 주문 시 다음 영업일 도착</p>
       <p class="note"><span aria-hidden="true">💬</span> 큰 전기장판 켜기 애매할 때 의자에 하나 깔면 그게 난로다 카더라. 11/22에 14,360원이던 값이 11/28 확인 시 15,900원으로 올라 할인율은 48%입니다. 색상·옵션에 따라 가격이 다를 수 있습니다.</p>
       <p class="ship">로켓배송 19,800원 이상 무료 — 단품 15,900원은 배송비가 붙습니다(도서산간 추가비용 없음).</p>
       <a class="buy" href="https://link.coupang.com/a/iQIJeI4JKC" target="_blank" rel="noopener noreferrer sponsored"
@@ -909,14 +930,14 @@ body{padding-bottom:58px}
 
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">에스트라 아토베리어 365 하이드로 수딩크림</h3>
       <p class="opt">80ml · 1개 · 수부지·복합성용</p>
             <div class="savebar"><span class="save">12,450원 아낌</span><span class="off">-37%</span><span class="base">정가 <s>33,000원</s></span></div>
             <div class="price"><b>20,550원</b><span class="unit">80ml · 10ml당 2,569원</span></div>
       <div class="badges"><span class="bdg">한 달 1만명 이상 구매</span><span class="bdg">내일 도착 보장</span><span class="bdg">무료배송</span></div>
-            <p class="meta">⭐ 1,713건 · 한 달 1만명 이상 구매<br>🚚 무료배송 · 다음 날 새벽 7시 전 도착(오후 9시 전 주문, 서울·경기)</p>
+            <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 1,713건 · 한 달 1만명 이상 구매<br>🚚 무료배송 · 다음 날 새벽 7시 전 도착(오후 9시 전 주문, 서울·경기)</p>
             <p class="note"><span aria-hidden="true">💬</span> 유분 많은 피부용으로 나온 산뜻한 장벽 크림이라 카더라. 80ml 20,550원(-37%), 상품평 1,713건, 유통기한 2028-04-12 이후입니다.</p>
             <p class="ship">판매자 쿠팡(주) · 무료배송. 와우 할인가 20,340원은 와우 전용이라 대표가로 쓰지 않았습니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iTWykgKGku" target="_blank" rel="noopener noreferrer sponsored"
@@ -932,14 +953,14 @@ body{padding-bottom:58px}
 
         <span class="cat">반려동물</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-02 11:55 KST</span>
+        <span class="chk">12/02 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">탐사 실속형 배변패드 50×40cm</h3>
       <p class="opt">100매입 × 4팩 · 총 400매</p>
       <div class="savebar"><span class="save">15,490원 아낌</span><span class="off">-40%</span><span class="base">정가 <s>38,690원</s></span></div>
       <div class="price"><b>23,200원</b><span class="unit">1매당 58원</span></div>
       <div class="badges"><span class="bdg">한 달 9,000명 이상 구매</span><span class="bdg">로켓배송</span><span class="bdg">내일 도착 보장</span></div>
-      <p class="meta">⭐ 18만 6,849건 · 최고 86%<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
+      <p class="meta"><b class="stale">⚠ 12/02 확인가 · 현재가 미확인</b><br>⭐ 18만 6,849건 · 최고 86%<br>🚚 로켓배송 · 다음 날 도착 보장(주문 마감 전)</p>
       <p class="note"><span aria-hidden="true">💬</span> 400매면 하루 두 장 써도 두 달이다 카더라. 1매당 58원이면 배변패드값으로 고민할 일은 없음.</p>
       <p class="ship">로켓배송 19,800원 이상 무료 — 23,200원 단독 주문도 무료배송입니다. 결제 화면에 와우 쿠폰할인가 4,200원(89%)이 함께 떠 있었지만 회원·쿠폰 조건이라 기본가는 일반판매가입니다.</p>
       <a class="buy" href="https://link.coupang.com/a/iSNgB3IREq" target="_blank" rel="noopener noreferrer sponsored"
@@ -972,14 +993,14 @@ body{padding-bottom:58px}
       <div class="crow1">
         <span class="cat">식품</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-11 23:11 KST(검색 표기가)</span>
+        <span class="chk">12/11 검색 표기가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">레디펫고 강아지 홍삼튼튼져키 말랑한 육포</h3>
       <p class="opt">홍삼 배합 · 말랑한 육포 · 정가·할인율 확인불가</p>
       <div class="savebar point"><span class="pt">검색 표기 5,500원</span><span class="pt">상품 페이지 미확인</span></div>
       <div class="price"><b>5,500원</b></div>
       <div class="badges"><span class="bdg">간식·육포</span><span class="bdg">12/9 기록 10,900원</span></div>
-      <p class="meta">🚚 배송 조건 미확인</p>
+      <p class="meta"><b class="stale">⚠ 12/11 검색 표기가 · 현재가 미확인</b><br>🚚 배송 조건 미확인</p>
       <p class="note"><span aria-hidden="true">💬</span> 쿠팡 검색 결과 표기는 5,500원인데, 12/9에 확인했던 기록은 10,900원이라 차이가 큽니다. 상품 페이지가 열리지 않아(쿠팡 접근 제한) 실제 결제가가 5,500원인지 확인하지 못했습니다 — 결제 화면에서 꼭 확인하세요.</p>
       <p class="ship">가격은 검색 결과 표기 기준입니다. 정가·할인율·배송 조건은 확인하지 못했습니다.</p>
       <a class="buy" href="https://link.coupang.com/a/jkQxorM8jc" target="_blank" rel="noopener noreferrer sponsored"
@@ -991,14 +1012,14 @@ body{padding-bottom:58px}
       <div class="crow1">
         <span class="cat">생활</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-11 23:11 KST(검색 표기가)</span>
+        <span class="chk">12/11 검색 표기가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">푸르미 강아지 배변패드 일반형</h3>
       <p class="opt">일반형 · 수량 옵션 확인불가</p>
       <div class="savebar"><span class="save">1,810원 아낌</span><span class="off">-5%</span><span class="base">정가 <s>33,000원</s></span></div>
       <div class="price"><b>31,190원</b><span class="unit">검색 표기 기준</span></div>
       <div class="badges"><span class="bdg">배변용품</span><span class="bdg">12/9 표기 정가 33,000원</span></div>
-      <p class="meta">🚚 배송 조건 미확인</p>
+      <p class="meta"><b class="stale">⚠ 12/11 검색 표기가 · 현재가 미확인</b><br>🚚 배송 조건 미확인</p>
       <p class="note"><span aria-hidden="true">💬</span> 배변패드 일반형입니다. 쿠팡 검색 표기로 31,190원(정가 33,000원, 5% 할인)입니다. 상품 페이지를 열지 못해 매수·옵션·재고는 확인하지 못했습니다.</p>
       <p class="ship">가격은 검색 결과 표기 기준입니다. 결제 화면에서 매수와 최종 금액을 확인하세요.</p>
       <a class="buy" href="https://link.coupang.com/a/jkQAJGyeNE" target="_blank" rel="noopener noreferrer sponsored"
@@ -1010,14 +1031,14 @@ body{padding-bottom:58px}
       <div class="crow1">
         <span class="cat">겨울</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-11 23:11 KST(검색 표기가)</span>
+        <span class="chk">12/11 검색 표기가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">준성펫 투톤 벨크로 강아지 패딩 조끼</h3>
       <p class="opt">투톤 배색 · 벨크로 여닫이 · 사이즈 옵션 확인불가</p>
       <div class="savebar"><span class="save">9,350원 아낌</span><span class="off">-31%</span><span class="base">정가 <s>29,900원</s></span></div>
       <div class="price"><b>20,550원</b><span class="unit">와우 가 20,340원</span></div>
       <div class="badges"><span class="bdg">겨울·의류</span><span class="bdg">벨크로 탈착</span></div>
-      <p class="meta">🚚 배송 조건 미확인</p>
+      <p class="meta"><b class="stale">⚠ 12/11 검색 표기가 · 현재가 미확인</b><br>🚚 배송 조건 미확인</p>
       <p class="note"><span aria-hidden="true">💬</span> 목이 짧은 소형견이 입기 편한 벨크로 여닫이 패딩 조끼입니다. 검색 표기 일반가 20,550원(정가 29,900원, 31%), 와우 회원가는 20,340원이라 회원 조건인 와우가는 대표가로 쓰지 않았습니다.</p>
       <p class="ship">가격은 검색 결과 표기 기준입니다. 사이즈표·배송 조건은 결제 화면에서 확인하세요.</p>
       <a class="buy" href="https://link.coupang.com/a/jkQBZxbsyG" target="_blank" rel="noopener noreferrer sponsored"
@@ -1029,14 +1050,14 @@ body{padding-bottom:58px}
       <div class="crow1">
         <span class="cat">겨울</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-11 23:11 KST(검색 표기가)</span>
+        <span class="chk">12/11 검색 표기가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">준성펫 양털 벨크로 강아지 패딩 조끼</h3>
       <p class="opt">양털 안감 · 벨크로 여닫이 · 사이즈 옵션 확인불가</p>
       <div class="savebar"><span class="save">14,160원 아낌</span><span class="off">-40%</span><span class="base">정가 <s>34,900원</s></span></div>
       <div class="price"><b>20,740원</b><span class="unit">검색 표기 기준</span></div>
       <div class="badges"><span class="bdg">겨울·의류</span><span class="bdg">양털 보온</span></div>
-      <p class="meta">🚚 배송 조건 미확인</p>
+      <p class="meta"><b class="stale">⚠ 12/11 검색 표기가 · 현재가 미확인</b><br>🚚 배송 조건 미확인</p>
       <p class="note"><span aria-hidden="true">💬</span> 양털 안감에 벨크로로 여미는 패딩 조끼입니다. 검색 표기 20,740원(정가 34,900원, 40%)으로 이번 6건 중 할인 폭이 가장 큽니다.</p>
       <p class="ship">가격은 검색 결과 표기 기준입니다. 사이즈표·배송 조건은 결제 화면에서 확인하세요.</p>
       <a class="buy" href="https://link.coupang.com/a/jkQDd990Zo" target="_blank" rel="noopener noreferrer sponsored"
@@ -1048,14 +1069,14 @@ body{padding-bottom:58px}
       <div class="crow1">
         <span class="cat">겨울</span>
         <span class="pf">쿠팡</span>
-        <span class="chk">확인 2026-12-11 23:11 KST(검색 표기가)</span>
+        <span class="chk">12/11 검색 표기가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">강아지 하트누빔 패딩 원피스 하네스 조끼</h3>
       <p class="opt">하트 누빔 · 하네스 겸용 · 리뷰 114건</p>
       <div class="savebar point"><span class="pt">리뷰 114건</span><span class="pt">정가·할인율 확인불가</span></div>
       <div class="price"><b>10,900원</b></div>
       <div class="badges"><span class="bdg">겨울·의류</span><span class="bdg">하네스 겸용</span></div>
-      <p class="meta">🚚 배송 조건 미확인</p>
+      <p class="meta"><b class="stale">⚠ 12/11 검색 표기가 · 현재가 미확인</b><br>🚚 배송 조건 미확인</p>
       <p class="note"><span aria-hidden="true">💬</span> 하트 누빔 패딩에 하네스 고리를 붙인 원피스형 조끼입니다. 검색 표기 10,900원이고 정가·할인율은 확인하지 못했으며, 리뷰 114건이 붙어 있어 참고용으로 올렸습니다.</p>
       <p class="ship">가격은 검색 결과 표기 기준입니다. 사이즈표·배송 조건은 결제 화면에서 확인하세요.</p>
       <a class="buy" href="https://link.coupang.com/a/jkQEpgINZA" target="_blank" rel="noopener noreferrer sponsored"
@@ -1081,14 +1102,14 @@ body{padding-bottom:58px}
 
         <span class="cat">반려동물</span>
         <span class="pf">알리익스프레스</span>
-        <span class="chk">확인 2026-12-01 08:15 KST</span>
+        <span class="chk">12/01 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">소형견 미끄럼 방지 양말 4개입 (벨크로 고정)</h3>
       <p class="opt">4Pcs/세트 · 색상 6종(브라운·블랙·그레이·핑크 등) · S/M/L</p>
       <div class="savebar point"><span class="pt">무료배송</span><span class="pt">평점 4.7 · 리뷰 223</span><span class="pt">특가 표시(12/1 확인)</span></div>
       <div class="price"><b>5,820원</b></div>
       
-      <p class="meta">🚚 ₩10,000 이상 무료배송(이 상품은 개별 무료배송 표시 확인) · 한국 도착 약 1주(주문 시점에 따라 달라짐)</p>
+      <p class="meta"><b class="stale">⚠ 12/01 확인가 · 현재가 미확인</b><br>🚚 ₩10,000 이상 무료배송(이 상품은 개별 무료배송 표시 확인) · 한국 도착 약 1주(주문 시점에 따라 달라짐)</p>
       <p class="note"><span aria-hidden="true">💬</span> 발바닥에 미끄럼 방지 패턴이 있고 벨크로로 조여 고정하는 4개 한 세트입니다. 미끄러운 장판에서 소형견이 발을 헛디디지 않게 할 때 많이 찾는 형태이고, 확인 시점 표시가는 5,820원이었습니다(당시 프로모션가로, 그 행사는 끝났습니다). 재고 표시는 '단 4개 남았습니다'였습니다.</p>
       <p class="ship">알리익스프레스 표시가 기준입니다. 색상·사이즈를 고르면 값이 달라질 수 있고 앱·로그인 상태에 따라 표시가 달라질 수 있습니다. 확인 2026-12-01 08:15 KST.</p>
       <a class="buy" href="https://s.click.aliexpress.com/e/_c3lHhp93" target="_blank" rel="sponsored nofollow"
@@ -1104,14 +1125,14 @@ body{padding-bottom:58px}
 
         <span class="cat">반려동물·겨울</span>
         <span class="pf">알리익스프레스</span>
-        <span class="chk">확인 2026-11-30 23:30 KST</span>
+        <span class="chk">11/30 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">전기 없는 보온 매트 61x45cm (자가 발열 플리스)</h3>
       <p class="opt">61x45cm · 화이트/다크그레이/브라운 · 4가지 크기</p>
       <div class="savebar point"><span class="pt">무료배송</span><span class="pt">전기 코드 없음</span><span class="pt">세탁기 사용 가능</span></div>
       <div class="price"><b>8,630원</b></div>
       
-      <p class="meta">🚚 ₩10,000 이상 무료배송(이 상품은 개별 무료배송 표시 확인) · 한국 도착 약 1주(주문 시점에 따라 달라짐)</p>
+      <p class="meta"><b class="stale">⚠ 11/30 확인가 · 현재가 미확인</b><br>🚚 ₩10,000 이상 무료배송(이 상품은 개별 무료배송 표시 확인) · 한국 도착 약 1주(주문 시점에 따라 달라짐)</p>
       <p class="note"><span aria-hidden="true">💬</span> 전기 코드 없이 몸의 열을 반사해 따뜻해지는 플리스 매트입니다. 61x45cm는 소형견·고양이 침대 위에 얹기 좋은 크기이고 상품 페이지에는 세탁기 사용이 가능하다고 적혀 있습니다. 확인 시점 표시가는 8,630원이었고, 12/01 재확인 때는 신규 회원 한정가 3,095원(1인 1개)만 노출돼 일반 판매가는 확인하지 못했습니다. 결제 화면에서 실제 값을 확인하세요.</p>
       <p class="ship">카드 값은 2026-11-30 23:30 KST 확인가입니다. 2026-12-01 08:16 KST 재확인 때 이 페이지는 로그인 없는 방문자에게 신규 회원 혜택 한정가(3,095원·1인 1개)만 보여 일반 판매가를 확인하지 못했습니다.</p>
       <a class="buy" href="https://s.click.aliexpress.com/e/_c43Qzhcp" target="_blank" rel="sponsored nofollow"
@@ -1127,14 +1148,14 @@ body{padding-bottom:58px}
 
         <span class="cat">반려동물·겨울</span>
         <span class="pf">알리익스프레스</span>
-        <span class="chk">확인 2026-12-01 08:18 KST</span>
+        <span class="chk">12/01 확인가 · 현재가 미확인</span>
       </div>
       <h3 class="tit">강아지 넥워머 (얇은 스카프형)</h3>
       <p class="opt">S/M/L · 5색(다크그레이·브라운·블루·핑크·라이트그레이)</p>
       <div class="savebar point"><span class="pt">무료배송</span><span class="pt">목둘레 조절</span><span class="pt">특가 표시(12/1 확인)</span></div>
       <div class="price"><b>3,480원</b></div>
       
-      <p class="meta">🚚 ₩10,000 이상 무료배송(이 상품은 개별 무료배송 표시 확인) · 한국 도착 약 1주(주문 시점에 따라 달라짐)</p>
+      <p class="meta"><b class="stale">⚠ 12/01 확인가 · 현재가 미확인</b><br>🚚 ₩10,000 이상 무료배송(이 상품은 개별 무료배송 표시 확인) · 한국 도착 약 1주(주문 시점에 따라 달라짐)</p>
       <p class="note"><span aria-hidden="true">💬</span> 목만 감싸는 스카프형이라 목줄·하네스 위에 겹쳐 쓰기 쉽습니다. 확인 시점 표시가는 3,480원이었고(당시 프로모션가로, 그 행사는 끝났습니다), 재고 표시는 '단 1개 남았습니다'였습니다. 상품 페이지의 평점·판매량은 같은 판매자의 유사 상품까지 함께 집계한 값이라고 알리익스프레스가 안내하고 있어 카드에는 수치를 쓰지 않았습니다.</p>
       <p class="ship">알리익스프레스 표시가 기준입니다. 색상·사이즈를 고르면 값이 달라질 수 있고 앱·로그인 상태에 따라 표시가 달라질 수 있습니다. 확인 2026-12-01 08:18 KST.</p>
       <a class="buy" href="https://s.click.aliexpress.com/e/_c4MKTTjJ" target="_blank" rel="sponsored nofollow"
@@ -1169,7 +1190,7 @@ body{padding-bottom:58px}
             <span class="nsname">슬립라인 경추베개 — 목디스크·거북목 기능성 베개</span>
             <span class="nsprice">69,000원</span>
           </a>
-          <p class="nsitemnote">정가 89,000원 → 22% · 쿠폰 3,000원 별도. 트레이딩 데스크에서 목이 굳는 사람용(이전 회차부터 유지)</p>
+          <p class="nsitemnote">정가 89,000원 → 22% · 쿠폰 3,000원 별도. 트레이딩 데스크에서 목이 굳는 사람용(이전 회차부터 유지)<br><b>12/12 16:30 판매 페이지 재확인 — 69,000원 그대로</b>(배송비 3,000원·10만 원 이상 무료, 리뷰 5,568건)</p>
         </li>
         <li class="nsitem" data-cat="뷰티">
           <a href="https://brandconnect.naver.com/affiliates/1018193119022797?channelProductNo=13814131092&ac=crtshp&cid=1017835745140128&t=AWsNShYAA523WgddoAAAAAM3YumUgwsw8LI4Y3w" target="_blank" rel="noopener noreferrer sponsored"
@@ -1356,7 +1377,38 @@ body{padding-bottom:58px}
     <a href="/privacy">🔒 개인정보처리방침</a>
   </div>
 
+  <!-- ▼ 가격 자동 갱신 흐름 (뮤즈 요청 · 2026-12-12 정리) -->
+  <section class="rflow" id="refresh" aria-label="가격 자동 갱신 흐름">
+    <style>
+    .rflow{margin:26px 0 6px;background:#fff;border:1px solid #e6e9f2;border-radius:16px;padding:16px 17px}
+    .rflow h2{font-size:16px;font-weight:900;letter-spacing:-.4px;color:#171d2b}
+    .rflow p.lead{font-size:12.5px;color:#6f7a90;margin-top:6px}
+    .rflow ol{margin:11px 0 0 17px}
+    .rflow li{font-size:12.5px;color:#3d465c;margin-top:6px;line-height:1.65}
+    .rflow li b{color:#171d2b}
+    .rflow code{background:#f5f6fa;border:1px solid #e6e9f2;border-radius:5px;padding:1px 5px;font-size:11.5px}
+    .rflow .warn{margin-top:11px;background:#fff5f6;border:1px solid #f7ccd4;border-radius:11px;padding:10px 12px;
+      font-size:12px;color:#9f1239}
+    </style>
+    <h2>🔁 가격 자동 갱신은 이렇게 돌아갑니다</h2>
+    <p class="lead">이 페이지는 사람이 확인한 값만 싣습니다. 그래서 “언제 누가 확인했는지”를 카드마다 남기고, 확인이 오래된 값은 숨기지 않고 표시합니다.</p>
+    <ol>
+      <li><b>토요일 새벽 03:45(크레딧 부족 시 05:00까지)</b> — 뽀미가 금요일 밤~토요일 새벽에 보낸 <code>/hotdeal</code> 교체본(상품·가격·확인 시각)을 검수해 한 번에 배포합니다. 이 회차가 주간 기본 갱신입니다.</li>
+      <li><b>일요일 새벽 03:45</b> — 같은 방식으로 <code>/pets</code> 유기동물 공고를 갱신합니다.</li>
+      <li><b>평일</b> — 시황판은 07:30·15:50 정기 배포, 핫딜은 말랑이 09:00 원고·뽀미 13:05 수거분에서 <b>가격이 실제로 확인된 상품만</b> 반영합니다.</li>
+      <li><b>확인 시각 표기</b> — 카드마다 <b>확인 YYYY-MM-DD HH:MM KST</b>를 적고, 그 시각 이후 값이 바뀌었으면 판매 페이지가 맞습니다.</li>
+      <li><b>확인 실패 시</b> — 값을 지어내지 않고 <b>‘현재가 미확인’</b>으로 표시합니다. 이번 주는 쿠팡이 상품 페이지 자동 조회를 막아 23건이 여기에 해당합니다.</li>
+    </ol>
+    <div class="warn"><b>지금 막힌 곳</b> — 쿠팡은 12/11 첫 상품 조회 뒤 <code>/vp/products</code>·<code>/np/search</code>를 모두 “사용권한이 없습니다”로 차단합니다(서버 요청은 Akamai Access Denied). 그래서 자동 갱신은 <b>쿠팡 파트너스 전산에서 로그인 상태로 직접 확인하는 방식</b>으로 바꾸는 것이 다음 단계입니다.</div>
+  </section>
+
   <footer>
+    <div class="flinks">
+      <a href="about.html">ℹ️ 사이트 소개</a>
+      <a href="contact.html">✉️ 문의</a>
+      <a href="privacy.html">🔒 개인정보처리방침</a>
+      <a href="terms.html">📜 이용약관</a>
+    </div>
     월억버핏 · 버핏카세 (buffettkase.pages.dev)<br>
     쿠팡파트너스 ID AF2387959 · 토스쇼핑 쉐어링크 · 네이버 쇼핑커넥트 · 알리익스프레스 어필리에이트 — 링크는 각 플랫폼에서 직접 발급받은 링크만 사용합니다.
     <div class="fine">

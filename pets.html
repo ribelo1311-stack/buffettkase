@@ -117,8 +117,10 @@ img{display:block;max-width:100%}
 @media(max-width:600px){.adoptlinks{gap:6px;padding:10px}.adoptlinks .lb{flex:1 1 100%}}
 
 /* ---------- AD SLOT (애드센스 자리) ---------- */
-.adslot{margin:16px 0;border-radius:14px;overflow:hidden}
+.adslot{margin:18px 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #e6e9f2;padding:9px 10px 7px}
 .adslot[hidden]{display:none}
+.adslot .adlb{display:block;font-size:9.5px;font-weight:900;letter-spacing:.4px;color:#9aa3b2;margin-bottom:5px}
+@media(max-width:760px){.adslot{margin:14px 0;padding:7px 8px 5px;border-radius:12px}}
 
 /* ---------- LOST / 실종 제보 ---------- */
 .sectitle{display:flex;align-items:center;gap:9px;margin:26px 0 11px;flex-wrap:wrap}
@@ -454,7 +456,11 @@ body{padding-bottom:58px}
   </div>
 
   <!-- AD SLOT : 상단 (애드센스 승인 후 이 div에 광고 코드를 넣으면 됩니다) -->
-  <div class="adslot" id="adTop" data-ad-slot="pets-top" hidden></div>
+  <div class="adslot" id="adTop" data-slot-name="pets-top">
+    <span class="adlb">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5446199859929899" data-ad-slot="2060273153" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <!-- ================= 실종·제보 ================= -->
   <section id="lost">
@@ -480,7 +486,11 @@ body{padding-bottom:58px}
   </section>
 
   <!-- AD SLOT : 목록 위 -->
-  <div class="adslot" id="adList" data-ad-slot="pets-list" hidden></div>
+  <div class="adslot" id="adList" data-slot-name="pets-list">
+    <span class="adlb">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5446199859929899" data-ad-slot="4211280427" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <!-- ================= 목록 ================= -->
   <div class="controls">
@@ -604,7 +614,11 @@ body{padding-bottom:58px}
   </section>
 
   <!-- AD SLOT : 하단 (애드센스) -->
-  <div class="adslot" id="adBottom" data-ad-slot="pets-bottom" hidden></div>
+  <div class="adslot" id="adBottom" data-slot-name="pets-bottom">
+    <span class="adlb">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5446199859929899" data-ad-slot="2902581532" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <!-- ================= 하단 큰 바로가기 3종 ================= -->
   <section class="biglinks" aria-label="버핏카세 주요 바로가기">

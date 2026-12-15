@@ -1782,6 +1782,12 @@ body{padding-bottom:58px}
       m = String((n && n.date) || '').match(/[ T](\d{1,2}):(\d{2})/);
       if (m){ hh = +m[1]; mi = +m[2]; }
     }
+    // 2026-12-15 수정: date에 시각이 없고 src가 '이데일리 15:35 속보 · 아시아경제 15:43'처럼 날짜 없이 HH:MM만 있는 경우
+    // hh가 -1로 남아 00:00으로 처리되면서 오후 마감 뉴스가 아침 뉴스 아래로 밀렸다 → src의 첫 HH:MM을 발행 시각으로 읽는다(0~23시·0~59분만).
+    if (hh < 0){
+      m = src.match(/(\d{1,2}):(\d{2})/);
+      if (m){ const h0 = +m[1], m0 = +m[2]; if (h0 < 24 && m0 < 60){ hh = h0; mi = m0; } }
+    }
     return (hh >= 0 && hh < 24 && mi < 60) ? ymd*10000 + hh*100 + mi : ymd*10000;
   }
   const newsSentOf = n => (n && n.sent==='pos') ? 'pos' : ((n && n.sent==='neg') ? 'neg' : 'neu');

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="진행 중인 이벤트를 카테고리별로 모아보고 오늘 마감 건만 복사하는 소소레이더 미리보기">
+  <title>소소레이더 | 오늘 마감 이벤트</title>
+  <meta name="description" content="오늘 마감 경품·이벤트·체험단을 마감순으로 모아 보고 오늘 마감 건만 복사하는 소소레이더 · 버핏카세">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="소소레이더 · 오늘 마감 이벤트">
+  <meta property="og:description" content="오늘 마감 경품·이벤트·체험단 한눈에 · 오늘 마감 건만 복사">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://buffettkase.pages.dev/events">
+  <meta property="og:site_name" content="버핏카세 · 월억버핏">
+  <link rel="canonical" href="https://buffettkase.pages.dev/events">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <meta name="google-adsense-account" content="ca-pub-5446199859929899">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5446199859929899" crossorigin="anonymous"></script>
+  <style>
+    :root{--ink:#17212b;--muted:#697586;--line:#e8edf2;--paper:#fff;--bg:#fff;--blue:#3478df;--blue-soft:#eaf3ff;--gold:#e2a21b;--green:#16805d;--red:#d94f62;--radius:16px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit}
+    .shell{max-width:1040px;margin:0 auto;padding:0 26px}.top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:900;letter-spacing:-.8px}.brandmark{width:30px;height:30px;border-radius:10px;background:#19212b;color:#fff;display:grid;place-items:center;font-size:16px}.topnote{font-size:12px;color:#536171;background:#f3f5f7;border-radius:999px;padding:8px 12px;font-weight:700}
+    main{padding-bottom:20px}.hero{padding:34px 0 24px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#708090}.hero h1{font-size:clamp(28px,5vw,36px);letter-spacing:-1.8px;line-height:1.25;margin:8px 0 7px}.hero p{font-size:15px;color:#566273;margin:0;line-height:1.6}.hero p strong{color:var(--blue);font-weight:850}.copy-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:68px;margin-top:20px;border:2px solid var(--gold);border-radius:16px;background:var(--blue-soft);color:var(--blue);font-size:20px;font-weight:850;letter-spacing:-.5px}.copy-button:hover:not(:disabled){background:#deedff}.copy-button:disabled{opacity:.58;cursor:default}.copy-button .clipboard{font-size:22px}
+    .copy-sub{font-size:12px;color:#7b8794;margin:9px 2px 0;line-height:1.55}.copy-status{min-height:20px;margin:7px 2px 0;font-size:12px;color:var(--green);font-weight:700}.copy-preview{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfe}.copy-preview summary{font-size:12px;font-weight:750;color:#4c5a6b;cursor:pointer}.copy-preview textarea{display:block;width:100%;min-height:180px;margin-top:11px;border:1px solid #d9e1eb;border-radius:9px;padding:12px;resize:vertical;background:white;color:var(--ink);font-size:12px;line-height:1.55}
+    .filters{display:flex;gap:8px;overflow:auto;scrollbar-width:none;margin:22px -26px 0;padding:0 26px 3px}.filters::-webkit-scrollbar{display:none}.filter{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 15px;background:#f2f4f6;color:#5f6874;font-size:13px;font-weight:750;white-space:nowrap}.filter.active{background:#19212b;color:white}.filter-count{font-size:11px;opacity:.75}.list-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 12px}.list-head h2{font-size:20px;letter-spacing:-.8px;margin:0}.list-head p{font-size:12px;color:#85909b;margin:0}.tools{display:flex;align-items:center;gap:10px;margin:0 0 18px}.searchbox{flex:1;display:flex;align-items:center;gap:9px;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 13px;color:#748091}.searchbox input{width:100%;border:0;outline:0;background:transparent;font-size:13px;color:var(--ink)}.searchbox input::placeholder{color:#a1aab4}.sort{height:42px;border:1px solid var(--line);border-radius:12px;background:white;color:#596676;padding:0 11px;font-size:12px;outline:0}
+    .category-group{margin-top:24px}.group-head{display:flex;align-items:center;gap:8px;padding:0 0 10px;border-bottom:1px solid var(--line)}.group-head h3{font-size:16px;letter-spacing:-.4px;margin:0}.group-count{display:inline-grid;place-items:center;min-width:24px;height:23px;padding:0 7px;border-radius:99px;background:#f0f3f6;color:#596675;font-size:11px;font-weight:800}.group-caption{margin-left:auto;color:#8a95a2;font-size:11px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:11px}.card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:16px;min-width:0}.card-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}.deadline-badge{display:inline-flex;align-items:center;min-height:25px;padding:0 8px;border-radius:7px;background:#fff0f1;color:var(--red);font-size:11px;font-weight:850}.date-label{font-size:11px;color:#7c8794}.org{font-size:11px;color:#8994a0;margin:0 0 4px;font-weight:650}.card h4{font-size:15px;line-height:1.5;letter-spacing:-.4px;margin:0}.prize{margin:10px 0 7px;font-size:13px;font-weight:750;line-height:1.55;color:#283646}.method{font-size:12px;line-height:1.55;color:#737f8d;margin:0 0 11px}.card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #f0f2f4;padding-top:10px}.details-toggle{border:0;background:none;padding:5px 0;color:#617082;font-size:11px;font-weight:750}.links{display:flex;gap:10px;align-items:center}.links a{font-size:11px;color:var(--blue);font-weight:800;text-decoration:none;white-space:nowrap}.links a:hover{text-decoration:underline}.event-details{margin-top:10px;padding-top:10px;border-top:1px solid #f0f2f4}.event-details[hidden]{display:none}.detail-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;margin:6px 0;font-size:11px;line-height:1.55}.detail-label{color:#8792a0;font-weight:700}.detail-value{color:#495666;overflow-wrap:anywhere}.detail-value ul{margin:0;padding-left:16px}.detail-value li+li{margin-top:3px}.detail-source{display:inline-block;margin:9px 8px 0 0;font-size:11px;color:var(--blue);font-weight:750;text-decoration:none}.empty{padding:44px 16px;border:1px dashed #dce3ea;border-radius:15px;text-align:center;color:#788493;font-size:13px;line-height:1.7}.safety{margin-top:28px;border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#fafbfd;color:#657180;font-size:11px;line-height:1.7}.safety summary{cursor:pointer;color:#465363;font-size:12px;font-weight:800}footer{padding:24px 0 32px;border-top:1px solid var(--line);color:#87919c;font-size:11px;line-height:1.7}.footerrow{display:flex;justify-content:space-between;gap:20px}.footerrow b{color:#53606f;font-size:13px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;background:#222a33;color:white;font-size:13px;font-weight:750;box-shadow:0 8px 24px #1113;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8ab7f5;outline-offset:3px}
+    @media(max-width:700px){.shell{padding:0 19px}.top{height:60px}.brand{font-size:17px}.topnote{font-size:10px;padding:7px 10px}.hero{padding:27px 0 20px}.hero h1{font-size:29px}.hero p{font-size:13px}.copy-button{min-height:62px;font-size:18px}.filters{margin-left:-19px;margin-right:-19px;padding-left:19px;padding-right:19px;margin-top:19px}.filter{padding:9px 13px;font-size:12px}.list-head{margin-top:22px;align-items:start}.list-head h2{font-size:18px}.list-head p{font-size:10px;text-align:right}.tools{gap:7px}.sort{max-width:122px;padding:0 8px;font-size:11px}.cards{grid-template-columns:1fr;gap:9px}.card{padding:15px}.category-group{margin-top:22px}.footerrow{display:block}.footerrow span{display:block;margin-top:7px}.safety{margin-top:23px}}
+
+    /* ===== 버핏카세 /events 추가분 (홈 링크 · 광고 슬롯 · 방문자 카운터) ===== */
+    .topright{display:flex;align-items:center;gap:8px}
+    .homelink{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#465363;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;line-height:1}
+    .homelink:hover{background:#f5f8fb}
+    .bkad{margin:18px 0 0;padding:9px 10px 7px;border:1px solid #e6e9f2;border-radius:14px;background:#fff;overflow:hidden}
+    .bkad .adlb{display:block;font-size:9.5px;font-weight:900;letter-spacing:.4px;color:#9aa3b2;margin-bottom:5px}
+    .bkad ins.adsbygoogle{display:block;min-width:0}
+    .vcount{display:none;align-items:center;gap:5px;flex-wrap:nowrap;width:fit-content;max-width:100%;margin:0 0 10px;padding:4px 11px;border-radius:999px;background:#eaf3ff;border:1px solid #c9ddfb;color:#4c5a6b;font-size:11px;font-weight:700;white-space:nowrap}
+    .vcount b{color:var(--blue);font-weight:850;font-variant-numeric:tabular-nums}
+    .vcount .vcsep{opacity:.45}
+    .footerlinks{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px}
+    .footerlinks a{color:#5f7fb3;font-weight:700;text-decoration:none}
+    .footerlinks a:hover{text-decoration:underline}
+    @media(max-width:700px){.topnote{display:none}.homelink{height:30px;padding:0 10px;font-size:11px}.bkad{margin-top:14px;padding:7px 8px 5px;border-radius:12px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="/" style="text-decoration:none" aria-label="버핏카세 홈으로"><span class="brandmark" aria-hidden="true">✳</span>소소레이더</a>
+      <div class="topright"><span class="topnote">매일 새롭게, 가볍게</span><a class="homelink" href="/">← 버핏카세</a></div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow">TODAY · KST</div>
+        <h1 id="page-title">오늘 마감 이벤트</h1>
+        <p>오늘 마감 <strong id="todayCount">0건</strong> · 진행 중 <strong id="totalCount">0건</strong></p>
+        <p id="dataStatus" role="status" style="font-size:12px;margin-top:6px">이벤트 정보를 불러오는 중이에요.</p>
+        <button class="copy-button" id="copyToday" type="button" disabled><span class="clipboard" aria-hidden="true">▤</span><span id="copyLabel">이벤트 불러오는 중</span></button>
+        <p class="copy-sub">오늘 날짜가 마감일인 이벤트만 복사해요. 카테고리·검색 필터와 관계없이 하루치 전체가 포함됩니다.</p>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        <details class="copy-preview" id="copyPreview" hidden><summary>복사 내용 확인·직접 선택</summary><textarea id="copyText" readonly aria-label="오늘 마감 이벤트 복사 내용"></textarea></details>
+        <nav class="filters" role="group" aria-label="카테고리">
+          <button class="filter active" type="button" data-cat="전체" aria-pressed="true">전체 <span class="filter-count" data-count="전체">0</span></button>
+          <button class="filter" type="button" data-cat="설문" aria-pressed="false">설문 <span class="filter-count" data-count="설문">0</span></button>
+          <button class="filter" type="button" data-cat="투표" aria-pressed="false">투표 <span class="filter-count" data-count="투표">0</span></button>
+          <button class="filter" type="button" data-cat="퀴즈" aria-pressed="false">퀴즈 <span class="filter-count" data-count="퀴즈">0</span></button>
+          <button class="filter" type="button" data-cat="SNS" aria-pressed="false">SNS <span class="filter-count" data-count="SNS">0</span></button>
+          <button class="filter" type="button" data-cat="경품" aria-pressed="false">경품·댓글 <span class="filter-count" data-count="경품">0</span></button>
+          <button class="filter" type="button" data-cat="체험" aria-pressed="false">체험 <span class="filter-count" data-count="체험">0</span></button>
+        </nav>
+      </section>
+    <!-- AD 6358610817 (수동 · buffettkase-main) : 히어로 아래 · 목록 위 -->
+    <div class="bkad">
+      <span class="adlb">광고</span>
+      <ins class="adsbygoogle" style="display:block;width:100%;height:100px" data-ad-client="ca-pub-5446199859929899" data-ad-slot="6358610817"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+      <section aria-labelledby="list-title">
+        <div class="list-head"><h2 id="list-title">진행 중인 이벤트 <span id="visibleCount">0</span></h2><p>전체 진행 목록 · 카테고리별 정리</p></div>
+        <div class="tools">
+          <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="이벤트·경품·참여 방법 검색" aria-label="이벤트 검색"></label>
+          <label><span class="sr-only" style="position:absolute;left:-9999px">정렬 기준</span><select id="sort" class="sort" aria-label="정렬 기준"><option value="deadline">마감 임박순</option><option value="latest">마감 여유순</option><option value="name">이름순</option></select></label>
+        </div>
+        <div id="eventGroups" aria-live="polite"></div>
+      </section>
+      <details class="safety">
+        <summary>참여 전 확인할 내용</summary>
+        <p>공식 안내와 참여 페이지가 일치하는지 확인해 주세요. 응모에 돈·카드 정보·과도한 개인정보를 요구하면 중단하고, 가입·로그인·본인인증·구독·팔로우·좋아요·댓글 조건과 요구 정보를 확인해 주세요. 카드별 미확인 항목은 미확인으로 표시합니다.</p>
+        <p>공식 공고가 변경되거나 조기 종료될 수 있어요. 마감 시각이 없는 공고는 날짜만 표시하며, 참여 전 주최 측 원문에서 최신 조건을 확인해 주세요.</p>
+      </details>
+    <!-- AD 8178445596 (수동 · buffettkase-sub) : 안전 안내 아래 · 푸터 위 -->
+    <div class="bkad">
+      <span class="adlb">광고</span>
+      <ins class="adsbygoogle" style="display:block;width:100%;height:100px" data-ad-client="ca-pub-5446199859929899" data-ad-slot="8178445596"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </main>
+    <footer>
+      <div class="vcount" id="vcount"><span aria-hidden="true">👀</span> 오늘 <b id="vcToday">–</b> <span class="vcsep">·</span> 누적 <b id="vcTotal">–</b></div>
+      <div class="footerrow"><b>✳ 소소레이더</b><span>라운지·공식 공고 취합 · 확인일 표시<br>이벤트 정보와 참여 조건은 주최 측 공식 안내가 우선입니다.</span></div>
+      <div class="footerlinks"><a href="/">← 버핏카세 홈</a><a href="/dashboard">시황판</a><a href="/hotdeal">핫딜</a><a href="/pets">유기동물</a><a href="/about">소개</a><a href="/privacy">개인정보처리방침</a></div>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const categoryOrder = ['설문','투표','퀴즈','SNS','경품','체험'];
+  const categoryLabels = {'경품':'경품·댓글'};
+  const filters = [...document.querySelectorAll('.filter')];
+  const button = $('#copyToday');
+  const status = $('#copyStatus');
+  let selectedCategory = '전체';
+  const apiBase = 'https://soso-events-api.ribelo1311.workers.dev';
+  const apiUrl = apiBase + '/events.json';
+  let events = [];
+  let hasData = false;
+  let loading = false;
+
+  // events.json fetch 실패 시 /events.js 스크립트 폴백(window.SOSO_EVENTS)
+  function loadEventsViaScript() {
+    return new Promise((resolve,reject) => {
+      const s = document.createElement('script');
+      s.src = apiBase + '/events.js?t=' + Date.now();
+      s.async = true;
+      let settled = false;
+      const done = (ok,val) => { if (settled) return; settled = true; ok ? resolve(val) : reject(val); };
+      s.onload = () => {
+        const d = window.SOSO_EVENTS;
+        if (d && Array.isArray(d.events)) done(true,d);
+        else done(false,new Error('Invalid event data'));
+      };
+      s.onerror = () => done(false,new Error('events.js load failed'));
+      document.head.appendChild(s);
+      window.setTimeout(() => done(false,new Error('events.js timeout')),10000);
+    });
+  }
+
+  async function refreshEvents() {
+    if (loading) return;
+    loading = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(),15000);
+    try {
+      let data;
+      try {
+        const response = await fetch(apiUrl, {cache:'no-store',signal:controller.signal});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        data = await response.json();
+      } catch (fetchError) {
+        data = await loadEventsViaScript();
+      }
+      if (!data || !Array.isArray(data.events)) throw new Error('Invalid event data');
+      events = data.events;
+      window.SOSO_EVENTS = data;
+      hasData = true;
+      const updated = data.updatedAt && Number.isFinite(Date.parse(data.updatedAt))
+        ? new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(data.updatedAt)) + ' KST'
+        : '업데이트 시각 미확인';
+      $('#dataStatus').textContent = `데이터 갱신: ${updated}`;
+      render();
+    } catch (error) {
+      $('#dataStatus').textContent = hasData
+        ? '최신 정보를 불러오지 못했어요. 마지막으로 불러온 정보를 표시합니다.'
+        : '이벤트 정보를 불러오지 못했어요. 잠시 후 다시 시도합니다.';
+      if (!hasData) {
+        $('#copyLabel').textContent = '이벤트 정보 불러오기 실패';
+        $('#eventGroups').innerHTML = '<div class="empty">이벤트 정보를 불러오지 못했어요.<br>잠시 후 다시 확인해 주세요.</div>';
+      }
+      console.error('Event refresh failed:',error);
+    } finally {
+      window.clearTimeout(timeout);
+      loading = false;
+    }
+  }
+
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeHref = value => /^https?:\/\//i.test(String(value || '')) ? safe(value) : '#';
+  const listText = value => Array.isArray(value) ? (value.length ? value.join(' · ') : '없음') : String(value || '미확인');
+  const signupText = e => e.siteSignup || '미확인';
+  const authText = e => e.platformAuth || e.login || '미확인';
+  const actionText = e => listText(e.actions || e.method);
+  const personalText = e => listText(e.personalData || '응모 입력정보 미확인; 당첨 시 별도 확인 가능');
+  const kstDay = (date = new Date()) => {
+    const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+    const p = Object.fromEntries(parts.map(part => [part.type,part.value]));
+    return `${p.year}-${p.month}-${p.day}`;
+  };
+  const active = (e, now = new Date()) => e.deadline
+    ? Number.isFinite(new Date(e.deadline).getTime()) && new Date(e.deadline).getTime() > now.getTime()
+    : Boolean(e.deadlineDay) && e.deadlineDay >= kstDay(now);
+  const activeEvents = () => events.filter(e => active(e));
+  const todayEvents = () => {
+    const today = kstDay();
+    return activeEvents().filter(e => e.deadlineDay === today)
+      .sort((a,b) => (a.deadline ? 0 : 1) - (b.deadline ? 0 : 1) || (a.deadline && b.deadline ? new Date(a.deadline) - new Date(b.deadline) : 0));
+  };
+  const dayDistance = e => Math.round((Date.parse(`${e.deadlineDay}T00:00:00Z`) - Date.parse(`${kstDay()}T00:00:00Z`)) / 86400000);
+  const dDay = e => dayDistance(e) === 0 ? 'D-DAY' : `D-${dayDistance(e)}`;
+  const categoryName = value => categoryLabels[value] || value || '기타';
+  const displayValue = value => safe(listText(value));
+  const row = (label,value) => `<div class="detail-row"><span class="detail-label">${safe(label)}</span><div class="detail-value">${displayValue(value)}</div></div>`;
+
+  function card(e) {
+    return `<article class="card">
+      <div class="card-top"><span class="deadline-badge">${safe(dDay(e))}</span><span class="date-label">${safe(e.date || e.deadlineDay || '마감 미확인')}</span></div>
+      <p class="org">${safe(e.organization || '주최 미확인')}</p>
+      <h4>${safe(e.title)}</h4>
+      <p class="prize"><span aria-hidden="true">🎁 </span>${safe(e.prize || '경품 미확인')}</p>
+      <p class="method">${safe(e.method || '참여 방법 미확인')}</p>
+      <div class="card-actions">
+        <details class="event-details">
+          <summary>응모 조건·상세 정보</summary>
+          ${row('카테고리',categoryName(e.category))}
+          ${row('마감',e.date || e.deadlineDay)}
+          ${row('참여 방법',e.method)}
+          ${row('사이트 가입',signupText(e))}
+          ${row('로그인·인증',authText(e))}
+          ${row('행동 조건',e.actions || e.method)}
+          ${row('요구 정보',personalText(e))}
+          ${row('대상·유의사항',e.detail)}
+          ${row('당첨 발표',e.announcement || '미확인')}
+          ${row('확인일',e.verified || '미확인')}
+          <a class="detail-source" href="${safeHref(e.source)}" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>
+          <a class="detail-source" href="${safeHref(e.url)}" target="_blank" rel="noopener noreferrer">참여 페이지 ↗</a>
+        </details>
+        <div class="links"><a href="${safeHref(e.source)}" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a><a href="${safeHref(e.url)}" target="_blank" rel="noopener noreferrer">참여하기 ↗</a></div>
+      </div>
+    </article>`;
+  }
+
+  function copyText(list) {
+    const heading = `[소소레이더 · ${kstDay()} KST 마감 ${list.length}건]`;
+    const intro = '오늘 날짜가 마감일인 항목만 포함 · 마감 시간이 공지되지 않은 항목은 시간 미기재로 표시\n참여 전 공식 안내에서 현재 접수 여부와 조건을 확인해 주세요.';
+    const entries = list.map((e,i) => [
+      `${i+1}. [${categoryName(e.category)}] ${e.title}`,
+      `주최: ${e.organization || '미확인'}`,
+      `경품: ${e.prize || '미확인'}`,
+      `마감: ${e.date || e.deadlineDay || '미확인'}`,
+      `참여 방법: ${e.method || '미확인'}`,
+      `사이트 가입: ${signupText(e)}`,
+      `로그인·본인인증: ${authText(e)}`,
+      `행동 조건: ${actionText(e)}`,
+      `요구 정보: ${personalText(e)}`,
+      `대상·유의사항: ${e.detail || '미확인'}`,
+      `당첨 발표: ${e.announcement || '미확인'}`,
+      `참여 링크: ${e.url || '미확인'}`,
+      `공식 안내: ${e.source || '미확인'}`,
+      `확인일: ${e.verified || '미확인'}`
+    ].join('\n'));
+    return [heading,intro,'',...entries,'','출처: 공개된 공식 안내와 참여 페이지 취합 · 확인일은 각 항목 참고'].join('\n\n');
+  }
+
+  function renderTop(all) {
+    const today = todayEvents();
+    $('#totalCount').textContent = `${all.length}건`;
+    $('#todayCount').textContent = `${today.length}건`;
+    $('#copyLabel').textContent = today.length ? `오늘 마감 ${today.length}건 복사` : '오늘 마감 0건';
+    button.disabled = today.length === 0;
+    $('#copyText').value = today.length ? copyText(today) : '';
+    $('#copyPreview').hidden = true;
+    const counts = Object.fromEntries(categoryOrder.map(cat => [cat,0]));
+    all.forEach(e => { counts[e.category] = (counts[e.category] || 0) + 1; });
+    document.querySelector('[data-count="전체"]').textContent = all.length;
+    document.querySelectorAll('[data-count]:not([data-count="전체"])').forEach(el => {
+      el.textContent = counts[el.dataset.count] || 0;
+    });
+    return today;
+  }
+
+  function render() {
+    const all = activeEvents();
+    renderTop(all);
+    const q = $('#search').value.trim().toLocaleLowerCase('ko');
+    const searchFields = e => [e.title,e.organization,e.prize,e.method,e.detail,signupText(e),authText(e),actionText(e),personalText(e),e.announcement].join(' ').toLocaleLowerCase('ko');
+    const shown = all.filter(e => (selectedCategory === '전체' || e.category === selectedCategory) && searchFields(e).includes(q));
+    const byDeadline = (a,b) => String(a.deadlineDay || '9999-99-99').localeCompare(String(b.deadlineDay || '9999-99-99')) || (a.deadline && b.deadline ? new Date(a.deadline) - new Date(b.deadline) : 0);
+    shown.sort((a,b) => $('#sort').value === 'name' ? a.title.localeCompare(b.title,'ko') : $('#sort').value === 'latest' ? byDeadline(b,a) : byDeadline(a,b));
+    $('#visibleCount').textContent = shown.length;
+    const categories = selectedCategory === '전체'
+      ? [...new Set([...categoryOrder,...shown.map(e => e.category).filter(Boolean)])].filter(cat => shown.some(e => e.category === cat))
+      : [selectedCategory].filter(cat => shown.some(e => e.category === cat));
+    if (!shown.length) {
+      $('#eventGroups').innerHTML = '<div class="empty">조건에 맞는 진행 중 이벤트가 없어요.<br>다른 카테고리나 검색어를 선택해 보세요.</div>';
+      return;
+    }
+    const sortCaption = {'deadline':'마감 임박순','latest':'마감 여유순','name':'이름순'}[$('#sort').value] || '마감 임박순';
+    $('#eventGroups').innerHTML = categories.map(cat => {
+      const items = shown.filter(e => e.category === cat);
+      return `<section class="category-group" aria-label="${safe(categoryName(cat))} 이벤트">
+        <div class="group-head"><h3>${safe(categoryName(cat))}</h3><span class="group-count">${items.length}건</span><span class="group-caption">${safe(sortCaption)}</span></div>
+        <div class="cards">${items.map(card).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+
+  filters.forEach(b => b.addEventListener('click', () => {
+    selectedCategory = b.dataset.cat;
+    filters.forEach(f => {
+      const selected = f === b;
+      f.classList.toggle('active',selected);
+      f.setAttribute('aria-pressed',String(selected));
+    });
+    render();
+  }));
+  $('#search').addEventListener('input',render);
+  $('#sort').addEventListener('change',render);
+  button.addEventListener('click',async () => {
+    const list = todayEvents();
+    if (!list.length) { render(); return; }
+    const text = copyText(list);
+    $('#copyPreview').hidden = false;
+    $('#copyText').value = text;
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else {
+        $('#copyPreview').open = true;
+        const input = $('#copyText');
+        input.focus(); input.select();
+        if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
+      }
+      status.textContent = `오늘 마감 ${list.length}건만 복사했어요.`;
+      $('#toast').textContent = `오늘 마감 ${list.length}건을 복사했어요`;
+      $('#toast').classList.add('show');
+      window.setTimeout(() => $('#toast').classList.remove('show'),2200);
+    } catch {
+      $('#copyPreview').open = true;
+      $('#copyText').focus(); $('#copyText').select();
+      status.textContent = '자동 복사가 차단되어 있어요. 아래 내용을 선택해 복사해 주세요.';
+    }
+  });
+  document.addEventListener('visibilitychange',() => {
+    if (!document.hidden) { if (hasData) render(); refreshEvents(); }
+  });
+  window.setInterval(() => { if (hasData) render(); },60000);
+  window.setInterval(refreshEvents,300000);
+  refreshEvents();
+})();
+  // ===== 방문자 카운터 (soso-events-api /visit · /stats) — 같은 탭 세션에서 새로고침은 중복 집계하지 않음 =====
+  (function () {
+    var API = 'https://soso-events-api.ribelo1311.workers.dev';
+    var box = document.getElementById('vcount');
+    if (!box || !window.fetch) return;
+    var KEY = 'soso_visit_v1', seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    fetch(API + (seen ? '/stats' : '/visit'), { method: seen ? 'GET' : 'POST', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.total !== 'number' || typeof d.today !== 'number') return;
+        document.getElementById('vcToday').textContent = d.today.toLocaleString('ko-KR');
+        document.getElementById('vcTotal').textContent = d.total.toLocaleString('ko-KR');
+        box.title = d.date + '(KST) 기준 · 오늘 방문자는 한국시간 자정에 새로 시작합니다';
+        box.style.display = 'inline-flex';
+        if (!seen) { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+      })
+      .catch(function () {});
+  })();
+
+  </script>
+</body>
+</html>

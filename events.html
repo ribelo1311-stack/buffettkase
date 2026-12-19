@@ -358,8 +358,7 @@
     $('#todayCount').textContent = `${today.length}건`;
     $('#copyLabel').textContent = today.length ? `오늘 마감 ${today.length}건 복사` : '오늘 마감 0건';
     button.disabled = today.length === 0;
-    $('#copyText').value = today.length ? copyText(today) : '';
-    $('#copyPreview').hidden = true;
+    if ($('#copyPreview').hidden) $('#copyText').value = today.length ? copyText(today) : '';
     const counts = Object.fromEntries(categoryOrder.map(cat => [cat,0]));
     all.forEach(e => { counts[e.category] = (counts[e.category] || 0) + 1; });
     document.querySelector('[data-count="전체"]').textContent = all.length;
@@ -480,6 +479,7 @@
     const text = summaryText(lastShown);
     const n = Math.min(10, lastShown.length);
     $('#copyPreview').hidden = false;
+    $('#copyText').value = text;
     try {
       if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
       else {

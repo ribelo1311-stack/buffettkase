@@ -52,6 +52,16 @@
     .footerlinks{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px}
     .footerlinks a{color:#5f7fb3;font-weight:700;text-decoration:none}
     .footerlinks a:hover{text-decoration:underline}
+    /* 2026-12-19 추가: EV 정렬·홍보용 요약 복사·추가 모음처 */
+    .evline{margin:-3px 0 8px;font-size:11px;font-weight:750;color:#3f6aa8;letter-spacing:-.1px}
+    .org .via{color:#9aa5b1;font-weight:600}
+    .copy-button.alt{min-height:50px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:#3f4a57;font-size:15px;font-weight:800;letter-spacing:-.3px}
+    .copy-button.alt:hover:not(:disabled){background:#f5f8fb}
+    .copy-button.alt .clipboard{font-size:18px}
+    .srclinks{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 11px;font-size:11px;color:#7d8895}
+    .srclinks b{color:#53606f;font-size:11px}
+    .srclinks a{color:#5f7fb3;font-weight:700;text-decoration:none}
+    .srclinks a:hover{text-decoration:underline}
     @media(max-width:700px){.topnote{display:none}.homelink{height:30px;padding:0 10px;font-size:11px}.bkad{margin-top:14px;padding:7px 8px 5px;border-radius:12px}}
   </style>
 </head>
@@ -70,6 +80,8 @@
         <button class="copy-button" id="copyToday" type="button" disabled><span class="clipboard" aria-hidden="true">▤</span><span id="copyLabel">이벤트 불러오는 중</span></button>
         <p class="copy-sub">오늘 날짜가 마감일인 이벤트만 복사해요. 카테고리·검색 필터와 관계없이 하루치 전체가 포함됩니다.</p>
         <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        <button class="copy-button alt" id="copySummary" type="button" disabled><span class="clipboard" aria-hidden="true">▤</span><span id="copySummaryLabel">홍보용 요약 복사</span></button>
+        <p class="copy-sub">지금 고른 카테고리·검색어·정렬 순서대로 상위 10건을 블로그·스레드에 붙여 넣기 좋게 정리해 복사해요. 정렬을 ‘기대값 높은 순’·‘당첨자 많은 순’으로 바꾸면 그 순서로 나와요.</p>
         <details class="copy-preview" id="copyPreview" hidden><summary>복사 내용 확인·직접 선택</summary><textarea id="copyText" readonly aria-label="오늘 마감 이벤트 복사 내용"></textarea></details>
         <nav class="filters" role="group" aria-label="카테고리">
           <button class="filter active" type="button" data-cat="전체" aria-pressed="true">전체 <span class="filter-count" data-count="전체">0</span></button>
@@ -91,7 +103,7 @@
         <div class="list-head"><h2 id="list-title">진행 중인 이벤트 <span id="visibleCount">0</span></h2><p>전체 진행 목록 · 카테고리별 정리</p></div>
         <div class="tools">
           <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="이벤트·경품·참여 방법 검색" aria-label="이벤트 검색"></label>
-          <label><span class="sr-only" style="position:absolute;left:-9999px">정렬 기준</span><select id="sort" class="sort" aria-label="정렬 기준"><option value="deadline">마감 임박순</option><option value="latest">마감 여유순</option><option value="name">이름순</option></select></label>
+          <label><span class="sr-only" style="position:absolute;left:-9999px">정렬 기준</span><select id="sort" class="sort" aria-label="정렬 기준"><option value="deadline">마감 임박순</option><option value="latest">마감 여유순</option><option value="ev">기대값 높은 순</option><option value="winners">당첨자 많은 순</option><option value="name">이름순</option></select></label>
         </div>
         <div id="eventGroups" aria-live="polite"></div>
       </section>
@@ -111,6 +123,7 @@
       <div class="vcount" id="vcount"><span aria-hidden="true">👀</span> 오늘 <b id="vcToday">–</b> <span class="vcsep">·</span> 누적 <b id="vcTotal">–</b></div>
       <div class="footerrow"><b>✳ [이벤트응모]</b><span>매일 자동 갱신 · 공식 공고 확인일 표시<br>이벤트 정보와 참여 조건은 주최 측 공식 안내가 우선입니다.</span></div>
       <div class="footerlinks"><a href="/">← 버핏카세 홈</a><a href="/dashboard">시황판</a><a href="/hotdeal">핫딜</a><a href="/pets">유기동물</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/privacy">개인정보처리방침</a></div>
+      <div class="srclinks"><b>다른 무료 이벤트 모음</b><a href="https://ssalmeok.net/today/" target="_blank" rel="noopener">쌀먹냥</a><a href="https://hanpun.xyz/h/public.html" target="_blank" rel="noopener">한푼줍줍</a><a href="https://ssulbox.com/events/" target="_blank" rel="noopener">썰박스</a><a href="https://moapick24.com/" target="_blank" rel="noopener">모아픽</a></div>
     </footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -127,6 +140,7 @@
   const apiBase = 'https://soso-events-api.ribelo1311.workers.dev';
   const apiUrl = apiBase + '/events.json';
   let events = [];
+  let lastShown = [];
   let hasData = false;
   let loading = false;
 
@@ -214,17 +228,91 @@
   const displayValue = value => safe(listText(value));
   const row = (label,value) => `<div class="detail-row"><span class="detail-label">${safe(label)}</span><div class="detail-value">${displayValue(value)}</div></div>`;
 
+  /* ===== 당첨 기대값(EV) 추정 — 경품 문구에서 당첨자 수 × 1인 경품가를 읽어 정렬·표시에 쓴다 ===== */
+  const PRIZE_HINTS = [
+    [/에어팟|에어랩|스탠바이미|다이슨|아이폰|맥북|닌텐도|스위치|노트북|모니터|키보드|스피커|청소기|커피머신|메모리|SSD|캐리어|워치|갤럭시|프로젝터|태블릿|패드|숙박권|관람권|예매권|여행권|백화점 상품권/, 150000],
+    [/치킨|피자|케이크|떠먹는|스초생|싸이버거|아웃백|식사권|삼겹|와인|스테이크|초밥/, 20000],
+    [/아메리카노|커피|라떼|모카|음료|베이커리|빵|디저트|아이스크림|주스|밀크티|딸기/, 5000],
+    [/상품권|기프티콘|쿠폰|포인트|페이|캐시|금액권|교환권|기프트카드|온누리/, 10000],
+    [/굿즈|머플러|파우치|키링|앨범|포토카드|세트|박스|토너|마스크|에센스|화장품|립|밤|향수/, 15000]
+  ];
+  const wonValue = seg => {
+    const m = /(\d[\d,]*(?:\.\d+)?)\s*(만|천)?\s*원/.exec(seg);
+    if (!m) return null;
+    let n = parseFloat(m[1].replace(/,/g,''));
+    if (!isFinite(n)) return null;
+    if (m[2] === '만') n *= 10000;
+    else if (m[2] === '천') n *= 1000;
+    return Math.round(n);
+  };
+  const fmtWonShort = n => {
+    if (!(n > 0)) return '미확인';
+    if (n >= 100000000) return (Math.round(n/1000000)/100) + '억원';
+    if (n >= 10000) return Math.round(n/10000).toLocaleString('ko-KR') + '만원';
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  };
+  const evCache = new WeakMap();
+  function prizeMetrics(e) {
+    if (evCache.has(e)) return evCache.get(e);
+    const text = String(e.prize || '').replace(/\s+/g,' ').trim();
+    const totalM = /총\s*(\d[\d,]*)\s*(?:명|매|개)/.exec(text);
+    const winnersTotal = totalM ? Number(totalM[1].replace(/,/g,'')) : null;
+    const segs = text.split(/[·,;\n()]+/).map(x => x.trim()).filter(Boolean);
+    const segInfo = segs.map(seg => {
+      const cm = /(\d[\d,]*)\s*(명|매)/.exec(seg);
+      const cnt = cm ? Number(cm[1].replace(/,/g,'')) : null;
+      const explicit = wonValue(seg);
+      return { seg, cnt, explicit };
+    });
+    const valuedCountSum = segInfo.reduce((a, x) => a + ((x.cnt && x.explicit != null) ? x.cnt : 0), 0);
+    let countSum = 0, ev = 0, bestVal = 0, anyCount = false, anyVal = false;
+    segInfo.forEach(x => {
+      if (x.cnt) { anyCount = true; countSum += x.cnt; }
+      let val = x.explicit;
+      if (val == null) {
+        // 괄호 안 내역처럼 명시 금액이 따로 있는데 'N매'만 있는 요약 줄이면 중복 합산하지 않는다
+        if (valuedCountSum > 0 && x.cnt && x.cnt >= valuedCountSum) { return; }
+        for (const [re, v] of PRIZE_HINTS) { if (re.test(x.seg)) { val = v; break; } }
+      }
+      if (val != null) { anyVal = true; bestVal = Math.max(bestVal, val); }
+      if (x.cnt && val != null) ev += x.cnt * val;
+    });
+    const bareMax = segInfo.reduce((m, x) => (x.cnt && x.explicit == null ? Math.max(m, x.cnt) : m), 0);
+    const countForWinners = (valuedCountSum > 0 && bareMax >= valuedCountSum) ? bareMax : countSum;
+    const winners = winnersTotal != null ? winnersTotal : (anyCount ? countForWinners : null);
+    let evTotal = ev;
+    if (!evTotal && anyVal && winners) evTotal = winners * bestVal;
+    const m = { winners: winners || 0, ev: Math.round(evTotal || 0), hasWinners: !!winners, hasEv: evTotal > 0 };
+    evCache.set(e, m);
+    return m;
+  }
+  const evText = e => {
+    const m = prizeMetrics(e);
+    const parts = [];
+    if (m.hasWinners) parts.push('당첨 ' + m.winners.toLocaleString('ko-KR') + '명');
+    if (m.hasEv) parts.push('기대값 약 ' + fmtWonShort(m.ev));
+    return parts.join(' · ');
+  };
+  const viaLabel = v => ({ssalmeok:'쌀먹냥', hanpun:'한푼줍줍', ssulbox:'썰박스'}[v] || v || '');
+  const clipText = (v, n) => {
+    const t = String(v || '').replace(/\s+/g,' ').trim();
+    return t.length > n ? t.slice(0, n - 1) + '…' : t;
+  };
+
   function card(e) {
     return `<article class="card">
       <div class="card-top"><span class="deadline-badge">${safe(dDay(e))}</span><span class="date-label">${safe(e.date || e.deadlineDay || '마감 미확인')}</span></div>
-      <p class="org">${safe(e.organization || '주최 미확인')}</p>
+      <p class="org">${safe(e.organization || '주최 미확인')}${e.via ? ' · <span class="via">' + safe(viaLabel(e.via)) + '</span>' : ''}</p>
       <h4>${safe(e.title)}</h4>
       <p class="prize"><span aria-hidden="true">🎁 </span>${safe(e.prize || '경품 미확인')}</p>
+      ${evText(e) ? `<p class="evline">📈 ${safe(evText(e))}</p>` : ''}
       <p class="method">${safe(e.method || '참여 방법 미확인')}</p>
       <div class="card-actions">
         <details class="event-details">
           <summary>응모 조건·상세 정보</summary>
           ${row('카테고리',categoryName(e.category))}
+          ${row('당첨 기대값(EV)', evText(e) || '추정 불가 (경품 문구에 인원·금액 미기재)')}
+          ${e.via ? row('모음처', viaLabel(e.via)) : ''}
           ${row('마감',e.date || e.deadlineDay)}
           ${row('참여 방법',e.method)}
           ${row('사이트 가입',signupText(e))}
@@ -288,8 +376,21 @@
     const searchFields = e => [e.title,e.organization,e.prize,e.method,e.detail,signupText(e),authText(e),actionText(e),personalText(e),e.announcement].join(' ').toLocaleLowerCase('ko');
     const shown = all.filter(e => (selectedCategory === '전체' || e.category === selectedCategory) && searchFields(e).includes(q));
     const byDeadline = (a,b) => String(a.deadlineDay || '9999-99-99').localeCompare(String(b.deadlineDay || '9999-99-99')) || (a.deadline && b.deadline ? new Date(a.deadline) - new Date(b.deadline) : 0);
-    shown.sort((a,b) => $('#sort').value === 'name' ? a.title.localeCompare(b.title,'ko') : $('#sort').value === 'latest' ? byDeadline(b,a) : byDeadline(a,b));
+    const sortKey = $('#sort').value;
+    shown.sort((a,b) => {
+      if (sortKey === 'name') return a.title.localeCompare(b.title,'ko');
+      if (sortKey === 'latest') return byDeadline(b,a);
+      if (sortKey === 'ev') { const ma = prizeMetrics(a), mb = prizeMetrics(b); return (mb.ev - ma.ev) || (mb.winners - ma.winners) || byDeadline(a,b); }
+      if (sortKey === 'winners') { const ma = prizeMetrics(a), mb = prizeMetrics(b); return (mb.winners - ma.winners) || (mb.ev - ma.ev) || byDeadline(a,b); }
+      return byDeadline(a,b);
+    });
+    lastShown = shown;
     $('#visibleCount').textContent = shown.length;
+    const sumBtn = $('#copySummary');
+    if (sumBtn) {
+      sumBtn.disabled = !shown.length;
+      $('#copySummaryLabel').textContent = shown.length ? `홍보용 요약 복사 (${Math.min(10, shown.length)}건)` : '홍보용 요약 복사';
+    }
     const categories = selectedCategory === '전체'
       ? [...new Set([...categoryOrder,...shown.map(e => e.category).filter(Boolean)])].filter(cat => shown.some(e => e.category === cat))
       : [selectedCategory].filter(cat => shown.some(e => e.category === cat));
@@ -297,7 +398,7 @@
       $('#eventGroups').innerHTML = '<div class="empty">조건에 맞는 진행 중 이벤트가 없어요.<br>다른 카테고리나 검색어를 선택해 보세요.</div>';
       return;
     }
-    const sortCaption = {'deadline':'마감 임박순','latest':'마감 여유순','name':'이름순'}[$('#sort').value] || '마감 임박순';
+    const sortCaption = {'deadline':'마감 임박순','latest':'마감 여유순','ev':'기대값 높은 순','winners':'당첨자 많은 순','name':'이름순'}[$('#sort').value] || '마감 임박순';
     $('#eventGroups').innerHTML = categories.map(cat => {
       const items = shown.filter(e => e.category === cat);
       return `<section class="category-group" aria-label="${safe(categoryName(cat))} 이벤트">
@@ -344,6 +445,60 @@
   });
   document.addEventListener('visibilitychange',() => {
     if (!document.hidden) { if (hasData) render(); refreshEvents(); }
+  });
+
+  function summaryText(list) {
+    const top = list.slice(0, 10);
+    const sortKey = $('#sort').value;
+    const sortLabel = {'deadline':'마감 임박순','latest':'마감 여유순','ev':'기대값 높은 순','winners':'당첨자 많은 순','name':'이름순'}[sortKey] || '마감 임박순';
+    const catLabel = selectedCategory === '전체' ? '전체 카테고리' : categoryName(selectedCategory);
+    const all = activeEvents().length;
+    const lines = [];
+    lines.push(`🎁 무료 경품 이벤트 ${top.length}선 · ${kstDay()} KST`);
+    lines.push(`진행 중 ${all}건 중 · ${catLabel} · ${sortLabel}`);
+    lines.push('');
+    top.forEach((e, i) => {
+      const ev = evText(e);
+      const bits = [];
+      if (e.prize) bits.push(clipText(e.prize, 100));
+      if (ev) bits.push(ev);
+      lines.push(`${i + 1}. [${categoryName(e.category)}] ${e.title}${e.organization ? ' — ' + e.organization : ''}`);
+      lines.push(`   경품: ${bits.join(' · ') || '경품 미확인'}`);
+      lines.push(`   마감: ${e.date || e.deadlineDay || '미확인'} (${dDay(e)})`);
+      if (e.method) lines.push(`   참여: ${clipText(e.method, 110)}`);
+      lines.push(`   응모: ${e.url || e.source || '링크 미확인'}`);
+      lines.push('');
+    });
+    lines.push('전체 목록 → https://buffettkase.pages.dev/events');
+    lines.push('※ 조건·마감은 주최 측 공식 안내가 우선입니다.');
+    return lines.join('\n');
+  }
+
+  const summaryBtn = $('#copySummary');
+  if (summaryBtn) summaryBtn.addEventListener('click', async () => {
+    if (!lastShown.length) return;
+    const text = summaryText(lastShown);
+    const n = Math.min(10, lastShown.length);
+    $('#copyPreview').hidden = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else {
+        $('#copyPreview').open = true;
+        $('#copyText').value = text;
+        const ta = $('#copyText');
+        ta.focus(); ta.select();
+        if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
+      }
+      status.textContent = `홍보용 요약 ${n}건을 복사했어요. (${selectedCategory === '전체' ? '전체' : categoryName(selectedCategory)} · ${$('#sort').value === 'ev' ? '기대값 높은 순' : $('#sort').value === 'winners' ? '당첨자 많은 순' : $('#sort').value === 'latest' ? '마감 여유순' : $('#sort').value === 'name' ? '이름순' : '마감 임박순'})`;
+      $('#toast').textContent = `홍보용 요약 ${n}건을 복사했어요`;
+      $('#toast').classList.add('show');
+      window.setTimeout(() => $('#toast').classList.remove('show'), 2200);
+    } catch {
+      $('#copyPreview').open = true;
+      $('#copyText').value = text;
+      $('#copyText').focus(); $('#copyText').select();
+      status.textContent = '자동 복사가 차단되어 있어요. 아래 내용을 선택해 복사해 주세요.';
+    }
   });
   window.setInterval(() => { if (hasData) render(); },60000);
   window.setInterval(refreshEvents,300000);

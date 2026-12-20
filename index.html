@@ -104,7 +104,6 @@
     .grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
-    .grid > .corner:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .corner {
       position: relative; display: flex; flex-direction: column; gap: 10px;
       padding: 16px 15px 14px; border-radius: 16px;
@@ -272,11 +271,11 @@ body{padding-bottom:58px}
     <header class="hero">
       <span class="kick">🐂 월억버핏의 생활형 투자 도구 모음</span>
       <h1>오늘 쓸 도구를 <em>한 화면</em>에서</h1>
-      <p>15년 직장근무를 마무리하고 <b>월백 · 월천 · 월억</b>에 도전하는 사람이 매일 직접 돌려 보고 올리는 페이지입니다. 아래 다섯 코너 중 필요한 곳으로 <b>1탭</b>이면 이동합니다. 회원가입 없이 전부 무료.</p>
+      <p>15년 직장근무를 마무리하고 <b>월백 · 월천 · 월억</b>에 도전하는 사람이 매일 직접 돌려 보고 올리는 페이지입니다. 아래 여섯 코너 중 필요한 곳으로 <b>1탭</b>이면 이동합니다. 회원가입 없이 전부 무료.</p>
     </header>
 
-    <!-- ===== 코너 5종 (블로그는 아래 자료실에만) ===== -->
-    <div class="sec-h">바로 가는 코너 5</div>
+    <!-- ===== 코너 5종 ===== -->
+    <div class="sec-h">바로 가는 코너 6</div>
     <div class="grid">
 
       <a class="corner c-dash" href="/dashboard">
@@ -315,7 +314,16 @@ body{padding-bottom:58px}
         <div class="foot"><span class="chip">사진 검수 후 게재</span><span class="go">만나러 가기 →</span></div>
       </a>
 
-      <!-- 이벤트응모 (2026-12-16 · 매일 자동 갱신 · 오늘 마감 응모) — 5번째 그리드 카드 -->
+      <a class="corner c-blog" href="https://blog.naver.com/ribelo1311" target="_blank" rel="noopener noreferrer">
+        <div class="row">
+          <span class="ic" aria-hidden="true">✍️</span>
+          <h2>월억버핏 블로그<span class="sub">네이버 블로그 (새 창)</span></h2>
+        </div>
+        <p>시황과 종목 공부, 생활 속 기록을 글로 남기는 곳. 도구로 못 담는 생각은 여기에 씁니다.</p>
+        <div class="foot"><span class="chip">blog.naver.com</span><span class="go">새 창으로 →</span></div>
+      </a>
+
+      <!-- 이벤트응모 (2026-12-16 · 매일 자동 갱신 · 오늘 마감 응모) — 6번째 그리드 카드 -->
       <a class="corner c-ssr" href="/events">
         <div class="row">
           <span class="ic" aria-hidden="true">🎁</span>

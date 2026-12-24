@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>오늘의 특가 — 쿠팡·네이버·알리 핫딜 41건 | 월억버핏 버핏카세</title>
-<meta name="description" content="월억버핏이 직접 확인한 오늘의 특가 41건. 쿠팡 26건 · 네이버 12건 · 알리 3건 — 할인율순으로 보고 판매처로 바로 이동하세요.">
+<meta name="description" content="월억버핏이 직접 확인한 오늘의 특가 41건. 대표 특가 1건 + 쿠팡 25건 · 네이버 12건 · 알리 3건 — 할인율순으로 보고 판매처로 바로 이동하세요.">
 <link rel="canonical" href="https://buffettkase.pages.dev/hotdeal">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="버핏카세 · 월억버핏">
 <meta property="og:title" content="오늘의 특가 — 쿠팡·네이버·알리 핫딜 41건 | 월억버핏 버핏카세">
-<meta property="og:description" content="쿠팡 골드박스·파트너스, 네이버 크리에이터샵, 알리익스프레스에서 직접 확인한 오늘의 특가 41건. 가격·할인율을 한눈에 보고 판매처로 바로 이동하세요.">
+<meta property="og:description" content="쿠팡 골드박스·파트너스, 네이버 크리에이터샵, 알리익스프레스에서 직접 확인한 오늘의 특가 41건. 대표 특가와 가격·할인율을 한눈에 보고 판매처로 바로 이동하세요.">
 <meta property="og:url" content="https://buffettkase.pages.dev/hotdeal">
 <meta property="og:image" content="https://buffettkase.pages.dev/assets/hotdeal/cutting-board.webp">
 <meta name="twitter:image" content="https://buffettkase.pages.dev/assets/hotdeal/cutting-board.webp">
@@ -43,32 +43,61 @@ button, select, input { font:inherit; color:inherit; }
 .wrap { width:100%; max-width:1160px; margin:0 auto; padding:0 14px 36px; }
 
 /* 헤더 */
-.hd { padding:26px 2px 18px; }
+.hd { padding:16px 2px 10px; }
 .brand { font-size:11px; font-weight:600; letter-spacing:.18em; color:var(--sub); }
-.hd h1 { margin-top:5px; font-size:32px; font-weight:800; letter-spacing:-1.2px; line-height:1.15; color:#191612; }
-.hd .meta { margin-top:8px; font-size:12px; color:var(--sub); font-weight:500; letter-spacing:-.1px; }
+.hd h1 { margin-top:3px; font-size:28px; font-weight:800; letter-spacing:-1.1px; line-height:1.15; color:#191612; }
+.hd .meta { margin-top:5px; font-size:12px; color:var(--sub); font-weight:500; letter-spacing:-.1px; }
 
-/* 컨트롤: 판매처 탭 + 정렬 / 카테고리 칩 / 결과 */
+/* 대표 특가 (Hero Pick) */
+.hero { margin:0 0 18px; }
+.hero-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; padding:0 2px; }
+.hero-tag { display:inline-flex; align-items:center; background:#111; color:#fff; font-size:12px; font-weight:700;
+            letter-spacing:-.2px; padding:6px 11px; border-radius:999px; line-height:1; }
+.hero-src { font-size:11.5px; color:var(--sub); font-weight:600; letter-spacing:-.1px; }
+.hero-card { display:flex; flex-direction:column; position:relative; overflow:hidden; background:var(--card);
+             border-radius:20px; text-decoration:none; border:1px solid rgba(60,45,25,.07);
+             box-shadow:0 2px 6px rgba(60,45,25,.05), 0 18px 36px -22px rgba(60,45,25,.38);
+             transition:transform .16s ease, box-shadow .16s ease; }
+.hero-card:hover { transform:translateY(-2px); box-shadow:0 3px 8px rgba(60,45,25,.06), 0 22px 40px -22px rgba(60,45,25,.42); }
+.hero-card:focus-visible { outline:2px solid #b9ad9a; outline-offset:2px; }
+.hero-thumb { position:relative; display:block; aspect-ratio:2/1; background:#fff; overflow:hidden; border-bottom:1px solid #f5f1ea; }
+.hero-thumb img { display:block; width:100%; height:100%; object-fit:contain; padding:10px 14px; }
+.hero-thumb .badge { position:absolute; top:10px; }
+.hero-thumb .badge.off { left:10px; font-size:16px; padding:7px 10px; border-radius:9px; }
+.hero-thumb .badge.seller { right:10px; }
+.hero-body { display:flex; flex-direction:column; padding:12px 14px 14px; }
+.hero-kicker { font-size:11px; font-weight:600; color:var(--sub); letter-spacing:-.1px; }
+.hero-title { margin-top:3px; font-size:16.5px; font-weight:800; line-height:1.34; letter-spacing:-.4px; color:#191612; word-break:keep-all; overflow-wrap:anywhere; }
+.hero-price { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; margin-top:7px; }
+.hero-price b { font-size:27px; font-weight:900; letter-spacing:-1px; color:#191612; line-height:1.15; }
+.hero-price s { font-size:13px; font-weight:500; color:#b3a695; text-decoration:line-through; letter-spacing:-.2px; }
+.hero-save { margin-top:2px; font-size:12.5px; font-weight:700; color:var(--red); letter-spacing:-.2px; }
+.hero-check { margin-top:5px; font-size:11px; font-weight:600; color:#6f6557; letter-spacing:-.1px; }
+.hero-check .hero-dot { color:var(--red); margin-right:2px; }
+.hero-check .sep { color:#c2b6a4; margin:0 2px; }
+.hero-cta { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:9px; min-height:42px;
+             background:#111; color:#fff; border-radius:12px; font-size:14px; font-weight:700; letter-spacing:-.2px; }
+.hero-cta i { font-style:normal; font-weight:500; }
+.hero-fine { margin-top:6px; font-size:10.5px; color:#a99c8a; letter-spacing:-.1px; text-align:center; }
+
+/* 컨트롤: 카테고리 칩 + 정렬 / 결과 + 접힌 상세 필터 */
 .ctrl { margin-bottom:14px; }
-.tabrow { display:flex; align-items:center; gap:8px; }
-.tabs { display:flex; gap:8px; min-width:0; flex:1; }
-.tab { flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#6f6557; font-size:13px; font-weight:600;
-        padding:7px 15px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.2px;
+.tabrow { display:flex; align-items:center; gap:6px; }
+.cats { display:flex; gap:3px; min-width:0; flex:1; overflow-x:auto; padding:0 0 2px; scrollbar-width:none; -ms-overflow-style:none; }
+.cats::-webkit-scrollbar { display:none; }
+.chip { flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#6f6557; font-size:12.5px; font-weight:600;
+        padding:7px 8px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.3px; line-height:1.15;
         transition:background .15s, color .15s, border-color .15s; }
-.tab:hover { border-color:#cfc6b8; color:#1e1b17; }
-.tab.on { background:#111; border-color:#111; color:#fff; font-weight:700; }
+.chip .cnt { font-size:10px; font-weight:600; color:#a99c8a; margin-left:1px; }
+.chip:hover { border-color:#cfc6b8; color:#1e1b17; }
+.chip.on { background:#111; border-color:#111; color:#fff; font-weight:700; }
+.chip.on .cnt { color:#cfc6b8; }
 .sort { flex:0 0 auto; }
 .sort select { appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:#fff;
-  border-radius:999px; font-size:12.5px; font-weight:600; color:#5f564a; padding:7px 26px 7px 12px; cursor:pointer;
+  border-radius:999px; font-size:12.5px; font-weight:600; color:#5f564a; padding:7px 26px 7px 11px; cursor:pointer;
   letter-spacing:-.2px; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239a8c7a' stroke-width='1.6' stroke-linecap='round'/></svg>");
   background-repeat:no-repeat; background-position:right 10px center; }
 .sort select:focus { outline:2px solid #d9d0c2; outline-offset:1px; }
-.cats { display:flex; gap:4px; overflow-x:auto; margin-top:10px; padding:0 0 2px; scrollbar-width:none; -ms-overflow-style:none; }
-.cats::-webkit-scrollbar { display:none; }
-.chip { flex:0 0 auto; border:0; background:transparent; color:#8a7d6c; font-size:13px; font-weight:500;
-        padding:6px 11px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.2px; }
-.chip:hover { color:#1e1b17; }
-.chip.on { background:#f0ebe2; color:#1e1b17; font-weight:700; }
 .toolrow { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; margin-top:8px; padding:0 2px; }
 .res { font-size:12px; color:var(--sub); font-weight:500; letter-spacing:-.1px; }
 .adv { font-size:12px; color:#8a7d6c; }
@@ -81,6 +110,12 @@ button, select, input { font:inherit; color:inherit; }
 .advbody input[type=search] { flex:1 1 170px; min-width:0; border:1px solid var(--line2); border-radius:999px;
            padding:6px 12px; font-size:12.5px; background:#fdfcfa; outline:none; }
 .advbody input[type=search]:focus { border-color:#b9ad9a; }
+.advbody .tabs { display:flex; flex-wrap:wrap; gap:6px; flex:1 1 100%; }
+.tabs .tab { flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#6f6557; font-size:12px; font-weight:600;
+        padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.2px;
+        transition:background .15s, color .15s, border-color .15s; }
+.tabs .tab:hover { border-color:#cfc6b8; color:#1e1b17; }
+.tabs .tab.on { background:#111; border-color:#111; color:#fff; font-weight:700; }
 .advbody label { display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#6f6557; white-space:nowrap; cursor:pointer; }
 .advbody input[type=checkbox] { accent-color:#1e1b17; }
 
@@ -159,15 +194,29 @@ footer .fl { display:flex; justify-content:center; flex-wrap:wrap; gap:4px 14px;
 footer a { color:#8a7d6c; text-decoration:none; }
 footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
-/* PC — 4열 */
+/* PC — 히어로 가로형 + 4열 */
 @media (min-width:760px) {
   .wrap { padding:0 24px 48px; }
-  .hd { padding:40px 2px 24px; }
-  .hd h1 { font-size:44px; }
+  .hd { padding:30px 2px 16px; }
+  .hd h1 { font-size:40px; }
   .hd .meta { font-size:13px; }
-  .tab { font-size:13.5px; padding:8px 17px; }
-  .sort select { font-size:13px; padding:8px 28px 8px 14px; }
-  .chip { font-size:13.5px; }
+  .hero { margin-bottom:22px; }
+  .hero-card { flex-direction:row; align-items:stretch; }
+  .hero-thumb { flex:0 0 340px; aspect-ratio:auto; border-bottom:0; border-right:1px solid #f5f1ea; }
+  .hero-thumb .badge.off { top:14px; left:14px; font-size:19px; padding:8px 12px; }
+  .hero-thumb .badge.seller { top:14px; right:14px; }
+  .hero-body { flex:1; padding:24px 30px 24px; justify-content:center; }
+  .hero-kicker { font-size:12.5px; }
+  .hero-title { font-size:23px; margin-top:5px; }
+  .hero-price { margin-top:12px; }
+  .hero-price b { font-size:36px; }
+  .hero-price s { font-size:15px; }
+  .hero-save { font-size:14px; }
+  .hero-check { font-size:12.5px; margin-top:8px; }
+  .hero-cta { margin-top:14px; min-height:48px; font-size:15px; max-width:280px; }
+  .hero-fine { text-align:left; font-size:11px; margin-top:8px; }
+  .chip { font-size:13px; padding:7px 13px; }
+  .sort select { font-size:13px; padding:7px 28px 7px 13px; }
   .grid { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px 18px; }
   .card { border-radius:18px; }
   .badge { font-size:12.5px; padding:6px 8px; top:10px; }
@@ -181,9 +230,11 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   .info { font-size:11.5px; margin-top:5px; }
 }
 @media (max-width:360px) {
-  .tab { padding:7px 12px; font-size:12.5px; }
+  .chip { padding:6px 9px; font-size:12px; }
   .tit { font-size:12px; }
   .pr b { font-size:14.5px; }
+  .hero-title { font-size:15px; }
+  .hero-price b { font-size:24px; }
 }
 </style>
 </head>
@@ -194,16 +245,37 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   <header class="hd">
     <div class="brand">BUFFETTKASE</div>
     <h1>오늘의 특가</h1>
-    <p class="meta">41건 · 12/22 08:12 갱신</p>
+    <p class="meta">41건 · 12/22 08:12 갱신 · 대표 특가 1건 + 목록 40건</p>
   </header>
+
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="hero-top">
+      <span class="hero-tag">오늘의 대표 특가</span>
+      <span class="hero-src">쿠팡 골드박스</span>
+    </div>
+    <a class="hero-card" id="heroPick" href="https://link.coupang.com/a/jEDbrDn6LA" target="_blank" rel="noopener noreferrer sponsored"
+       aria-label="대표 특가 천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 · 8,550원 (쿠팡 제휴 링크 · 새 창)">
+      <figure class="hero-thumb">
+        <img src="/assets/hotdeal/gb74707.webp" alt="천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 상품 이미지" width="800" height="450" loading="eager" fetchpriority="high" decoding="async">
+        <span class="badge off">-76%</span>
+        <span class="badge seller coupang">쿠팡</span>
+      </figure>
+      <div class="hero-body">
+        <p class="hero-kicker">쿠팡 파트너스 제휴 상품 · 직접 확인한 대표 특가</p>
+        <h2 class="hero-title" id="heroTitle">천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과</h2>
+        <p class="hero-price"><b>8,550원</b><s>정가 36,900원</s></p>
+        <p class="hero-save">정가 대비 28,350원 아낌 · 골드박스 · 와우 8,360원</p>
+        <p class="hero-check" title="확인 시각 2026-12-21 23:35 KST"><span class="hero-dot">•</span> 가격 확인 12/21 23:35 KST</p>
+        <span class="hero-cta">대표 특가 보러가기 <i>→</i></span>
+        <p class="hero-fine">쿠팡 파트너스 제휴 링크 · 결제 전 판매처에서 현재가 확인</p>
+      </div>
+    </a>
+  </section>
 
   <div class="ctrl">
     <div class="tabrow">
-      <div class="tabs" id="sellerTabs" role="group" aria-label="판매처 선택">
-        <button type="button" class="tab on" data-seller="all" aria-pressed="true">전체</button>
-        <button type="button" class="tab" data-seller="coupang" aria-pressed="false">쿠팡</button>
-        <button type="button" class="tab" data-seller="naver" aria-pressed="false">네이버</button>
-        <button type="button" class="tab" data-seller="aliexpress" aria-pressed="false">알리</button>
+      <div class="cats" id="catChips" role="group" aria-label="카테고리">
+        <button type="button" class="chip on" data-cat="all" aria-pressed="true">전체</button><button type="button" class="chip" data-cat="생활" aria-pressed="false">생활 <span class="cnt">13</span></button><button type="button" class="chip" data-cat="가전" aria-pressed="false">가전 <span class="cnt">4</span></button><button type="button" class="chip" data-cat="식품·기타" aria-pressed="false">식품·기타 <span class="cnt">23</span></button>
       </div>
       <label class="sort">
         <span hidden>정렬</span>
@@ -215,16 +287,18 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
       </label>
     </div>
 
-    <div class="cats" id="catChips" role="group" aria-label="카테고리">
-      <button type="button" class="chip on" data-cat="all" aria-pressed="true">전체</button><button type="button" class="chip" data-cat="겨울" aria-pressed="false">겨울</button><button type="button" class="chip" data-cat="식품" aria-pressed="false">식품</button><button type="button" class="chip" data-cat="생활" aria-pressed="false">생활</button><button type="button" class="chip" data-cat="반려동물" aria-pressed="false">반려동물</button><button type="button" class="chip" data-cat="뷰티" aria-pressed="false">뷰티</button><button type="button" class="chip" data-cat="IT" aria-pressed="false">IT</button>
-    </div>
-
     <div class="toolrow">
-      <p class="res" id="res" aria-live="polite">전체 41건</p>
+      <p class="res" id="res" aria-live="polite">전체 40건</p>
       <details class="adv" id="adv">
-        <summary>검색 · 상세 필터</summary>
+        <summary>검색 · 판매처 · 상세 필터</summary>
         <div class="advbody">
           <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명 검색 (예: 강아지, 겨울)">
+          <div class="tabs" id="sellerTabs" role="group" aria-label="판매처 선택">
+            <button type="button" class="tab on" data-seller="all" aria-pressed="true">전체</button>
+            <button type="button" class="tab" data-seller="coupang" aria-pressed="false">쿠팡</button>
+            <button type="button" class="tab" data-seller="naver" aria-pressed="false">네이버</button>
+            <button type="button" class="tab" data-seller="aliexpress" aria-pressed="false">알리</button>
+          </div>
           <label><input type="checkbox" id="fFree"> 무료배송만</label>
           <label><input type="checkbox" id="fRocket"> 로켓배송만</label>
           <label><input type="checkbox" id="fHideEnded" checked> 종료·품절 숨기기</label>
@@ -237,7 +311,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
   <section class="grid" id="grid" aria-label="오늘의 특가 목록">
 <a class="card" id="deal-101" href="https://link.coupang.com/a/jEC8vUHFUO" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="12500" data-off="58" data-checked="2026-12-21T23:35:00+09:00" data-order="0" data-status="active" data-free="0" data-rocket="0" aria-label="폰타나 나폴리 뽀모도로 토마토 파스타소스 600g 3개 · 12,500원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="12500" data-off="58" data-checked="2026-12-21T23:35:00+09:00" data-order="0" data-status="active" data-free="0" data-rocket="0" aria-label="폰타나 나폴리 뽀모도로 토마토 파스타소스 600g 3개 · 12,500원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb57182.webp" alt="폰타나 나폴리 뽀모도로 토마토 파스타소스 600g 3개 상품 이미지" width="480" height="480" loading="eager" decoding="async" fetchpriority="high">
     <span class="badge off">-58%</span>
@@ -250,7 +324,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-102" href="https://link.coupang.com/a/jEDavDrKIm" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="10800" data-off="61" data-checked="2026-12-21T23:35:00+09:00" data-order="1" data-status="active" data-free="0" data-rocket="0" aria-label="샘표 밸런스죽 동지 찹쌀통팥죽 420g 4개 · 10,800원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="10800" data-off="61" data-checked="2026-12-21T23:35:00+09:00" data-order="1" data-status="active" data-free="0" data-rocket="0" aria-label="샘표 밸런스죽 동지 찹쌀통팥죽 420g 4개 · 10,800원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb85306.webp" alt="샘표 밸런스죽 동지 찹쌀통팥죽 420g 4개 상품 이미지" width="480" height="480" loading="eager" decoding="async" fetchpriority="high">
     <span class="badge off">-61%</span>
@@ -262,21 +336,8 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
     <p class="info">골드박스 · 와우 8,960원</p>
   </div>
 </a>
-<a class="card" id="deal-103" href="https://link.coupang.com/a/jEDbrDn6LA" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="8550" data-off="76" data-checked="2026-12-21T23:35:00+09:00" data-order="2" data-status="active" data-free="0" data-rocket="0" aria-label="천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 · 8,550원 (쿠팡 · 새 창)">
-  <figure class="thumb">
-    <img src="/assets/hotdeal/gb74707.webp" alt="천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 상품 이미지" width="480" height="480" loading="eager" decoding="async">
-    <span class="badge off">-76%</span>
-    <span class="badge seller coupang">쿠팡</span>
-  </figure>
-  <div class="body">
-    <h3 class="tit">천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과</h3>
-    <p class="pr"><b>8,550원</b><s>36,900원</s></p>
-    <p class="info">골드박스 · 와우 8,360원</p>
-  </div>
-</a>
 <a class="card" id="deal-104" href="https://link.coupang.com/a/jECByWJyTs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="뷰티" data-price="17450" data-off="43" data-checked="2026-12-21T23:35:00+09:00" data-order="3" data-status="active" data-free="0" data-rocket="0" aria-label="세타필 모이스춰라이징 크림 550g · 17,450원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="뷰티" data-group="생활" data-price="17450" data-off="43" data-checked="2026-12-21T23:35:00+09:00" data-order="2" data-status="active" data-free="0" data-rocket="0" aria-label="세타필 모이스춰라이징 크림 550g · 17,450원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb22627.webp" alt="세타필 모이스춰라이징 크림 550g 상품 이미지" width="480" height="480" loading="eager" decoding="async">
     <span class="badge off">-43%</span>
@@ -289,9 +350,9 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-105" href="https://link.coupang.com/a/jECDr63QUS" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="15300" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="4" data-status="active" data-free="0" data-rocket="0" aria-label="키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개 · 15,300원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="15300" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="3" data-status="active" data-free="0" data-rocket="0" aria-label="키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개 · 15,300원 (쿠팡 · 새 창)">
   <figure class="thumb">
-    <img src="/assets/hotdeal/gb85359.webp" alt="키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
+    <img src="/assets/hotdeal/gb85359.webp" alt="키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개 상품 이미지" width="480" height="480" loading="eager" decoding="async">
     
     <span class="badge seller coupang">쿠팡</span>
   </figure>
@@ -302,9 +363,9 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-106" href="https://link.coupang.com/a/jECOWaItWK" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="18490" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="5" data-status="active" data-free="0" data-rocket="0" aria-label="벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩 · 18,490원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="18490" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="4" data-status="active" data-free="0" data-rocket="0" aria-label="벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩 · 18,490원 (쿠팡 · 새 창)">
   <figure class="thumb">
-    <img src="/assets/hotdeal/gb89.webp" alt="벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
+    <img src="/assets/hotdeal/gb89.webp" alt="벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩 상품 이미지" width="480" height="480" loading="eager" decoding="async">
     <span class="badge off">-25%</span>
     <span class="badge seller coupang">쿠팡</span>
   </figure>
@@ -315,9 +376,9 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-107" href="https://link.coupang.com/a/jEC3P8IpVs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="13360" data-off="37" data-checked="2026-12-21T23:35:00+09:00" data-order="6" data-status="active" data-free="0" data-rocket="0" aria-label="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 · 13,360원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="13360" data-off="37" data-checked="2026-12-21T23:35:00+09:00" data-order="5" data-status="active" data-free="0" data-rocket="0" aria-label="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 · 13,360원 (쿠팡 · 새 창)">
   <figure class="thumb">
-    <img src="/assets/hotdeal/gb23011.webp" alt="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
+    <img src="/assets/hotdeal/gb23011.webp" alt="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 상품 이미지" width="480" height="480" loading="eager" decoding="async">
     <span class="badge off">-37%</span>
     <span class="badge seller coupang">쿠팡</span>
   </figure>
@@ -328,7 +389,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-108" href="https://link.coupang.com/a/jEC4KvNkvQ" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="28900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="7" data-status="active" data-free="0" data-rocket="1" aria-label="아르헨티나산 이지필 붉은새우 특대 30~39마리 (냉동) 900g · 28,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="28900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="6" data-status="active" data-free="0" data-rocket="1" aria-label="아르헨티나산 이지필 붉은새우 특대 30~39마리 (냉동) 900g · 28,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb8974.webp" alt="아르헨티나산 이지필 붉은새우 특대 30~39마리 (냉동) 900g 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
@@ -341,7 +402,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-109" href="https://link.coupang.com/a/jEC5CTcYF2" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="12600" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="8" data-status="active" data-free="0" data-rocket="0" aria-label="이가자연면 쫄깃한 얼큰 김치수제비 187g 6개 · 12,600원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="12600" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="7" data-status="active" data-free="0" data-rocket="0" aria-label="이가자연면 쫄깃한 얼큰 김치수제비 187g 6개 · 12,600원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb56815.webp" alt="이가자연면 쫄깃한 얼큰 김치수제비 187g 6개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-25%</span>
@@ -354,7 +415,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-110" href="https://link.coupang.com/a/jEC6BONVlY" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="겨울" data-price="89220" data-off="44" data-checked="2026-12-21T23:35:00+09:00" data-order="9" data-status="active" data-free="0" data-rocket="0" aria-label="카파 남녀공용 로베 디 카파 벤치 롱패딩 · 89,220원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="겨울" data-group="식품·기타" data-price="89220" data-off="44" data-checked="2026-12-21T23:35:00+09:00" data-order="8" data-status="active" data-free="0" data-rocket="0" aria-label="카파 남녀공용 로베 디 카파 벤치 롱패딩 · 89,220원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb80415.webp" alt="카파 남녀공용 로베 디 카파 벤치 롱패딩 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-44%</span>
@@ -367,7 +428,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-111" href="https://link.coupang.com/a/jEC9tDyXIq" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="겨울" data-price="66000" data-off="39" data-checked="2026-12-21T23:35:00+09:00" data-order="10" data-status="active" data-free="0" data-rocket="0" aria-label="밀레 아동키즈 눕시패딩 + 트레이닝 맨투맨 + 기모바지 세트 · 66,000원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="겨울" data-group="식품·기타" data-price="66000" data-off="39" data-checked="2026-12-21T23:35:00+09:00" data-order="9" data-status="active" data-free="0" data-rocket="0" aria-label="밀레 아동키즈 눕시패딩 + 트레이닝 맨투맨 + 기모바지 세트 · 66,000원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb74616.webp" alt="밀레 아동키즈 눕시패딩 + 트레이닝 맨투맨 + 기모바지 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-39%</span>
@@ -380,7 +441,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-112" href="https://link.coupang.com/a/jEDlxn2yvk" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="12900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="11" data-status="active" data-free="0" data-rocket="0" aria-label="코카콜라 업소용 제로 355ml 24개 · 12,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="12900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="10" data-status="active" data-free="0" data-rocket="0" aria-label="코카콜라 업소용 제로 355ml 24개 · 12,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9367407418.webp" alt="코카콜라 업소용 제로 355ml 24개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
@@ -393,7 +454,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-113" href="https://link.coupang.com/a/jFlbaORJJs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="23240" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="12" data-status="active" data-free="0" data-rocket="0" aria-label="하이뮨 프로틴 밸런스 액티브 오리지널 250ml 18개 · 23,240원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="23240" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="11" data-status="active" data-free="0" data-rocket="0" aria-label="하이뮨 프로틴 밸런스 액티브 오리지널 250ml 18개 · 23,240원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb8228.webp" alt="하이뮨 프로틴 밸런스 액티브 오리지널 250ml 18개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
@@ -406,7 +467,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-114" href="https://link.coupang.com/a/jFlcDTx6gS" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="겨울" data-price="13420" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="13" data-status="active" data-free="0" data-rocket="0" aria-label="보몽드 극세사 뉴쏘울 누빔패드 크림베이지 · 13,420원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="겨울" data-group="식품·기타" data-price="13420" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="12" data-status="active" data-free="0" data-rocket="0" aria-label="보몽드 극세사 뉴쏘울 누빔패드 크림베이지 · 13,420원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb85197.webp" alt="보몽드 극세사 뉴쏘울 누빔패드 크림베이지 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
@@ -419,7 +480,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-115" href="https://link.coupang.com/a/jFlBgJ3Lga" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="뷰티" data-price="19900" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="14" data-status="active" data-free="0" data-rocket="0" aria-label="에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 세트 · 19,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="뷰티" data-group="생활" data-price="19900" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="13" data-status="active" data-free="0" data-rocket="0" aria-label="에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 세트 · 19,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb65082.webp" alt="에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
@@ -432,7 +493,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-116" href="https://link.coupang.com/a/jFlr1zjpfM" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="5920" data-off="58" data-checked="2026-12-21T23:45:00+09:00" data-order="15" data-status="active" data-free="0" data-rocket="0" aria-label="아르누보 2027 레트로 벽걸이 달력 A3 · 5,920원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="5920" data-off="58" data-checked="2026-12-21T23:45:00+09:00" data-order="14" data-status="active" data-free="0" data-rocket="0" aria-label="아르누보 2027 레트로 벽걸이 달력 A3 · 5,920원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb82149.webp" alt="아르누보 2027 레트로 벽걸이 달력 A3 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-58%</span>
@@ -445,7 +506,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-117" href="https://link.coupang.com/a/jFltdgZQOa" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="11900" data-off="25" data-checked="2026-12-21T23:45:00+09:00" data-order="16" data-status="active" data-free="0" data-rocket="0" aria-label="헤드앤숄더 애플 프레쉬 샴푸 1.2L · 11,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="11900" data-off="25" data-checked="2026-12-21T23:45:00+09:00" data-order="15" data-status="active" data-free="0" data-rocket="0" aria-label="헤드앤숄더 애플 프레쉬 샴푸 1.2L · 11,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb45250.webp" alt="헤드앤숄더 애플 프레쉬 샴푸 1.2L 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-25%</span>
@@ -458,7 +519,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-118" href="https://link.coupang.com/a/jFlt67uGVo" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="17" data-status="active" data-free="0" data-rocket="0" aria-label="스카치브라이트 프리미엄 고무장갑 5개입 · 9,990원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="16" data-status="active" data-free="0" data-rocket="0" aria-label="스카치브라이트 프리미엄 고무장갑 5개입 · 9,990원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb6344.webp" alt="스카치브라이트 프리미엄 고무장갑 5개입 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
@@ -471,7 +532,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-119" href="https://link.coupang.com/a/jFlwiEn6tg" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="18" data-status="active" data-free="0" data-rocket="0" aria-label="코멧 테이프 클리너 세트 · 9,990원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="17" data-status="active" data-free="0" data-rocket="0" aria-label="코멧 테이프 클리너 세트 · 9,990원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb14746.webp" alt="코멧 테이프 클리너 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
@@ -484,7 +545,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-120" href="https://link.coupang.com/a/jFlDW7nnhs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-price="52700" data-off="46" data-checked="2026-12-21T23:45:00+09:00" data-order="19" data-status="active" data-free="0" data-rocket="0" aria-label="타포 Tapo C230 홈카메라 · 52,700원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-group="가전" data-price="52700" data-off="46" data-checked="2026-12-21T23:45:00+09:00" data-order="18" data-status="active" data-free="0" data-rocket="0" aria-label="타포 Tapo C230 홈카메라 · 52,700원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9089.webp" alt="타포 Tapo C230 홈카메라 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-46%</span>
@@ -497,7 +558,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-121" href="https://link.coupang.com/a/jFlB2MUVpY" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-price="60700" data-off="49" data-checked="2026-12-21T23:45:00+09:00" data-order="20" data-status="active" data-free="0" data-rocket="0" aria-label="샤오미 미밴드 11 · 60,700원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-group="가전" data-price="60700" data-off="49" data-checked="2026-12-21T23:45:00+09:00" data-order="19" data-status="active" data-free="0" data-rocket="0" aria-label="샤오미 미밴드 11 · 60,700원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb78651.webp" alt="샤오미 미밴드 11 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-49%</span>
@@ -510,7 +571,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-122" href="https://link.coupang.com/a/jFlDar7cTA" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="27200" data-off="62" data-checked="2026-12-21T23:45:00+09:00" data-order="21" data-status="active" data-free="0" data-rocket="0" aria-label="아토젯 클렌징 주방 핸디형 세트 · 27,200원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="27200" data-off="62" data-checked="2026-12-21T23:45:00+09:00" data-order="20" data-status="active" data-free="0" data-rocket="0" aria-label="아토젯 클렌징 주방 핸디형 세트 · 27,200원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb4080.webp" alt="아토젯 클렌징 주방 핸디형 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-62%</span>
@@ -523,7 +584,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-123" href="https://link.coupang.com/a/jFlzeyd23U" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-price="115800" data-off="42" data-checked="2026-12-21T23:45:00+09:00" data-order="22" data-status="active" data-free="0" data-rocket="0" aria-label="프리티케어 로봇청소기 C2 · 115,800원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-group="가전" data-price="115800" data-off="42" data-checked="2026-12-21T23:45:00+09:00" data-order="21" data-status="active" data-free="0" data-rocket="0" aria-label="프리티케어 로봇청소기 C2 · 115,800원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9217.webp" alt="프리티케어 로봇청소기 C2 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-42%</span>
@@ -536,7 +597,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-124" href="https://link.coupang.com/a/jFlEOfWSRw" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-price="1140000" data-off="38" data-checked="2026-12-21T23:45:00+09:00" data-order="23" data-status="active" data-free="0" data-rocket="0" aria-label="로보락 S9 MaxV Ultra 화이트 · 1,140,000원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-group="가전" data-price="1140000" data-off="38" data-checked="2026-12-21T23:45:00+09:00" data-order="22" data-status="active" data-free="0" data-rocket="0" aria-label="로보락 S9 MaxV Ultra 화이트 · 1,140,000원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb74810.webp" alt="로보락 S9 MaxV Ultra 화이트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-38%</span>
@@ -549,7 +610,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-125" href="https://link.coupang.com/a/jFlFy5iKqa" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-price="39650" data-off="7" data-checked="2026-12-21T23:45:00+09:00" data-order="24" data-status="active" data-free="0" data-rocket="0" aria-label="나우푸드 울트라 오메가3 180정 · 39,650원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="39650" data-off="7" data-checked="2026-12-21T23:45:00+09:00" data-order="23" data-status="active" data-free="0" data-rocket="0" aria-label="나우푸드 울트라 오메가3 180정 · 39,650원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9392378613.webp" alt="나우푸드 울트라 오메가3 180정 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-7%</span>
@@ -562,7 +623,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-126" href="https://link.coupang.com/a/jFlGK15Jme" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-price="11990" data-off="40" data-checked="2026-12-21T23:45:00+09:00" data-order="25" data-status="active" data-free="0" data-rocket="1" aria-label="코멧 순백 3겹 롤화장지 30개입 · 11,990원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-group="생활" data-price="11990" data-off="40" data-checked="2026-12-21T23:45:00+09:00" data-order="24" data-status="active" data-free="0" data-rocket="1" aria-label="코멧 순백 3겹 롤화장지 30개입 · 11,990원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb261192458.webp" alt="코멧 순백 3겹 롤화장지 30개입 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-40%</span>
@@ -575,7 +636,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-24" href="https://s.click.aliexpress.com/e/_c3lHhp93" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="aliexpress" data-cats="반려동물" data-price="1504" data-off="75" data-checked="2026-12-21T23:44:00+09:00" data-order="26" data-status="active" data-free="1" data-rocket="0" aria-label="소형견 미끄럼 방지 양말 4개입 (벨크로 고정) · 1,504원 (알리 · 새 창)">
+   data-platform="aliexpress" data-cats="반려동물" data-group="식품·기타" data-price="1504" data-off="75" data-checked="2026-12-21T23:44:00+09:00" data-order="25" data-status="active" data-free="1" data-rocket="0" aria-label="소형견 미끄럼 방지 양말 4개입 (벨크로 고정) · 1,504원 (알리 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/ali-dog-socks.webp" alt="소형견 미끄럼 방지 양말 4개입 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-75%</span>
@@ -588,7 +649,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-25" href="https://s.click.aliexpress.com/e/_c43Qzhcp" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="aliexpress" data-cats="반려동물 겨울" data-price="3934" data-off="78" data-checked="2026-12-21T23:45:00+09:00" data-order="27" data-status="active" data-free="1" data-rocket="0" aria-label="전기 없는 보온 매트 61x45cm (자가 발열 플리스) · 3,934원 (알리 · 새 창)">
+   data-platform="aliexpress" data-cats="반려동물 겨울" data-group="식품·기타" data-price="3934" data-off="78" data-checked="2026-12-21T23:45:00+09:00" data-order="26" data-status="active" data-free="1" data-rocket="0" aria-label="전기 없는 보온 매트 61x45cm (자가 발열 플리스) · 3,934원 (알리 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/ali-warm-mat.webp" alt="전기 없는 자가 발열 반려동물 보온 매트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-78%</span>
@@ -601,7 +662,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-26" href="https://s.click.aliexpress.com/e/_c4MKTTjJ" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="aliexpress" data-cats="반려동물 겨울" data-price="3200" data-off="49" data-checked="2026-12-21T23:46:00+09:00" data-order="28" data-status="active" data-free="1" data-rocket="0" aria-label="강아지 넥워머 (얇은 스카프형) · 3,200원 (알리 · 새 창)">
+   data-platform="aliexpress" data-cats="반려동물 겨울" data-group="식품·기타" data-price="3200" data-off="49" data-checked="2026-12-21T23:46:00+09:00" data-order="27" data-status="active" data-free="1" data-rocket="0" aria-label="강아지 넥워머 (얇은 스카프형) · 3,200원 (알리 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/ali-dog-neckwarmer.webp" alt="강아지 넥워머 스카프형 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-49%</span>
@@ -614,7 +675,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n01" href="https://brandconnect.naver.com/affiliates/1018193119022803?channelProductNo=5059571514&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAEtku868KiSjHtrzE0" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="생활" data-price="69000" data-off="22" data-checked="2026-12-22T08:12:00+09:00" data-order="29" data-status="active" data-free="0" data-rocket="0" aria-label="슬립라인 경추베개 — 목디스크·거북목 기능성 베개 · 69,000원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="생활" data-group="생활" data-price="69000" data-off="22" data-checked="2026-12-22T08:12:00+09:00" data-order="28" data-status="active" data-free="0" data-rocket="0" aria-label="슬립라인 경추베개 — 목디스크·거북목 기능성 베개 · 69,000원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n01.webp" alt="슬립라인 경추베개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-22%</span>
@@ -627,7 +688,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n02" href="https://brandconnect.naver.com/affiliates/1018193119022797?channelProductNo=13814131092&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAM3YumUgwsw8LI4Y3w" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="뷰티" data-price="19900" data-off="55" data-checked="2026-12-22T08:12:00+09:00" data-order="30" data-status="active" data-free="1" data-rocket="0" aria-label="판테놀 5% PDRN 리쥬잇 장벽 크림 50ml · 19,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="뷰티" data-group="생활" data-price="19900" data-off="55" data-checked="2026-12-22T08:12:00+09:00" data-order="29" data-status="active" data-free="1" data-rocket="0" aria-label="판테놀 5% PDRN 리쥬잇 장벽 크림 50ml · 19,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n02.webp" alt="판테놀 PDRN 리쥬잇 장벽 크림 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-55%</span>
@@ -640,7 +701,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n03" href="https://brandconnect.naver.com/affiliates/1022783737509926?channelProductNo=7286934244&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAGyVcrkWQteIb59Zfs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-price="15900" data-off="63" data-checked="2026-12-22T08:12:00+09:00" data-order="31" data-status="active" data-free="0" data-rocket="0" aria-label="퍼플펫 강아지 딥슬립 방석 (중형) · 15,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="15900" data-off="63" data-checked="2026-12-22T08:12:00+09:00" data-order="30" data-status="active" data-free="0" data-rocket="0" aria-label="퍼플펫 강아지 딥슬립 방석 (중형) · 15,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n03.webp" alt="퍼플펫 강아지 딥슬립 방석 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-63%</span>
@@ -653,7 +714,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n04" href="https://brandconnect.naver.com/affiliates/1022783737509927?channelProductNo=7095169000&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAGm56_oQycHfOw3aDA" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-price="16900" data-off="43" data-checked="2026-12-22T08:12:00+09:00" data-order="32" data-status="active" data-free="0" data-rocket="0" aria-label="강아지 이불 블랭킷 (곰돌이 푸푸블랭킷 블루) · 16,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="16900" data-off="43" data-checked="2026-12-22T08:12:00+09:00" data-order="31" data-status="active" data-free="0" data-rocket="0" aria-label="강아지 이불 블랭킷 (곰돌이 푸푸블랭킷 블루) · 16,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n04.webp" alt="강아지 이불 블랭킷 곰돌이 푸푸블랭킷 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-43%</span>
@@ -666,7 +727,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n05" href="https://brandconnect.naver.com/affiliates/1022783737509928?channelProductNo=9315830716&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAIrREu8H8Bys9Z6Nwg" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-price="42900" data-off="28" data-checked="2026-12-22T08:12:00+09:00" data-order="33" data-status="active" data-free="1" data-rocket="0" aria-label="[N배송] 울리 몽셸 강아지 패딩 겨울옷 · 42,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="42900" data-off="28" data-checked="2026-12-22T08:12:00+09:00" data-order="32" data-status="active" data-free="1" data-rocket="0" aria-label="[N배송] 울리 몽셸 강아지 패딩 겨울옷 · 42,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n05.webp" alt="울리 몽셸 강아지 패딩 겨울옷 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-28%</span>
@@ -679,7 +740,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n06" href="https://brandconnect.naver.com/affiliates/1022783737509924?channelProductNo=13031693118&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAMIv9s-8mO-fAa5MmE" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-price="36900" data-off="57" data-checked="2026-12-22T08:12:00+09:00" data-order="34" data-status="active" data-free="1" data-rocket="0" aria-label="[선물세트] 펫세븐 강아지 영양 간식·영양제 3종 · 36,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="36900" data-off="57" data-checked="2026-12-22T08:12:00+09:00" data-order="33" data-status="active" data-free="1" data-rocket="0" aria-label="[선물세트] 펫세븐 강아지 영양 간식·영양제 3종 · 36,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n06.webp" alt="펫세븐 강아지 영양 간식·영양제 선물세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-57%</span>
@@ -692,7 +753,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n07" href="https://brandconnect.naver.com/affiliates/1022574848191009?channelProductNo=9454873228&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAIzjeqMmGHJYKNuU0w" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-price="12500" data-off="58" data-checked="2026-12-22T08:12:00+09:00" data-order="35" data-status="active" data-free="0" data-rocket="0" aria-label="펫어스 강아지고구마·닭가슴살 건조 사사미 1kg · 12,500원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="12500" data-off="58" data-checked="2026-12-22T08:12:00+09:00" data-order="34" data-status="active" data-free="0" data-rocket="0" aria-label="펫어스 강아지고구마·닭가슴살 건조 사사미 1kg · 12,500원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n07.webp" alt="펫어스 강아지 고구마·닭가슴살 사사미 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-58%</span>
@@ -705,7 +766,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n08" href="https://brandconnect.naver.com/affiliates/1022574848191011?channelProductNo=11754877713&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAK8pTMRVTHfKKBJPXw" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-price="19900" data-off="53" data-checked="2026-12-22T08:12:00+09:00" data-order="36" data-status="active" data-free="1" data-rocket="0" aria-label="펫세븐 육포 져키 연어 오메가3 4츄×12봉 · 19,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="19900" data-off="53" data-checked="2026-12-22T08:12:00+09:00" data-order="35" data-status="active" data-free="1" data-rocket="0" aria-label="펫세븐 육포 져키 연어 오메가3 4츄×12봉 · 19,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n08.webp" alt="펫세븐 육포 져키 연어 오메가3 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-53%</span>
@@ -718,7 +779,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n09" href="https://brandconnect.naver.com/affiliates/1022574848191012?channelProductNo=12006581838&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAALLpeZOH1nrBgzRIxE" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-price="30000" data-off="15" data-checked="2026-12-22T08:12:00+09:00" data-order="37" data-status="active" data-free="0" data-rocket="0" aria-label="펫러닝 국내산 닭가슴살 개별포장 대용량 · 30,000원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="30000" data-off="15" data-checked="2026-12-22T08:12:00+09:00" data-order="36" data-status="active" data-free="0" data-rocket="0" aria-label="펫러닝 국내산 닭가슴살 개별포장 대용량 · 30,000원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n09.webp" alt="펫러닝 국내산 닭가슴살 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-15%</span>
@@ -731,7 +792,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n10" href="https://brandconnect.naver.com/affiliates/1022783737509923?channelProductNo=13649004205&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAMti0atDq6Uygv5l_Q" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-price="32500" data-off="16" data-checked="2026-12-22T08:12:00+09:00" data-order="38" data-status="active" data-free="0" data-rocket="0" aria-label="닥터바이 지중해 오븐베이크 소형견 사료 · 32,500원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="32500" data-off="16" data-checked="2026-12-22T08:12:00+09:00" data-order="37" data-status="active" data-free="0" data-rocket="0" aria-label="닥터바이 지중해 오븐베이크 소형견 사료 · 32,500원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n10.webp" alt="닥터바이 지중해 오븐베이크 소형견 사료 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-16%</span>
@@ -744,7 +805,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n11" href="https://brandconnect.naver.com/affiliates/1017849663031465?channelProductNo=10573369565&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAJ2ONDdJJA9Nw8fyZE" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-price="53000" data-off="11" data-checked="2026-12-22T08:12:00+09:00" data-order="39" data-status="active" data-free="1" data-rocket="0" aria-label="포켄스 덴티페어리 벌크팩 1.02kg 덴탈껌 · 53,000원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="53000" data-off="11" data-checked="2026-12-22T08:12:00+09:00" data-order="38" data-status="active" data-free="1" data-rocket="0" aria-label="포켄스 덴티페어리 벌크팩 1.02kg 덴탈껌 · 53,000원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n11.webp" alt="포켄스 덴티페어리 덴탈껌 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-11%</span>
@@ -757,7 +818,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   </div>
 </a>
 <a class="card" id="deal-n12" href="https://brandconnect.naver.com/affiliates/1022575197435744?channelProductNo=4599612368&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAESKIPQofLaasdOHnM" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-price="18400" data-off="38" data-checked="2026-12-22T08:12:00+09:00" data-order="40" data-status="active" data-free="0" data-rocket="0" aria-label="유봉펫 H형 앞섬방지 하네스 소형견 가슴줄 XS · 18,400원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="18400" data-off="38" data-checked="2026-12-22T08:12:00+09:00" data-order="39" data-status="active" data-free="0" data-rocket="0" aria-label="유봉펫 H형 앞섬방지 하네스 소형견 가슴줄 XS · 18,400원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n12.webp" alt="유봉펫 H형 앞섬방지 하네스 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     <span class="badge off">-38%</span>
@@ -1112,7 +1173,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   if (!grid) return;
   var nodes = [].slice.call(grid.querySelectorAll('a.card'));
   var sellerNames = { all: '전체', coupang: '쿠팡', naver: '네이버', aliexpress: '알리' };
-  var state = { seller: 'all', cat: 'all', sort: 'disc', terms: [], free: false, rocket: false, hideEnded: true };
+  var state = { seller: 'all', group: 'all', sort: 'disc', terms: [], free: false, rocket: false, hideEnded: true };
   var res = document.getElementById('res');
   var empty = document.getElementById('empty');
   var sellerBtns = [].slice.call(document.querySelectorAll('#sellerTabs .tab'));
@@ -1128,12 +1189,13 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
     var tit = el.querySelector('.tit');
     var info = el.querySelector('.info');
     var title = tit ? (tit.textContent || '').replace(/\s+/g, ' ').trim() : '';
-    var hay = [title, info ? info.textContent : '', g('data-platform'), sellerNames[g('data-platform')] || '', g('data-cats')].join(' ').toLowerCase();
+    var hay = [title, info ? info.textContent : '', g('data-platform'), sellerNames[g('data-platform')] || '', g('data-cats'), g('data-group')].join(' ').toLowerCase();
     var ts = Date.parse(g('data-checked'));
     return {
       el: el,
       platform: g('data-platform') || 'coupang',
       cats: g('data-cats').split(/\s+/).filter(Boolean),
+      group: g('data-group') || '',
       price: parseFloat(g('data-price')) || 0,
       off: g('data-off') !== '' ? parseFloat(g('data-off')) : -1,
       ts: isNaN(ts) ? 0 : ts,
@@ -1147,7 +1209,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
   function passes(d) {
     if (state.seller !== 'all' && d.platform !== state.seller) return false;
-    if (state.cat !== 'all' && d.cats.indexOf(state.cat) < 0) return false;
+    if (state.group !== 'all' && d.group !== state.group) return false;
     if (state.free && !d.free) return false;
     if (state.rocket && !d.rocket) return false;
     if (state.hideEnded && (d.status === 'ended' || d.status === 'soldout' || d.status === 'sold_out')) return false;
@@ -1187,8 +1249,8 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
       d.el.style.order = String(i);
     });
     var parts = [];
+    if (state.group !== 'all') parts.push(state.group);
     if (state.seller !== 'all') parts.push(sellerNames[state.seller]);
-    if (state.cat !== 'all') parts.push(state.cat);
     res.textContent = (parts.length ? parts.join(' · ') + ' ' : '전체 ') + vis.length + '건';
     empty.hidden = vis.length > 0;
   }
@@ -1207,7 +1269,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
   catBtns.forEach(function (b) {
     b.addEventListener('click', function () {
-      state.cat = b.getAttribute('data-cat') || 'all';
+      state.group = b.getAttribute('data-cat') || 'all';
       catBtns.forEach(function (x) {
         var on = x === b;
         x.classList.toggle('on', on);

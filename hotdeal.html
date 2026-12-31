@@ -2,281 +2,554 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&family=Nanum+Pen+Script&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>오늘의 특가 — 쿠팡·네이버·알리 핫딜 41건 | 월억버핏 버핏카세</title>
-<meta name="description" content="월억버핏이 직접 확인한 오늘의 특가 41건. 대표 특가 1건 + 쿠팡 25건 · 네이버 12건 · 알리 3건 — 할인율순으로 보고 판매처로 바로 이동하세요.">
+<title>핫딜 41건 — 쿠팡·네이버·알리 | 월억버핏 버핏카세</title>
+<meta name="description" content="월억버핏이 확인한 핫딜 41건(가격 확인 12/21~12/22 KST). 쿠팡 26건 · 네이버 12건 · 알리 3건 — 할인율순으로 보고 판매처로 바로 이동하세요. 결제 전 현재가 재확인.">
 <link rel="canonical" href="https://buffettkase.pages.dev/hotdeal">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="버핏카세 · 월억버핏">
-<meta property="og:title" content="오늘의 특가 — 쿠팡·네이버·알리 핫딜 41건 | 월억버핏 버핏카세">
-<meta property="og:description" content="쿠팡 골드박스·파트너스, 네이버 크리에이터샵, 알리익스프레스에서 직접 확인한 오늘의 특가 41건. 대표 특가와 가격·할인율을 한눈에 보고 판매처로 바로 이동하세요.">
+<meta property="og:title" content="핫딜 41건 — 쿠팡·네이버·알리 | 월억버핏 버핏카세">
+<meta property="og:description" content="쿠팡 골드박스·파트너스, 네이버 크리에이터샵, 알리익스프레스에서 확인한 핫딜 41건(가격 확인 12/21~12/22 KST). 가격·할인율을 한눈에 보고 판매처로 바로 이동하세요.">
 <meta property="og:url" content="https://buffettkase.pages.dev/hotdeal">
 <meta property="og:image" content="https://buffettkase.pages.dev/assets/hotdeal/cutting-board.webp">
 <meta name="twitter:image" content="https://buffettkase.pages.dev/assets/hotdeal/cutting-board.webp">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#faf8f5">
+<meta name="theme-color" content="#fff0eb">
 <meta name="naver-site-verification" content="179eab886c7dde3e52341835dab2969e66cdc807" />
 <meta name="google-site-verification" content="_ft3sJsLoNq8qK5OzqchVg0ZBUdR3TMiyNhJTISoV9o" />
 <meta name="google-adsense-account" content="ca-pub-5446199859929899">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5446199859929899" crossorigin="anonymous"></script>
 <style>
+
 :root {
-  --bg:#faf8f5; --card:#fff; --ink:#1e1b17; --sub:#9a8c7a; --line:#ebe5dc; --line2:#e2dbd0;
-  --red:#c0392b; --naver:#03c75a; --ali:#e63b1e;
+  --ink:#111827; --ink2:#374151; --sub:#6b7280; --mut:#9ca3af;
+  --line:#eef0f3; --line2:#e5e7eb; --card:#fff;
+  --red:#e8271f; --red-d:#c81c14;
+  --amber:#b45309; --amber-bg:#fff7e8; --amber-line:#f3d9a4;
+  --naver:#03c75a; --ali:#ff5a1f; --cp:#2563eb;
+  --scallop:polygon(50.0% 0.0%, 57.2% 4.6%, 65.5% 2.4%, 70.9% 9.0%, 79.4% 9.5%, 82.5% 17.5%, 90.5% 20.6%, 91.0% 29.1%, 97.6% 34.5%, 95.4% 42.8%, 100.0% 50.0%, 95.4% 57.2%, 97.6% 65.5%, 91.0% 70.9%, 90.5% 79.4%, 82.5% 82.5%, 79.4% 90.5%, 70.9% 91.0%, 65.5% 97.6%, 57.2% 95.4%, 50.0% 100.0%, 42.8% 95.4%, 34.5% 97.6%, 29.1% 91.0%, 20.6% 90.5%, 17.5% 82.5%, 9.5% 79.4%, 9.0% 70.9%, 2.4% 65.5%, 4.6% 57.2%, 0.0% 50.0%, 4.6% 42.8%, 2.4% 34.5%, 9.0% 29.1%, 9.5% 20.6%, 17.5% 17.5%, 20.6% 9.5%, 29.1% 9.0%, 34.5% 2.4%, 42.8% 4.6%);
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
 body {
-  background:var(--bg); color:var(--ink); line-height:1.45;
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",Roboto,"Malgun Gothic",sans-serif;
+  background:#fff; color:var(--ink); line-height:1.45;
+  font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 a { color:inherit; }
 button, select, input { font:inherit; color:inherit; }
 [hidden] { display:none !important; }
+img { max-width:100%; }
 
-/* 최상단 대가성 고지 — 1줄 최소 */
-.disc { background:#f4f0e9; color:#9a8c7a; font-size:11px; line-height:1.4; padding:6px 12px; text-align:center; letter-spacing:-.1px; }
-.disc b { color:#8a7c69; font-weight:700; margin-right:2px; }
+/* 최상단 대가성 고지 — 1줄 */
+.disc { background:#f5f5f6; color:#8b8f96; font-size:10.5px; line-height:1.4; padding:5px 12px; text-align:center; letter-spacing:-.1px; }
+.disc b { color:#6b7280; font-weight:700; margin-right:2px; }
 
-.wrap { width:100%; max-width:1160px; margin:0 auto; padding:0 14px 36px; }
+.wrap { width:100%; max-width:1160px; margin:0 auto; padding:0 14px 30px; }
+
+/* 상단 밝은 파스텔 밴드 */
+.topband { position:relative; overflow:hidden;
+  background:linear-gradient(180deg,#ffe5df 0%,#fff0eb 22%,#fff7f4 46%,#fffdfc 70%,#fff 100%); }
+.topband .wrap { padding-bottom:0; position:relative; z-index:1; }
+.deco { position:absolute; z-index:0; pointer-events:none; }
+.deco.d1 { width:240px; height:240px; left:-100px; top:-120px; border-radius:50%;
+  background:radial-gradient(circle,rgba(255,166,150,.55) 0%,rgba(255,166,150,0) 70%); }
+.deco.d2 { width:300px; height:300px; right:-110px; top:-130px; border-radius:50%;
+  background:radial-gradient(circle,rgba(255,205,140,.5) 0%,rgba(255,205,140,0) 70%); }
+.deco.d3 { width:9px; height:9px; left:62%; top:52px; background:#ff6b5e; opacity:.5; border-radius:2px; transform:rotate(28deg); }
+.deco.d4 { width:8px; height:8px; left:9%; top:104px; background:#ffc24a; opacity:.7; border-radius:2px; transform:rotate(-20deg); }
+.deco.d5 { width:11px; height:11px; right:10%; top:150px; background:#ff8a7d; opacity:.4; border-radius:3px; transform:rotate(18deg); }
+.deco.d6 { width:6px; height:6px; left:44%; top:36px; background:#ffb02e; opacity:.6; border-radius:50%; }
 
 /* 헤더 */
-.hd { padding:16px 2px 10px; }
-.brand { font-size:11px; font-weight:600; letter-spacing:.18em; color:var(--sub); }
-.hd h1 { margin-top:3px; font-size:28px; font-weight:800; letter-spacing:-1.1px; line-height:1.15; color:#191612; }
-.hd .meta { margin-top:5px; font-size:12px; color:var(--sub); font-weight:500; letter-spacing:-.1px; }
+.hd { padding:8px 0 4px; }
+.hd-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:36px; gap:6px; }
+.back { display:inline-flex; align-items:center; gap:2px; font-size:12.5px; font-weight:700; color:#374151; text-decoration:none;
+  letter-spacing:-.2px; justify-self:start; white-space:nowrap; }
+.back .chev { font-size:22px; line-height:1; margin-top:-3px; }
+.brand { justify-self:center; font-size:17px; font-weight:900; letter-spacing:-.7px; line-height:1; white-space:nowrap;
+  text-decoration:none; color:#111827; }
+.brand .hot { color:var(--red); }
+.topnav { justify-self:end; display:none; gap:4px; }
+.topnav a { font-size:11px; font-weight:700; color:#6b7280; text-decoration:none; padding:4px 8px; border:1px solid #f0dedb;
+  border-radius:999px; background:rgba(255,255,255,.78); line-height:1.15; letter-spacing:-.1px; }
+.topnav a:hover { color:#111827; border-color:#e2c9c5; }
+.msearch { display:inline-flex; justify-self:end; width:32px; height:32px; border-radius:50%; border:1px solid #f0dedb;
+  background:rgba(255,255,255,.82); align-items:center; justify-content:center; cursor:pointer; font-size:14px; line-height:1; padding:0; }
+.msearch:hover { border-color:#e2c9c5; }
 
-/* 대표 특가 (Hero Pick) */
-.hero { margin:0 0 18px; }
-.hero-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; padding:0 2px; }
-.hero-tag { display:inline-flex; align-items:center; background:#111; color:#fff; font-size:12px; font-weight:700;
-            letter-spacing:-.2px; padding:6px 11px; border-radius:999px; line-height:1; }
-.hero-src { font-size:11.5px; color:var(--sub); font-weight:600; letter-spacing:-.1px; }
-.hero-card { display:flex; flex-direction:column; position:relative; overflow:hidden; background:var(--card);
-             border-radius:20px; text-decoration:none; border:1px solid rgba(60,45,25,.07);
-             box-shadow:0 2px 6px rgba(60,45,25,.05), 0 18px 36px -22px rgba(60,45,25,.38);
-             transition:transform .16s ease, box-shadow .16s ease; }
-.hero-card:hover { transform:translateY(-2px); box-shadow:0 3px 8px rgba(60,45,25,.06), 0 22px 40px -22px rgba(60,45,25,.42); }
-.hero-card:focus-visible { outline:2px solid #b9ad9a; outline-offset:2px; }
-.hero-thumb { position:relative; display:block; aspect-ratio:2/1; background:#fff; overflow:hidden; border-bottom:1px solid #f5f1ea; }
-.hero-thumb img { display:block; width:100%; height:100%; object-fit:contain; padding:10px 14px; }
-.hero-thumb .badge { position:absolute; top:10px; }
-.hero-thumb .badge.off { left:10px; font-size:16px; padding:7px 10px; border-radius:9px; }
-.hero-thumb .badge.seller { right:10px; }
-.hero-body { display:flex; flex-direction:column; padding:12px 14px 14px; }
-.hero-kicker { font-size:11px; font-weight:600; color:var(--sub); letter-spacing:-.1px; }
-.hero-title { margin-top:3px; font-size:16.5px; font-weight:800; line-height:1.34; letter-spacing:-.4px; color:#191612; word-break:keep-all; overflow-wrap:anywhere; }
-.hero-price { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; margin-top:7px; }
-.hero-price b { font-size:27px; font-weight:900; letter-spacing:-1px; color:#191612; line-height:1.15; }
-.hero-price s { font-size:13px; font-weight:500; color:#b3a695; text-decoration:line-through; letter-spacing:-.2px; }
-.hero-save { margin-top:2px; font-size:12.5px; font-weight:700; color:var(--red); letter-spacing:-.2px; }
-.hero-check { margin-top:5px; font-size:11px; font-weight:600; color:#6f6557; letter-spacing:-.1px; }
-.hero-check .hero-dot { color:var(--red); margin-right:2px; }
-.hero-check .sep { color:#c2b6a4; margin:0 2px; }
-.hero-cta { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:9px; min-height:42px;
-             background:#111; color:#fff; border-radius:12px; font-size:14px; font-weight:700; letter-spacing:-.2px; }
-.hero-cta i { font-style:normal; font-weight:500; }
-.hero-fine { margin-top:6px; font-size:10.5px; color:#a99c8a; letter-spacing:-.1px; text-align:center; }
+/* 히어로 타이틀 (가짜 긴급성 제거 — 타이머 없음) */
+.hero-head { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; padding:4px 2px 0; }
+.hh-left { min-width:0; flex:1 1 auto; }
+.livepill { display:inline-flex; align-items:center; gap:2px; background:linear-gradient(135deg,#ff4f41,#e11d1d); color:#fff;
+  font-size:11px; font-weight:800; padding:4px 9px 4px 7px; border-radius:999px; letter-spacing:.1px; line-height:1.1;
+  box-shadow:0 6px 14px -8px rgba(225,29,29,.85); }
+.livepill.warn { background:linear-gradient(135deg,#f59e0b,#b45309); box-shadow:0 6px 14px -8px rgba(180,83,9,.8); }
+.hd h1 { margin-top:5px; font-size:36px; font-weight:900; letter-spacing:-1.6px; line-height:1; color:#0f172a; white-space:nowrap; }
+.hd h1 em { font-style:normal; color:var(--amber); }
+.hsub { margin-top:5px; font-size:11.5px; font-weight:600; color:#6b7280; letter-spacing:-.2px; white-space:nowrap; }
 
-/* 컨트롤: 카테고리 칩 + 정렬 / 결과 + 접힌 상세 필터 */
-.ctrl { margin-bottom:14px; }
-.tabrow { display:flex; align-items:center; gap:6px; }
-.cats { display:flex; gap:3px; min-width:0; flex:1; overflow-x:auto; padding:0 0 2px; scrollbar-width:none; -ms-overflow-style:none; }
+/* 현재가 미확인 요약 바 */
+.stalabar { display:flex; align-items:center; gap:5px; margin-top:7px; padding:6px 10px; border-radius:10px;
+  background:var(--amber-bg); border:1px solid var(--amber-line); color:#7c5a16; font-size:10px; font-weight:600;
+  line-height:1.45; letter-spacing:-.1px; white-space:nowrap; overflow:hidden; }
+.stalabar b { color:var(--amber); font-weight:800; }
+
+/* 공통 칩 */
+.src-chip { display:inline-flex; align-items:center; background:var(--cp); color:#fff; font-size:11px; font-weight:800;
+  padding:4px 8px; border-radius:7px; line-height:1.15; letter-spacing:-.1px; white-space:nowrap;
+  box-shadow:0 4px 10px -6px rgba(0,0,0,.35); }
+.src-chip.naver { background:var(--naver); }
+.src-chip.aliexpress { background:var(--ali); }
+.stale-b { display:inline-flex; align-items:center; background:#fff8e7; color:#b45309; border:1px solid var(--amber-line);
+  font-size:10px; font-weight:800; padding:3px 6px; border-radius:7px; white-space:nowrap; line-height:1.2;
+  letter-spacing:-.1px; box-shadow:0 4px 10px -6px rgba(0,0,0,.22); }
+
+/* 별점 (노란색 비율 채움) */
+.stars { position:relative; display:inline-block; font-style:normal; line-height:1; white-space:nowrap; color:#e5e7eb;
+  letter-spacing:1px; font-size:11px; }
+.stars::before { content:"★★★★★"; }
+.stars b { position:absolute; left:0; top:0; width:var(--pct,100%); overflow:hidden; color:#fbbf24; }
+.stars b::before { content:"★★★★★"; }
+
+/* 대표 특가 카드 */
+.hero { margin:8px 0 14px; }
+.hero-card { display:flex; flex-direction:column; position:relative; background:var(--card); border-radius:24px; overflow:hidden;
+  text-decoration:none; border:1px solid rgba(17,24,39,.05);
+  box-shadow:0 2px 6px rgba(17,24,39,.05), 0 24px 46px -26px rgba(17,24,39,.42);
+  transition:transform .16s ease, box-shadow .16s ease; }
+.hero-card:hover { transform:translateY(-2px); box-shadow:0 3px 8px rgba(17,24,39,.06), 0 28px 50px -26px rgba(17,24,39,.45); }
+.hero-card:focus-visible { outline:2px solid #fca5a5; outline-offset:2px; }
+.hero-thumb { position:relative; display:block; aspect-ratio:2.15/1; background:#fff; overflow:hidden; }
+.hero-thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+.hero-off { position:absolute; left:10px; top:10px; width:90px; height:90px; display:block; z-index:2;
+  filter:drop-shadow(0 8px 12px rgba(213,26,16,.38)); transform:rotate(-4deg); }
+.hero-off-in { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%;
+  border-radius:50%; clip-path:var(--scallop); color:#fff; line-height:1;
+  background:radial-gradient(circle at 34% 28%,#ff6a58 0%,#f1301f 58%,#d51a10 100%); }
+.hero-off b { font-size:30px; font-weight:900; letter-spacing:-1.4px; }
+.hero-off b span { font-size:.6em; margin-left:1px; letter-spacing:0; }
+.hero-off i { font-style:normal; font-size:11.5px; font-weight:800; margin-top:2px; letter-spacing:.02em; }
+.hero-pill { position:absolute; right:10px; top:10px; display:inline-flex; align-items:center; gap:3px; z-index:2;
+  background:rgba(17,24,39,.82); color:#fff; font-size:11px; font-weight:800; padding:6px 10px; border-radius:999px;
+  letter-spacing:-.1px; line-height:1; backdrop-filter:blur(4px); }
+.hero-chips { position:absolute; left:10px; bottom:10px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; z-index:2; }
+.hero-body { display:flex; flex-direction:column; padding:12px 14px 13px; }
+.hero-title { font-size:18.5px; font-weight:800; line-height:1.3; letter-spacing:-.55px; color:#0f172a;
+  word-break:keep-all; overflow-wrap:break-word; }
+.hero-desc { margin-top:4px; font-size:12px; font-weight:500; color:#6b7280; letter-spacing:-.2px;
+  word-break:keep-all; overflow-wrap:break-word; }
+.hero-base { margin-top:7px; line-height:1; }
+.hero-base s { font-size:12.5px; color:#9ca3af; text-decoration:line-through; font-weight:500; letter-spacing:-.2px; }
+.hero-pricerow { display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; margin-top:2px; }
+.hero-price b { font-size:30px; font-weight:900; letter-spacing:-1.2px; color:var(--red); line-height:1.1; }
+.hero-rate { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:#374151; white-space:nowrap; }
+.hero-rate .rvscore { font-weight:800; color:#111827; }
+.hero-rate .rv { font-weight:600; color:#6b7280; }
+.hero-meta { margin-top:4px; font-size:10px; font-weight:700; color:var(--red); letter-spacing:-.2px;
+  line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hero-meta .dot { margin-right:1px; }
+.hero-rate.none { font-weight:600; color:#9ca3af; }
+.hero-ctawrap { position:relative; margin-top:13px; }
+.hero-bubble { position:absolute; right:9px; top:-11px; z-index:1; background:#fff; border:1px solid #fecaca; color:#e11d48;
+  font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; box-shadow:0 3px 8px rgba(17,24,39,.12);
+  letter-spacing:-.2px; line-height:1.25; white-space:nowrap; }
+.hero-bubble::after { content:""; position:absolute; right:14px; bottom:-4px; width:7px; height:7px; background:#fff;
+  border-right:1px solid #fecaca; border-bottom:1px solid #fecaca; transform:rotate(45deg); }
+.hero-cta { position:relative; display:flex; align-items:center; justify-content:center; min-height:48px; background:#111827;
+  color:#fff; border-radius:13px; font-size:15.5px; font-weight:800; letter-spacing:-.3px; }
+.hero-cta .arr { position:absolute; right:12px; top:50%; transform:translateY(-50%); display:inline-flex; align-items:center;
+  justify-content:center; width:23px; height:23px; border-radius:50%; border:1.4px solid rgba(255,255,255,.6);
+  font-size:12px; font-weight:600; line-height:1; }
+.hero-fine { margin-top:6px; font-size:9.5px; color:#6b7280; text-align:center; letter-spacing:-.1px;
+  white-space:nowrap; line-height:1.35; }
+.hero-fine b { color:#4b5563; font-weight:800; }
+.hero-card:hover .hero-cta { filter:brightness(1.2); }
+
+/* 섹션 헤드 */
+.sechead { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 2px 8px; }
+.sechead h2 { font-size:17.5px; font-weight:900; letter-spacing:-.7px; color:#0f172a; line-height:1.2; }
+.sechead h2 .mark { background:linear-gradient(transparent 66%,#ffd6cf 66%); padding:0 1px; }
+.sechead .more { font-size:11px; font-weight:600; color:#9ca3af; letter-spacing:-.1px; white-space:nowrap; }
+
+/* 컨트롤 */
+.ctrl { margin-bottom:10px; }
+.cats { display:flex; gap:5px; overflow-x:auto; padding:2px 0; margin:0 0 10px; scrollbar-width:none; -ms-overflow-style:none; }
 .cats::-webkit-scrollbar { display:none; }
-.chip { flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#6f6557; font-size:12.5px; font-weight:600;
-        padding:7px 8px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.3px; line-height:1.15;
-        transition:background .15s, color .15s, border-color .15s; }
-.chip .cnt { font-size:10px; font-weight:600; color:#a99c8a; margin-left:1px; }
-.chip:hover { border-color:#cfc6b8; color:#1e1b17; }
-.chip.on { background:#111; border-color:#111; color:#fff; font-weight:700; }
-.chip.on .cnt { color:#cfc6b8; }
+.chip { flex:0 0 auto; border:1px solid var(--line2); background:#fff; color:#4b5563; font-size:12px; font-weight:700;
+  padding:6px 10px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.3px; line-height:1.15;
+  transition:background .15s, color .15s, border-color .15s; }
+.chip .cnt { font-size:10px; font-weight:600; color:#9ca3af; margin-left:1px; }
+.chip:hover { border-color:#cfd4da; color:#111827; }
+.chip.on { background:#111827; border-color:#111827; color:#fff; font-weight:700; }
+.chip.on .cnt { color:#cbd5e1; }
 .sort { flex:0 0 auto; }
-.sort select { appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:#fff;
-  border-radius:999px; font-size:12.5px; font-weight:600; color:#5f564a; padding:7px 26px 7px 11px; cursor:pointer;
-  letter-spacing:-.2px; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239a8c7a' stroke-width='1.6' stroke-linecap='round'/></svg>");
+.sort select { appearance:none; -webkit-appearance:none; border:1px solid var(--line2); background:#fff;
+  border-radius:999px; font-size:12px; font-weight:700; color:#4b5563; padding:7px 26px 7px 11px; cursor:pointer;
+  letter-spacing:-.2px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239ca3af' stroke-width='1.6' stroke-linecap='round'/></svg>");
   background-repeat:no-repeat; background-position:right 10px center; }
-.sort select:focus { outline:2px solid #d9d0c2; outline-offset:1px; }
-.toolrow { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; margin-top:8px; padding:0 2px; }
-.res { font-size:12px; color:var(--sub); font-weight:500; letter-spacing:-.1px; }
-.adv { font-size:12px; color:#8a7d6c; }
-.adv summary { cursor:pointer; list-style:none; padding:3px 0; border-bottom:1px dashed #cfc6b8; user-select:none; }
+.sort select:focus { outline:2px solid #d1d5db; outline-offset:1px; }
+.toolrow { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:0 2px; }
+.res { font-size:11.5px; color:#6b7280; font-weight:600; letter-spacing:-.1px; flex:1 1 auto; }
+.adv { font-size:11.5px; color:#6b7280; }
+.adv summary { cursor:pointer; list-style:none; padding:2px 0; border-bottom:1px dashed #cfd4da; user-select:none; }
 .adv summary::-webkit-details-marker { display:none; }
 .adv[open] { flex:1 0 100%; order:3; margin-top:4px; }
-.adv[open] summary { color:#1e1b17; border-bottom-color:transparent; padding-bottom:0; }
+.adv[open] summary { color:#111827; border-bottom-color:transparent; padding-bottom:0; }
 .advbody { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:6px; padding:10px 12px;
-           background:#fff; border:1px solid var(--line); border-radius:12px; }
+  background:#fff; border:1px solid var(--line2); border-radius:12px; }
 .advbody input[type=search] { flex:1 1 170px; min-width:0; border:1px solid var(--line2); border-radius:999px;
-           padding:6px 12px; font-size:12.5px; background:#fdfcfa; outline:none; }
-.advbody input[type=search]:focus { border-color:#b9ad9a; }
+  padding:6px 12px; font-size:12.5px; background:#fafbfc; outline:none; }
+.advbody input[type=search]:focus { border-color:#9ca3af; }
 .advbody .tabs { display:flex; flex-wrap:wrap; gap:6px; flex:1 1 100%; }
-.tabs .tab { flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#6f6557; font-size:12px; font-weight:600;
-        padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.2px;
-        transition:background .15s, color .15s, border-color .15s; }
-.tabs .tab:hover { border-color:#cfc6b8; color:#1e1b17; }
-.tabs .tab.on { background:#111; border-color:#111; color:#fff; font-weight:700; }
-.advbody label { display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#6f6557; white-space:nowrap; cursor:pointer; }
-.advbody input[type=checkbox] { accent-color:#1e1b17; }
+.tabs .tab { flex:0 0 auto; border:1px solid var(--line2); background:#fff; color:#4b5563; font-size:12px; font-weight:700;
+  padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap; letter-spacing:-.2px;
+  transition:background .15s, color .15s, border-color .15s; }
+.tabs .tab:hover { border-color:#cfd4da; color:#111827; }
+.tabs .tab.on { background:#111827; border-color:#111827; color:#fff; font-weight:700; }
+.advbody label { display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#4b5563; white-space:nowrap; cursor:pointer; }
+.advbody input[type=checkbox] { accent-color:#111827; }
 
 /* 카드 그리드: 모바일 2열 · PC 4열 */
-.grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 10px; }
+.grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 10px; }
 .card { display:flex; flex-direction:column; background:var(--card); border-radius:16px; overflow:hidden;
-        text-decoration:none; border:1px solid rgba(60,45,25,.05);
-        box-shadow:0 1px 2px rgba(60,45,25,.04), 0 10px 24px -18px rgba(60,45,25,.25);
-        transition:transform .16s ease, box-shadow .16s ease; }
-.card:hover { transform:translateY(-2px); box-shadow:0 2px 4px rgba(60,45,25,.05), 0 16px 30px -18px rgba(60,45,25,.32); }
-.card:focus-visible { outline:2px solid #b9ad9a; outline-offset:2px; }
-.thumb { position:relative; display:block; aspect-ratio:1/1; background:#fff; overflow:hidden; border-bottom:1px solid #f5f1ea; }
-.thumb img { display:block; width:100%; height:100%; object-fit:contain; padding:9%; }
-.card.noimg .thumb { background:linear-gradient(135deg,#f6f1e8,#efe8dc); }
+  text-decoration:none; border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(17,24,39,.04), 0 12px 24px -20px rgba(17,24,39,.24);
+  transition:transform .16s ease, box-shadow .16s ease; }
+.card:hover { transform:translateY(-2px); box-shadow:0 2px 5px rgba(17,24,39,.05), 0 18px 30px -20px rgba(17,24,39,.3); }
+.card:focus-visible { outline:2px solid #fca5a5; outline-offset:2px; }
+.thumb { position:relative; display:block; aspect-ratio:1/1; background:#fff; overflow:hidden; border-bottom:1px solid #f3f4f6; }
+.thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+.card.noimg .thumb { background:linear-gradient(135deg,#f6f7f9,#eef0f3); }
 .card.noimg .thumb img { opacity:0; }
-.card.noimg .thumb::after { content:"이미지 준비 중"; position:absolute; inset:0; display:grid; place-items:center; font-size:11px; color:#b3a695; }
-.badge { position:absolute; top:8px; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px;
-         font-weight:700; line-height:1; padding:5px 7px; border-radius:7px; letter-spacing:-.2px; white-space:nowrap; }
-.badge.off { left:8px; background:var(--red); color:#fff; }
-.badge.seller { right:8px; }
-.badge.seller.coupang { background:#fff; color:#111; box-shadow:0 1px 3px rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.05); }
-.badge.seller.naver { background:var(--naver); color:#fff; }
-.badge.seller.aliexpress { background:var(--ali); color:#fff; }
+.card.noimg .thumb::after { content:"이미지 준비 중"; position:absolute; inset:0; display:grid; place-items:center; font-size:11px; color:#9ca3af; }
+.badge.off { position:absolute; left:7px; top:7px; z-index:2; width:44px; height:44px; display:flex; align-items:center;
+  justify-content:center; background:radial-gradient(circle at 34% 28%,#ff6a58 0%,#f1301f 58%,#d51a10 100%);
+  color:#fff; font-size:14px; font-weight:900; letter-spacing:-.5px; line-height:1; border-radius:50%;
+  clip-path:var(--scallop); transform:rotate(-3deg); }
+.thumb .src-chip { position:absolute; left:7px; bottom:7px; z-index:2; font-size:10px; padding:3px 6px; border-radius:6px; }
+.thumb .stale-note { position:absolute; right:7px; bottom:7px; z-index:2; margin:0; }
 .card.ended { opacity:.5; }
-.card.ended .thumb::before { content:"종료"; position:absolute; inset:0; z-index:2; display:grid; place-items:center;
-        background:rgba(30,27,23,.38); color:#fff; font-size:14px; font-weight:700; letter-spacing:.12em; }
-.body { display:flex; flex-direction:column; flex:1; padding:9px 10px 11px; }
-.tit { font-size:12.5px; font-weight:600; line-height:1.42; letter-spacing:-.3px; color:#2c2721;
-       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-       min-height:2.84em; word-break:keep-all; overflow-wrap:anywhere; }
-.pr { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 5px; margin-top:6px; }
-.pr b { font-size:15.5px; font-weight:800; letter-spacing:-.5px; color:#191612; line-height:1.2; }
-.pr s { font-size:10.5px; color:#b3a695; text-decoration:line-through; font-weight:500; letter-spacing:-.2px; }
-.info { margin-top:4px; font-size:10.5px; color:var(--sub); line-height:1.35; letter-spacing:-.2px;
-        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card.ended .thumb::before { content:"종료"; position:absolute; inset:0; z-index:3; display:grid; place-items:center;
+  background:rgba(17,24,39,.38); color:#fff; font-size:14px; font-weight:700; letter-spacing:.12em; }
+.body { display:flex; flex-direction:column; flex:1; padding:9px 9px 10px; }
+.tit { font-size:12.5px; font-weight:700; line-height:1.38; letter-spacing:-.35px; color:#111827;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  min-height:2.76em; word-break:keep-all; overflow-wrap:break-word; }
+.rate { display:flex; align-items:center; flex-wrap:wrap; gap:2px 4px; margin-top:5px; font-size:10px; font-weight:700;
+  color:#374151; line-height:1.2; }
+.rate .rvscore { font-weight:800; color:#111827; }
+.rate .rv { font-weight:600; color:#6b7280; }
+.rate .rvnote { font-weight:500; color:#9ca3af; }
+.rate .stars { font-size:10px; }
+.rate.none { font-weight:600; color:#b3b8c0; }
+.base-sm { margin-top:3px; text-align:right; line-height:1; }
+.base-sm s { font-size:10px; color:#b3b8c0; text-decoration:line-through; font-weight:500; letter-spacing:-.2px; }
+.pr { display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:1px; }
+.pr b { font-size:17px; font-weight:900; letter-spacing:-.6px; color:#111827; line-height:1.15; }
+.offpill { display:inline-flex; align-items:center; background:#fde8e6; color:#e11d1d; font-size:10.5px; font-weight:800;
+  padding:2px 6px; border-radius:999px; line-height:1.2; letter-spacing:-.2px; }
+.info { margin-top:4px; font-size:10px; color:#9ca3af; line-height:1.35; letter-spacing:-.2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cta { display:flex; margin-top:auto; padding-top:8px; }
+.buybtn { flex:1; display:flex; align-items:center; justify-content:center; gap:3px; min-height:34px; border-radius:9px;
+  background:#111827; color:#fff; font-size:12px; font-weight:800; letter-spacing:-.2px; line-height:1; }
+.buybtn i { font-style:normal; font-weight:500; }
+.buybtn.coupang { background:linear-gradient(150deg,#2b3445,#111827); }
+.buybtn.naver { background:linear-gradient(150deg,#05d468,#03a94d); }
+.buybtn.aliexpress { background:linear-gradient(150deg,#ff6a2e,#e8480f); }
+.card:hover .buybtn { filter:brightness(1.15); }
 
 .empty { padding:44px 0; text-align:center; font-size:13px; color:var(--sub); }
 
 /* 하단: 애드센스 · 토스 · 고지 */
 .bkad { margin:26px 0 0; padding:10px 12px 8px; border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; }
-.bkad .adlb { display:block; font-size:10px; font-weight:600; letter-spacing:.08em; color:#b3a695; margin-bottom:6px; }
+.bkad .adlb { display:block; font-size:10px; font-weight:600; letter-spacing:.08em; color:#9ca3af; margin-bottom:6px; }
 .bkad ins.adsbygoogle { display:block; min-width:0; }
 .toss { margin-top:18px; padding:14px 2px 0; border-top:1px solid var(--line); }
-.toss .tl { font-size:12px; font-weight:700; color:#5f564a; letter-spacing:-.1px; }
-.toss .td { font-size:10.5px; color:#a99c8a; margin-top:4px; line-height:1.55; }
-.toss a { display:inline-block; margin-top:6px; font-size:12px; font-weight:600; color:#5f564a; text-decoration:none;
-          border-bottom:1px solid #cfc6b8; padding-bottom:1px; }
+.toss .tl { font-size:12px; font-weight:700; color:#4b5563; letter-spacing:-.1px; }
+.toss .td { font-size:10.5px; color:#9ca3af; margin-top:4px; line-height:1.55; }
+.toss a { display:inline-block; margin-top:6px; font-size:12px; font-weight:600; color:#4b5563; text-decoration:none;
+  border-bottom:1px solid #cfd4da; padding-bottom:1px; }
 .notice { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
-.notice > summary { cursor:pointer; list-style:none; font-size:12px; font-weight:600; color:#8a7d6c; display:flex; align-items:center; gap:6px; }
+.notice > summary { cursor:pointer; list-style:none; font-size:12px; font-weight:600; color:#6b7280; display:flex; align-items:center; gap:6px; }
 .notice > summary::-webkit-details-marker { display:none; }
-.notice > summary::after { content:"+"; font-weight:500; color:#b3a695; }
+.notice > summary::after { content:"+"; font-weight:500; color:#9ca3af; }
 .notice[open] > summary::after { content:"−"; }
 .nbody { margin-top:12px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:14px;
-         font-size:11.5px; color:#6f6557; line-height:1.7; }
-.nbody h3 { font-size:12px; font-weight:700; color:#3a342c; margin:0 0 6px; }
+  font-size:11.5px; color:#4b5563; line-height:1.7; }
+.nbody h3 { font-size:12px; font-weight:700; color:#374151; margin:0 0 6px; }
 .nbody ul { padding-left:18px; margin:4px 0 8px; }
 .nbody li { margin:3px 0; }
 .nbody p { margin:5px 0; }
-.nbody b { color:#3a342c; font-weight:700; }
-.nbody a { color:#6f6557; }
+.nbody b { color:#374151; font-weight:700; }
+.nbody a { color:#4b5563; }
 .nbody .bi-block + .bi-block { margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
-.nbody .endnote { margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:11px; color:#8a7d6c; line-height:1.7; }
+.nbody .endnote { margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:11px; color:#6b7280; line-height:1.7; }
 .nbody .secdisc, .nbody .adisc, .nbody .nsdisc, .nbody .aintro, .nbody .nsintro { margin:6px 0; }
 .dlist { list-style:none; }
-.dlist li { padding:11px 0; border-top:1px solid #f1ece3; }
+.dlist li { padding:11px 0; border-top:1px solid #f1f2f4; }
 .dlist li:first-child { border-top:0; padding-top:0; }
-.dlist .dt { font-size:12px; font-weight:700; color:#3a342c; }
-.dlist .dm { font-size:10.5px; color:#a99c8a; margin-top:2px; }
-.dlist p { font-size:11px; color:#6f6557; margin-top:4px; line-height:1.65; }
-.dlist .ds { color:#9a8c7a; }
+.dlist .dt { font-size:12px; font-weight:700; color:#374151; }
+.dlist .dm { font-size:10.5px; color:#9ca3af; margin-top:2px; }
+.dlist p { font-size:11px; color:#4b5563; margin-top:4px; line-height:1.65; }
+.dlist .ds { color:#6b7280; }
 .chans { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 14px; font-size:11.5px; }
-.chans b { font-size:11px; color:#a99c8a; font-weight:600; }
-.chans a { color:#6f6557; text-decoration:none; border-bottom:1px solid #e0d8cb; padding-bottom:1px; }
-footer { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); text-align:center; font-size:10.5px; color:#a99c8a; line-height:1.8; }
+.chans b { font-size:11px; color:#9ca3af; font-weight:600; }
+.chans a { color:#4b5563; text-decoration:none; border-bottom:1px solid #e5e7eb; padding-bottom:1px; }
+
+/* 하단 신뢰 안내 + 대가성 고지 */
+.trust { margin-top:20px; padding:16px 14px 14px; background:#fff; border:1px solid var(--line); border-radius:18px;
+  box-shadow:0 1px 2px rgba(17,24,39,.04), 0 10px 24px -20px rgba(17,24,39,.2); }
+.trust h2 { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:#374151; letter-spacing:-.2px; }
+.trust h2 .ic { font-size:14px; }
+.trust-notice { display:flex; align-items:flex-start; gap:8px; margin-top:10px; padding:11px 12px; border-radius:13px;
+  background:#f5f6f7; color:#4b5563; }
+.trust-notice .ti { flex:0 0 auto; width:18px; height:18px; margin-top:1px; border-radius:50%; border:1.5px solid #9ca3af;
+  display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#6b7280; line-height:1; }
+.trust-notice p { font-size:12px; font-weight:700; color:#374151; line-height:1.55; letter-spacing:-.2px;
+  word-break:keep-all; overflow-wrap:break-word; }
+.trust-list { list-style:none; margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+.trust-list li { font-size:11.5px; color:#4b5563; line-height:1.65; letter-spacing:-.1px;
+  word-break:keep-all; overflow-wrap:break-word; }
+.trust-list li b { color:#374151; font-weight:800; margin-right:4px; }
+.trust-other { margin-top:8px; font-size:10.5px; color:#9ca3af; line-height:1.6;
+  word-break:keep-all; overflow-wrap:break-word; }
+.trust-links { display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); }
+.trust-links a { font-size:11.5px; font-weight:700; color:#4b5563; text-decoration:none; border:1px solid var(--line2);
+  border-radius:999px; padding:5px 10px; background:#fafbfc; letter-spacing:-.1px; }
+.trust-links a:hover { border-color:#cfd4da; color:#111827; }
+
+footer { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); text-align:center; font-size:10.5px; color:#9ca3af; line-height:1.8; }
 footer .fl { display:flex; justify-content:center; flex-wrap:wrap; gap:4px 14px; margin-bottom:8px; font-size:11px; }
-footer a { color:#8a7d6c; text-decoration:none; }
-footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
+footer a { color:#6b7280; text-decoration:none; }
+footer .fine { margin-top:6px; color:#b3b8c0; font-size:10px; }
 
 /* PC — 히어로 가로형 + 4열 */
 @media (min-width:760px) {
   .wrap { padding:0 24px 48px; }
-  .hd { padding:30px 2px 16px; }
-  .hd h1 { font-size:40px; }
-  .hd .meta { font-size:13px; }
-  .hero { margin-bottom:22px; }
+  .topband .wrap { padding-bottom:0; }
+  .hd { padding:14px 0 6px; }
+  .hd-top { min-height:44px; }
+  .back { font-size:13.5px; }
+  .brand { font-size:21px; }
+  .topnav { display:flex; }
+  .msearch { display:none; }
+  .hero-head { padding:12px 2px 0; }
+  .livepill { font-size:13px; padding:6px 12px 6px 9px; }
+  .hd h1 { font-size:60px; letter-spacing:-3px; margin-top:10px; }
+  .hsub { font-size:14px; margin-top:10px; }
+  .stalabar { font-size:12px; padding:8px 13px; margin-top:10px; white-space:normal; }
+  .hero { margin:14px 0 22px; }
   .hero-card { flex-direction:row; align-items:stretch; }
-  .hero-thumb { flex:0 0 340px; aspect-ratio:auto; border-bottom:0; border-right:1px solid #f5f1ea; }
-  .hero-thumb .badge.off { top:14px; left:14px; font-size:19px; padding:8px 12px; }
-  .hero-thumb .badge.seller { top:14px; right:14px; }
-  .hero-body { flex:1; padding:24px 30px 24px; justify-content:center; }
-  .hero-kicker { font-size:12.5px; }
-  .hero-title { font-size:23px; margin-top:5px; }
-  .hero-price { margin-top:12px; }
-  .hero-price b { font-size:36px; }
-  .hero-price s { font-size:15px; }
-  .hero-save { font-size:14px; }
-  .hero-check { font-size:12.5px; margin-top:8px; }
-  .hero-cta { margin-top:14px; min-height:48px; font-size:15px; max-width:280px; }
-  .hero-fine { text-align:left; font-size:11px; margin-top:8px; }
-  .chip { font-size:13px; padding:7px 13px; }
-  .sort select { font-size:13px; padding:7px 28px 7px 13px; }
+  .hero-thumb { flex:0 0 44%; aspect-ratio:4/3; }
+  .hero-off { left:18px; top:18px; width:112px; height:112px; }
+  .hero-off b { font-size:38px; }
+  .hero-off i { font-size:14px; }
+  .hero-pill { right:18px; top:18px; font-size:12.5px; padding:7px 12px; }
+  .hero-chips { left:18px; bottom:18px; gap:6px; }
+  .hero-chips .src-chip { font-size:12px; padding:5px 9px; }
+  .hero-body { flex:1; padding:24px 34px; justify-content:center; }
+  .hero-title { font-size:25px; letter-spacing:-.7px; }
+  .hero-desc { font-size:14px; margin-top:6px; }
+  .hero-base { margin-top:14px; }
+  .hero-base s { font-size:15px; }
+  .hero-price b { font-size:42px; }
+  .hero-rate { font-size:14px; }
+  .hero-rate .stars { font-size:14px; }
+  .hero-meta { font-size:12.5px; margin-top:6px; }
+  .hero-ctawrap { margin-top:20px; max-width:420px; }
+  .hero-cta { min-height:56px; font-size:17px; }
+  .hero-bubble { font-size:12px; right:14px; top:-13px; padding:4px 10px; }
+  .hero-fine { text-align:left; font-size:11px; margin-top:9px; }
+  .cats { margin-bottom:12px; gap:7px; }
+  .sechead { margin:0 2px 10px; }
+  .sechead h2 { font-size:22px; }
+  .sechead .more { font-size:12px; }
+  .chip { font-size:13px; padding:8px 13px; }
+  .sort select { font-size:13px; padding:8px 28px 8px 13px; }
   .grid { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px 18px; }
   .card { border-radius:18px; }
-  .badge { font-size:12.5px; padding:6px 8px; top:10px; }
-  .badge.off { left:10px; }
-  .badge.seller { right:10px; }
-  .body { padding:12px 13px 15px; }
-  .tit { font-size:13.5px; }
-  .pr { margin-top:7px; }
-  .pr b { font-size:18px; }
-  .pr s { font-size:11.5px; }
-  .info { font-size:11.5px; margin-top:5px; }
+  .badge.off { width:54px; height:54px; font-size:17px; left:10px; top:10px; }
+  .thumb .src-chip { font-size:11px; padding:3px 7px; left:10px; bottom:10px; }
+  .thumb .stale-note { right:10px; bottom:10px; font-size:11px; padding:3px 7px; }
+  .body { padding:12px 13px 13px; }
+  .tit { font-size:13.5px; letter-spacing:-.4px; }
+  .rate { font-size:11.5px; margin-top:6px; }
+  .rate .stars { font-size:11.5px; }
+  .base-sm { margin-top:4px; }
+  .base-sm s { font-size:11px; }
+  .pr { margin-top:2px; }
+  .pr b { font-size:20px; }
+  .offpill { font-size:11.5px; padding:2px 7px; }
+  .info { font-size:11px; margin-top:5px; }
+  .cta { padding-top:10px; }
+  .buybtn { min-height:42px; font-size:13.5px; border-radius:11px; }
+  .trust { padding:22px 24px 20px; }
+  .trust h2 { font-size:14px; }
+  .trust-notice p { font-size:13px; }
+  .trust-list li { font-size:12px; }
+  .trust-other { font-size:11px; }
 }
 @media (max-width:360px) {
-  .chip { padding:6px 9px; font-size:12px; }
+  .hd h1 { font-size:30px; letter-spacing:-1.4px; }
+  .hsub { font-size:10.5px; }
+  .hero-fine { font-size:8.5px; }
+  .hero-off { width:78px; height:78px; }
+  .hero-off b { font-size:26px; }
+  .hero-off i { font-size:10px; }
+  .hero-title { font-size:17px; }
+  .hero-price b { font-size:27px; }
   .tit { font-size:12px; }
-  .pr b { font-size:14.5px; }
-  .hero-title { font-size:15px; }
-  .hero-price b { font-size:24px; }
+  .pr b { font-size:15.5px; }
+  .buybtn { font-size:11px; min-height:32px; }
+  .chip { padding:6px 9px; font-size:11.5px; }
 }
+
+
+/* ==== 폰트 테마 A · Pretendard Variable (모던 정체) ==== */
+html { font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+body { font-family:inherit; letter-spacing:-.02em; font-feature-settings:"tnum" 1; font-variant-numeric:tabular-nums; }
+button, select, input { font-family:inherit; font-feature-settings:inherit; font-variant-numeric:inherit; }
+.brand { font-weight:800; letter-spacing:-.03em; }
+.hd h1 { font-weight:800; letter-spacing:-.03em; }
+.hsub { font-weight:500; letter-spacing:-.02em; }
+.livepill { font-weight:700; letter-spacing:-.01em; }
+.stalabar { font-weight:500; letter-spacing:-.015em; }
+.stalabar b { font-weight:700; }
+.hero-title { font-weight:700; letter-spacing:-.025em; }
+.hero-desc { font-weight:400; letter-spacing:-.015em; }
+.hero-price b { font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.hero-off b { font-weight:800; letter-spacing:-.03em; }
+.hero-rate .rvscore { font-weight:700; }
+.hero-meta { font-weight:500; letter-spacing:-.015em; }
+.hero-cta { font-weight:700; letter-spacing:-.02em; }
+.hero-fine { font-weight:500; letter-spacing:-.01em; }
+.hero-fine b { font-weight:700; }
+.sechead h2 { font-weight:800; letter-spacing:-.03em; }
+.sechead .more { font-weight:500; }
+.chip, .tabs .tab { font-weight:600; letter-spacing:-.02em; }
+.chip.on, .tabs .tab.on { font-weight:700; }
+.tit { font-weight:600; letter-spacing:-.02em; }
+.pr b { font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.rate { font-weight:500; }
+.rate .rvscore { font-weight:700; }
+.info { font-weight:500; letter-spacing:-.01em; }
+.offpill { font-weight:700; }
+.buybtn { font-weight:700; letter-spacing:-.015em; }
+.trust-list li, .trust-notice p, .nbody, .dlist p, .toss .td, footer { letter-spacing:-.01em; }
+
+
+/* ==== 폰트 테마 MIX · 본문·가격 Pretendard Variable + 제목·강조 손글씨 ==== */
+/* Gaegu 700 — 히어로 큰 제목 '가격 확인 필요' */
+.hd h1 { font-family:"Gaegu", "Jua", "Pretendard Variable", Pretendard, sans-serif; font-weight:700; letter-spacing:-.01em; }
+/* Jua 400 — 브랜드·알약·할인 배지(76%)·섹션 제목·CTA·카드 버튼·신뢰 안내 제목 (합성 굵힘 방지) */
+.brand, .livepill, .hero-pill, .src-chip, .stale-b, .offpill, .badge.off, .sechead h2, .hero-cta, .buybtn, .trust h2,
+.hero-off b, .hero-off i {
+  font-family:"Jua", "Pretendard Variable", Pretendard, sans-serif; font-weight:400; letter-spacing:0;
+}
+/* Nanum Pen Script 400 — 부제·말풍선 (% 글리프는 Pretendard 폴백으로 자연스럽게) */
+.hsub, .hero-bubble { font-family:"Nanum Pen Script", "Pretendard Variable", Pretendard, sans-serif; font-weight:400; letter-spacing:0; }
+.hsub { font-size:14px; margin-top:3px; line-height:1.35; }
+.hero-bubble { font-size:14px; top:-14px; padding:2px 9px 3px; }
+.offpill { font-size:11px; padding:2px 7px; }
+.buybtn { font-size:13px; }
+.hero-cta { font-size:16.5px; }
+@media (min-width:760px) {
+  .hsub { font-size:18px; margin-top:6px; }
+  .hero-bubble { font-size:15px; top:-15px; }
+  .buybtn { font-size:14px; }
+  .hero-cta { font-size:18px; }
+}
+
 </style>
 </head>
 <body>
 <div class="disc" role="note" title="광고 · 이 페이지는 쿠팡 파트너스·네이버 쇼핑커넥트·토스쇼핑 쉐어링크·알리익스프레스 어필리에이트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."><b>광고</b> · 쿠팡파트너스·네이버·토스·알리 제휴로 수수료를 받습니다</div>
 
-<div class="wrap">
-  <header class="hd">
-    <div class="brand">BUFFETTKASE</div>
-    <h1>오늘의 특가</h1>
-    <p class="meta">41건 · 12/22 08:12 갱신 · 대표 특가 1건 + 목록 40건</p>
-  </header>
+<div class="topband">
+  <span class="deco d1" aria-hidden="true"></span>
+  <span class="deco d2" aria-hidden="true"></span>
+  <span class="deco d3" aria-hidden="true"></span>
+  <span class="deco d4" aria-hidden="true"></span>
+  <span class="deco d5" aria-hidden="true"></span>
+  <span class="deco d6" aria-hidden="true"></span>
+  <div class="wrap">
+    <header class="hd">
+      <div class="hd-top">
+        <a class="back" href="/"><span class="chev" aria-hidden="true">‹</span> 버핏카세</a>
+        <a class="brand" href="/hotdeal" aria-label="버핏카세 핫딜">버핏카세 <span class="hot">핫딜</span></a>
+        <nav class="topnav" aria-label="사이트 안내">
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+        <button type="button" class="msearch" id="msearchBtn" aria-label="상품 검색"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg></button>
+      </div>
+      <div class="hero-head">
+        <div class="hh-left">
+          <span class="livepill warn"><span aria-hidden="true">⚠️</span> 확인일 12/21~12/22 기준</span>
+          <h1>가격 <em>확인 필요</em></h1>
+          <p class="hsub">결제 전 판매처에서 현재가를 다시 확인하세요</p>
+        </div>
+      </div>
+      <p class="stalabar" id="staleBar"><span aria-hidden="true">⚠️</span> <span>가격 확인 12/21~12/22 KST · <b><span id="staleTotal">41</span>건 중 <span id="staleCount">41</span>건</b>이 <b>'현재가 미확인'</b></span></p>
+    </header>
 
   <section class="hero" id="hero" aria-labelledby="heroTitle">
-    <div class="hero-top">
-      <span class="hero-tag">오늘의 대표 특가</span>
-      <span class="hero-src">쿠팡 골드박스</span>
-    </div>
     <a class="hero-card" id="heroPick" href="https://link.coupang.com/a/jEDbrDn6LA" target="_blank" rel="noopener noreferrer sponsored"
+       data-checked="2026-12-21T23:35:00+09:00" data-off="76"
        aria-label="대표 특가 천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 · 8,550원 (쿠팡 제휴 링크 · 새 창)">
       <figure class="hero-thumb">
-        <img src="/assets/hotdeal/gb74707.webp" alt="천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 상품 이미지" width="800" height="450" loading="eager" fetchpriority="high" decoding="async">
-        <span class="badge off">-76%</span>
-        <span class="badge seller coupang">쿠팡</span>
+        <img src="/assets/hotdeal/gb74707.webp" alt="천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 상품 이미지" width="960" height="540" loading="eager" fetchpriority="high" decoding="async">
+        <span class="hero-off" aria-label="할인율 76퍼센트"><span class="hero-off-in"><b>76<span>%</span></b><i>할인</i></span></span>
+        <span class="hero-pill"><span aria-hidden="true">⚡</span> 대표 특가</span>
+        <div class="hero-chips">
+          <span class="src-chip coupang">쿠팡 골드박스</span>
+          <span class="stale-b stale-note">현재가 미확인</span>
+        </div>
       </figure>
       <div class="hero-body">
-        <p class="hero-kicker">쿠팡 파트너스 제휴 상품 · 직접 확인한 대표 특가</p>
         <h2 class="hero-title" id="heroTitle">천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과</h2>
-        <p class="hero-price"><b>8,550원</b><s>정가 36,900원</s></p>
-        <p class="hero-save">정가 대비 28,350원 아낌 · 골드박스 · 와우 8,360원</p>
-        <p class="hero-check" title="확인 시각 2026-12-21 23:35 KST"><span class="hero-dot">•</span> 가격 확인 12/21 23:35 KST</p>
-        <span class="hero-cta">대표 특가 보러가기 <i>→</i></span>
-        <p class="hero-fine">쿠팡 파트너스 제휴 링크 · 결제 전 판매처에서 현재가 확인</p>
+        <p class="hero-desc">5kg · 1박스 · 대과 · 평균 12Brix</p>
+        <p class="hero-base"><s>정가 36,900원</s></p>
+        <div class="hero-pricerow">
+          <p class="hero-price"><b>8,550원</b></p>
+          <p class="hero-rate" aria-label="별점 4 · 리뷰 9,999+건"><span class="stars" style="--pct:80%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4</b> <span class="rv">리뷰 9,999+건</span></p>
+        </div>
+        <p class="hero-meta" title="확인 시각 2026-12-21 23:35 KST · 정가 대비 28,350원 아낌 · 골드박스 특가 · 12/21 23:35 확인 KST"><span class="dot" aria-hidden="true">•</span> 정가 대비 28,350원 아낌 · 12/21 23:35 확인</p>
+        <div class="hero-ctawrap">
+          <span class="hero-bubble" aria-hidden="true">정가 대비 76% 할인</span>
+          <span class="hero-cta">쿠팡에서 보기<span class="arr" aria-hidden="true">→</span></span>
+        </div>
+        <p class="hero-fine"><b>광고</b> · 쿠팡 파트너스 대가성 고지 · 구매 시 일정액 수수료를 받습니다</p>
       </div>
     </a>
   </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="cats" id="catChips" role="group" aria-label="카테고리">
+    <button type="button" class="chip on" data-cat="all" aria-pressed="true">전체 <span class="cnt">41</span></button><button type="button" class="chip" data-cat="생활" aria-pressed="false">생활 <span class="cnt">10</span></button><button type="button" class="chip" data-cat="반려동물" aria-pressed="false">반려동물 <span class="cnt">9</span></button><button type="button" class="chip" data-cat="식품" aria-pressed="false">식품 <span class="cnt">8</span></button><button type="button" class="chip" data-cat="겨울" aria-pressed="false">겨울 <span class="cnt">7</span></button><button type="button" class="chip" data-cat="IT" aria-pressed="false">IT <span class="cnt">4</span></button><button type="button" class="chip" data-cat="뷰티" aria-pressed="false">뷰티 <span class="cnt">3</span></button>
+  </nav>
+
+  <div class="sechead">
+    <h2><span class="mark">놓치면</span> 후회할 특가</h2>
+    <p class="more"><b id="gridTotal">41</b>건</p>
+  </div>
 
   <div class="ctrl">
-    <div class="tabrow">
-      <div class="cats" id="catChips" role="group" aria-label="카테고리">
-        <button type="button" class="chip on" data-cat="all" aria-pressed="true">전체</button><button type="button" class="chip" data-cat="생활" aria-pressed="false">생활 <span class="cnt">13</span></button><button type="button" class="chip" data-cat="가전" aria-pressed="false">가전 <span class="cnt">4</span></button><button type="button" class="chip" data-cat="식품·기타" aria-pressed="false">식품·기타 <span class="cnt">23</span></button>
-      </div>
+    <div class="toolrow">
+      <p class="res" id="res" aria-live="polite">전체 41건</p>
       <label class="sort">
         <span hidden>정렬</span>
         <select id="sortSel" aria-label="정렬">
@@ -285,10 +558,6 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
           <option value="price">가격순</option>
         </select>
       </label>
-    </div>
-
-    <div class="toolrow">
-      <p class="res" id="res" aria-live="polite">전체 40건</p>
       <details class="adv" id="adv">
         <summary>검색 · 판매처 · 상세 필터</summary>
         <div class="advbody">
@@ -300,7 +569,6 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
             <button type="button" class="tab" data-seller="aliexpress" aria-pressed="false">알리</button>
           </div>
           <label><input type="checkbox" id="fFree"> 무료배송만</label>
-          <label><input type="checkbox" id="fRocket"> 로켓배송만</label>
           <label><input type="checkbox" id="fHideEnded" checked> 종료·품절 숨기기</label>
         </div>
       </details>
@@ -309,525 +577,702 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
   <p class="empty" id="empty" hidden>조건에 맞는 특가가 없습니다.</p>
 
-  <section class="grid" id="grid" aria-label="오늘의 특가 목록">
+  <section class="grid" id="grid" aria-label="핫딜 목록">
 <a class="card" id="deal-101" href="https://link.coupang.com/a/jEC8vUHFUO" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="12500" data-off="58" data-checked="2026-12-21T23:35:00+09:00" data-order="0" data-status="active" data-free="0" data-rocket="0" aria-label="폰타나 나폴리 뽀모도로 토마토 파스타소스 600g 3개 · 12,500원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="12500" data-off="58" data-checked="2026-12-21T23:35:00+09:00" data-order="0" data-status="active" data-free="0" aria-label="폰타나 나폴리 뽀모도로 토마토 파스타소스 600g 3개 · 12,500원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb57182.webp" alt="폰타나 나폴리 뽀모도로 토마토 파스타소스 600g 3개 상품 이미지" width="480" height="480" loading="eager" decoding="async" fetchpriority="high">
-    <span class="badge off">-58%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 58퍼센트">58%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">폰타나 나폴리 뽀모도로 토마토 파스타소스 600g 3개</h3>
-    <p class="pr"><b>12,500원</b><s>29,940원</s></p>
-    <p class="info">골드박스 · 와우 10,620원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>29,940원</s></p>
+    <p class="pr"><b>12,500원</b><span class="offpill">58%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-102" href="https://link.coupang.com/a/jEDavDrKIm" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="10800" data-off="61" data-checked="2026-12-21T23:35:00+09:00" data-order="1" data-status="active" data-free="0" data-rocket="0" aria-label="샘표 밸런스죽 동지 찹쌀통팥죽 420g 4개 · 10,800원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="10800" data-off="61" data-checked="2026-12-21T23:35:00+09:00" data-order="1" data-status="active" data-free="0" aria-label="샘표 밸런스죽 동지 찹쌀통팥죽 420g 4개 · 10,800원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb85306.webp" alt="샘표 밸런스죽 동지 찹쌀통팥죽 420g 4개 상품 이미지" width="480" height="480" loading="eager" decoding="async" fetchpriority="high">
-    <span class="badge off">-61%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 61퍼센트">61%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">샘표 밸런스죽 동지 찹쌀통팥죽 420g 4개</h3>
-    <p class="pr"><b>10,800원</b><s>27,920원</s></p>
-    <p class="info">골드박스 · 와우 8,960원</p>
+    <p class="rate" aria-label="별점 4.5 · 리뷰 4,916건"><span class="stars" style="--pct:90%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.5</b> <span class="rv">리뷰 4,916건</span></p>
+    <p class="base-sm"><s>27,920원</s></p>
+    <p class="pr"><b>10,800원</b><span class="offpill">61%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
+  </div>
+</a>
+<a class="card" id="deal-103" href="https://link.coupang.com/a/jEDbrDn6LA" target="_blank" rel="noopener noreferrer sponsored"
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="8550" data-off="76" data-checked="2026-12-21T23:35:00+09:00" data-order="2" data-status="active" data-free="0" aria-label="천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 · 8,550원 (쿠팡 · 새 창)">
+  <figure class="thumb">
+    <img src="/assets/hotdeal/gb74707.webp" alt="천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과 상품 이미지" width="480" height="480" loading="eager" decoding="async">
+    <span class="badge off" aria-label="할인율 76퍼센트">76%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
+  </figure>
+  <div class="body">
+    <h3 class="tit">천하일품 [평균12Brix] 서귀포 제철 감귤 5kg 대과</h3>
+    <p class="rate" aria-label="별점 4 · 리뷰 9,999+건"><span class="stars" style="--pct:80%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>36,900원</s></p>
+    <p class="pr"><b>8,550원</b><span class="offpill">76%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-104" href="https://link.coupang.com/a/jECByWJyTs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="뷰티" data-group="생활" data-price="17450" data-off="43" data-checked="2026-12-21T23:35:00+09:00" data-order="2" data-status="active" data-free="0" data-rocket="0" aria-label="세타필 모이스춰라이징 크림 550g · 17,450원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="뷰티" data-cat="뷰티" data-price="17450" data-off="43" data-checked="2026-12-21T23:35:00+09:00" data-order="3" data-status="active" data-free="0" aria-label="세타필 모이스춰라이징 크림 550g · 17,450원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb22627.webp" alt="세타필 모이스춰라이징 크림 550g 상품 이미지" width="480" height="480" loading="eager" decoding="async">
-    <span class="badge off">-43%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 43퍼센트">43%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">세타필 모이스춰라이징 크림 550g</h3>
-    <p class="pr"><b>17,450원</b><s>30,600원</s></p>
-    <p class="info">골드박스 · 와우 13,450원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>30,600원</s></p>
+    <p class="pr"><b>17,450원</b><span class="offpill">43%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-105" href="https://link.coupang.com/a/jECDr63QUS" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="15300" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="3" data-status="active" data-free="0" data-rocket="0" aria-label="키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개 · 15,300원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="15300" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="4" data-status="active" data-free="0" aria-label="키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개 · 15,300원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb85359.webp" alt="키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개 상품 이미지" width="480" height="480" loading="eager" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">키루에 투명 수납함 분리형 칸막이 다용도 정리함 4개</h3>
+    <p class="rate" aria-label="별점 5 · 리뷰 216건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 216건</span></p>
+    
     <p class="pr"><b>15,300원</b></p>
     <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-106" href="https://link.coupang.com/a/jECOWaItWK" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="18490" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="4" data-status="active" data-free="0" data-rocket="0" aria-label="벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩 · 18,490원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="18490" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="5" data-status="active" data-free="0" aria-label="벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩 · 18,490원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb89.webp" alt="벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩 상품 이미지" width="480" height="480" loading="eager" decoding="async">
-    <span class="badge off">-25%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 25퍼센트">25%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">벡셀 베이직 알카라인 건전지 AA 24개 + AAA 24개 콤보팩</h3>
-    <p class="pr"><b>18,490원</b><s>24,800원</s></p>
-    <p class="info">골드박스 · 와우 12,940원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>24,800원</s></p>
+    <p class="pr"><b>18,490원</b><span class="offpill">25%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-107" href="https://link.coupang.com/a/jEC3P8IpVs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="13360" data-off="37" data-checked="2026-12-21T23:35:00+09:00" data-order="5" data-status="active" data-free="0" data-rocket="0" aria-label="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 · 13,360원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="13360" data-off="37" data-checked="2026-12-21T23:35:00+09:00" data-order="6" data-status="active" data-free="0" aria-label="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 · 13,360원 (쿠팡 · 새 창)">
   <figure class="thumb">
-    <img src="/assets/hotdeal/gb23011.webp" alt="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 상품 이미지" width="480" height="480" loading="eager" decoding="async">
-    <span class="badge off">-37%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <img src="/assets/hotdeal/gb23011.webp" alt="라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
+    <span class="badge off" aria-label="할인율 37퍼센트">37%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">라이프란스 3중쿠션 면 층간소음 무소음 거실화 1세트</h3>
-    <p class="pr"><b>13,360원</b><s>21,300원</s></p>
-    <p class="info">골드박스 · 와우 9,880원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>21,300원</s></p>
+    <p class="pr"><b>13,360원</b><span class="offpill">37%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-108" href="https://link.coupang.com/a/jEC4KvNkvQ" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="28900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="6" data-status="active" data-free="0" data-rocket="1" aria-label="아르헨티나산 이지필 붉은새우 특대 30~39마리 (냉동) 900g · 28,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="28900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="7" data-status="active" data-free="0" aria-label="아르헨티나산 이지필 붉은새우 특대 30~39마리 (냉동) 900g · 28,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb8974.webp" alt="아르헨티나산 이지필 붉은새우 특대 30~39마리 (냉동) 900g 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">아르헨티나산 이지필 붉은새우 특대 30~39마리 (냉동) 900g</h3>
+    <p class="rate" aria-label="별점 5 · 리뷰 969건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 969건</span></p>
+    
     <p class="pr"><b>28,900원</b></p>
-    <p class="info">로켓프레시 · 와우 25,900원</p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-109" href="https://link.coupang.com/a/jEC5CTcYF2" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="12600" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="7" data-status="active" data-free="0" data-rocket="0" aria-label="이가자연면 쫄깃한 얼큰 김치수제비 187g 6개 · 12,600원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="12600" data-off="25" data-checked="2026-12-21T23:35:00+09:00" data-order="8" data-status="active" data-free="0" aria-label="이가자연면 쫄깃한 얼큰 김치수제비 187g 6개 · 12,600원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb56815.webp" alt="이가자연면 쫄깃한 얼큰 김치수제비 187g 6개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-25%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 25퍼센트">25%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">이가자연면 쫄깃한 얼큰 김치수제비 187g 6개</h3>
-    <p class="pr"><b>12,600원</b><s>16,800원</s></p>
-    <p class="info">골드박스 · 와우 11,590원</p>
+    <p class="rate" aria-label="별점 4.5 · 리뷰 1,971건"><span class="stars" style="--pct:90%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.5</b> <span class="rv">리뷰 1,971건</span></p>
+    <p class="base-sm"><s>16,800원</s></p>
+    <p class="pr"><b>12,600원</b><span class="offpill">25%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-110" href="https://link.coupang.com/a/jEC6BONVlY" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="겨울" data-group="식품·기타" data-price="89220" data-off="44" data-checked="2026-12-21T23:35:00+09:00" data-order="8" data-status="active" data-free="0" data-rocket="0" aria-label="카파 남녀공용 로베 디 카파 벤치 롱패딩 · 89,220원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="겨울" data-cat="겨울" data-price="89220" data-off="44" data-checked="2026-12-21T23:35:00+09:00" data-order="9" data-status="active" data-free="0" aria-label="카파 남녀공용 로베 디 카파 벤치 롱패딩 · 89,220원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb80415.webp" alt="카파 남녀공용 로베 디 카파 벤치 롱패딩 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-44%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 44퍼센트">44%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">카파 남녀공용 로베 디 카파 벤치 롱패딩</h3>
-    <p class="pr"><b>89,220원</b><s>159,000원</s></p>
-    <p class="info">골드박스 · 와우 73,480원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 374건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 374건</span></p>
+    <p class="base-sm"><s>159,000원</s></p>
+    <p class="pr"><b>89,220원</b><span class="offpill">44%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-111" href="https://link.coupang.com/a/jEC9tDyXIq" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="겨울" data-group="식품·기타" data-price="66000" data-off="39" data-checked="2026-12-21T23:35:00+09:00" data-order="9" data-status="active" data-free="0" data-rocket="0" aria-label="밀레 아동키즈 눕시패딩 + 트레이닝 맨투맨 + 기모바지 세트 · 66,000원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="겨울" data-cat="겨울" data-price="66000" data-off="39" data-checked="2026-12-21T23:35:00+09:00" data-order="10" data-status="active" data-free="0" aria-label="밀레 아동키즈 눕시패딩 + 트레이닝 맨투맨 + 기모바지 세트 · 66,000원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb74616.webp" alt="밀레 아동키즈 눕시패딩 + 트레이닝 맨투맨 + 기모바지 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-39%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 39퍼센트">39%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">밀레 아동키즈 눕시패딩 + 트레이닝 맨투맨 + 기모바지 세트</h3>
-    <p class="pr"><b>66,000원</b><s>109,000원</s></p>
-    <p class="info">골드박스 · 와우 52,900원</p>
+    <p class="rate" aria-label="별점 4.5 · 리뷰 143건"><span class="stars" style="--pct:90%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.5</b> <span class="rv">리뷰 143건</span></p>
+    <p class="base-sm"><s>109,000원</s></p>
+    <p class="pr"><b>66,000원</b><span class="offpill">39%</span></p>
+    <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-112" href="https://link.coupang.com/a/jEDlxn2yvk" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="12900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="10" data-status="active" data-free="0" data-rocket="0" aria-label="코카콜라 업소용 제로 355ml 24개 · 12,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="12900" data-off="-1" data-checked="2026-12-21T23:35:00+09:00" data-order="11" data-status="active" data-free="0" aria-label="코카콜라 업소용 제로 355ml 24개 · 12,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9367407418.webp" alt="코카콜라 업소용 제로 355ml 24개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">코카콜라 업소용 제로 355ml 24개</h3>
+    <p class="rate none">리뷰 정보 없음</p>
+    
     <p class="pr"><b>12,900원</b></p>
     <p class="info">골드박스 특가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-113" href="https://link.coupang.com/a/jFlbaORJJs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="23240" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="11" data-status="active" data-free="0" data-rocket="0" aria-label="하이뮨 프로틴 밸런스 액티브 오리지널 250ml 18개 · 23,240원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="23240" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="12" data-status="active" data-free="0" aria-label="하이뮨 프로틴 밸런스 액티브 오리지널 250ml 18개 · 23,240원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb8228.webp" alt="하이뮨 프로틴 밸런스 액티브 오리지널 250ml 18개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">하이뮨 프로틴 밸런스 액티브 오리지널 250ml 18개</h3>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    
     <p class="pr"><b>23,240원</b></p>
-    <p class="info">파트너스 · 와우 23,240원</p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-114" href="https://link.coupang.com/a/jFlcDTx6gS" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="겨울" data-group="식품·기타" data-price="13420" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="12" data-status="active" data-free="0" data-rocket="0" aria-label="보몽드 극세사 뉴쏘울 누빔패드 크림베이지 · 13,420원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="겨울" data-cat="겨울" data-price="13420" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="13" data-status="active" data-free="0" aria-label="보몽드 극세사 뉴쏘울 누빔패드 크림베이지 · 13,420원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb85197.webp" alt="보몽드 극세사 뉴쏘울 누빔패드 크림베이지 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">보몽드 극세사 뉴쏘울 누빔패드 크림베이지</h3>
+    <p class="rate" aria-label="별점 4.5 · 리뷰 6,943건"><span class="stars" style="--pct:90%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.5</b> <span class="rv">리뷰 6,943건</span></p>
+    
     <p class="pr"><b>13,420원</b></p>
-    <p class="info">파트너스 · 와우 12,530원</p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-115" href="https://link.coupang.com/a/jFlBgJ3Lga" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="뷰티" data-group="생활" data-price="19900" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="13" data-status="active" data-free="0" data-rocket="0" aria-label="에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 세트 · 19,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="뷰티" data-cat="뷰티" data-price="19900" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="14" data-status="active" data-free="0" aria-label="에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 세트 · 19,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb65082.webp" alt="에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">에이지투웨니스 샤이닝드롭 에디션 핑크 팩트 세트</h3>
+    <p class="rate" aria-label="별점 4.5 · 리뷰 8,299건"><span class="stars" style="--pct:90%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.5</b> <span class="rv">리뷰 8,299건</span></p>
+    
     <p class="pr"><b>19,900원</b></p>
-    <p class="info">파트너스 · 와우 19,900원</p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-116" href="https://link.coupang.com/a/jFlr1zjpfM" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="5920" data-off="58" data-checked="2026-12-21T23:45:00+09:00" data-order="14" data-status="active" data-free="0" data-rocket="0" aria-label="아르누보 2027 레트로 벽걸이 달력 A3 · 5,920원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="5920" data-off="58" data-checked="2026-12-21T23:45:00+09:00" data-order="15" data-status="active" data-free="0" aria-label="아르누보 2027 레트로 벽걸이 달력 A3 · 5,920원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb82149.webp" alt="아르누보 2027 레트로 벽걸이 달력 A3 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-58%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 58퍼센트">58%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">아르누보 2027 레트로 벽걸이 달력 A3</h3>
-    <p class="pr"><b>5,920원</b><s>14,000원</s></p>
-    <p class="info">파트너스 · 와우 5,920원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 60건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 60건</span></p>
+    <p class="base-sm"><s>14,000원</s></p>
+    <p class="pr"><b>5,920원</b><span class="offpill">58%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-117" href="https://link.coupang.com/a/jFltdgZQOa" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="11900" data-off="25" data-checked="2026-12-21T23:45:00+09:00" data-order="15" data-status="active" data-free="0" data-rocket="0" aria-label="헤드앤숄더 애플 프레쉬 샴푸 1.2L · 11,900원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="11900" data-off="25" data-checked="2026-12-21T23:45:00+09:00" data-order="16" data-status="active" data-free="0" aria-label="헤드앤숄더 애플 프레쉬 샴푸 1.2L · 11,900원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb45250.webp" alt="헤드앤숄더 애플 프레쉬 샴푸 1.2L 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-25%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 25퍼센트">25%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">헤드앤숄더 애플 프레쉬 샴푸 1.2L</h3>
-    <p class="pr"><b>11,900원</b><s>15,900원</s></p>
-    <p class="info">파트너스 · 와우 11,900원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>15,900원</s></p>
+    <p class="pr"><b>11,900원</b><span class="offpill">25%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-118" href="https://link.coupang.com/a/jFlt67uGVo" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="16" data-status="active" data-free="0" data-rocket="0" aria-label="스카치브라이트 프리미엄 고무장갑 5개입 · 9,990원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="17" data-status="active" data-free="0" aria-label="스카치브라이트 프리미엄 고무장갑 5개입 · 9,990원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb6344.webp" alt="스카치브라이트 프리미엄 고무장갑 5개입 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">스카치브라이트 프리미엄 고무장갑 5개입</h3>
+    <p class="rate" aria-label="별점 4.5 · 리뷰 9,999+건"><span class="stars" style="--pct:90%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.5</b> <span class="rv">리뷰 9,999+건</span></p>
+    
     <p class="pr"><b>9,990원</b></p>
-    <p class="info">파트너스 · 와우 9,990원</p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-119" href="https://link.coupang.com/a/jFlwiEn6tg" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="17" data-status="active" data-free="0" data-rocket="0" aria-label="코멧 테이프 클리너 세트 · 9,990원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="9990" data-off="-1" data-checked="2026-12-21T23:45:00+09:00" data-order="18" data-status="active" data-free="0" aria-label="코멧 테이프 클리너 세트 · 9,990원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb14746.webp" alt="코멧 테이프 클리너 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
     
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">코멧 테이프 클리너 세트</h3>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    
     <p class="pr"><b>9,990원</b></p>
-    <p class="info">파트너스 · 와우 9,990원</p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-120" href="https://link.coupang.com/a/jFlDW7nnhs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-group="가전" data-price="52700" data-off="46" data-checked="2026-12-21T23:45:00+09:00" data-order="18" data-status="active" data-free="0" data-rocket="0" aria-label="타포 Tapo C230 홈카메라 · 52,700원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-cat="IT" data-price="52700" data-off="46" data-checked="2026-12-21T23:45:00+09:00" data-order="19" data-status="active" data-free="0" aria-label="타포 Tapo C230 홈카메라 · 52,700원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9089.webp" alt="타포 Tapo C230 홈카메라 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-46%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 46퍼센트">46%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">타포 Tapo C230 홈카메라</h3>
-    <p class="pr"><b>52,700원</b><s>96,900원</s></p>
-    <p class="info">파트너스 · 와우 52,700원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 998건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 998건</span></p>
+    <p class="base-sm"><s>96,900원</s></p>
+    <p class="pr"><b>52,700원</b><span class="offpill">46%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-121" href="https://link.coupang.com/a/jFlB2MUVpY" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-group="가전" data-price="60700" data-off="49" data-checked="2026-12-21T23:45:00+09:00" data-order="19" data-status="active" data-free="0" data-rocket="0" aria-label="샤오미 미밴드 11 · 60,700원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-cat="IT" data-price="60700" data-off="49" data-checked="2026-12-21T23:45:00+09:00" data-order="20" data-status="active" data-free="0" aria-label="샤오미 미밴드 11 · 60,700원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb78651.webp" alt="샤오미 미밴드 11 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-49%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 49퍼센트">49%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">샤오미 미밴드 11</h3>
-    <p class="pr"><b>60,700원</b><s>119,000원</s></p>
-    <p class="info">파트너스 · 와우 60,700원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 451건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 451건</span></p>
+    <p class="base-sm"><s>119,000원</s></p>
+    <p class="pr"><b>60,700원</b><span class="offpill">49%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-122" href="https://link.coupang.com/a/jFlDar7cTA" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="27200" data-off="62" data-checked="2026-12-21T23:45:00+09:00" data-order="20" data-status="active" data-free="0" data-rocket="0" aria-label="아토젯 클렌징 주방 핸디형 세트 · 27,200원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="27200" data-off="62" data-checked="2026-12-21T23:45:00+09:00" data-order="21" data-status="active" data-free="0" aria-label="아토젯 클렌징 주방 핸디형 세트 · 27,200원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb4080.webp" alt="아토젯 클렌징 주방 핸디형 세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-62%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 62퍼센트">62%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">아토젯 클렌징 주방 핸디형 세트</h3>
-    <p class="pr"><b>27,200원</b><s>71,800원</s></p>
-    <p class="info">파트너스 · 와우 27,200원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>71,800원</s></p>
+    <p class="pr"><b>27,200원</b><span class="offpill">62%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-123" href="https://link.coupang.com/a/jFlzeyd23U" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-group="가전" data-price="115800" data-off="42" data-checked="2026-12-21T23:45:00+09:00" data-order="21" data-status="active" data-free="0" data-rocket="0" aria-label="프리티케어 로봇청소기 C2 · 115,800원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-cat="IT" data-price="115800" data-off="42" data-checked="2026-12-21T23:45:00+09:00" data-order="22" data-status="active" data-free="0" aria-label="프리티케어 로봇청소기 C2 · 115,800원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9217.webp" alt="프리티케어 로봇청소기 C2 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-42%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 42퍼센트">42%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">프리티케어 로봇청소기 C2</h3>
-    <p class="pr"><b>115,800원</b><s>199,900원</s></p>
-    <p class="info">파트너스 · 와우 115,800원</p>
+    <p class="rate" aria-label="별점 4.5 · 리뷰 2,602건"><span class="stars" style="--pct:90%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.5</b> <span class="rv">리뷰 2,602건</span></p>
+    <p class="base-sm"><s>199,900원</s></p>
+    <p class="pr"><b>115,800원</b><span class="offpill">42%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-124" href="https://link.coupang.com/a/jFlEOfWSRw" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="IT" data-group="가전" data-price="1140000" data-off="38" data-checked="2026-12-21T23:45:00+09:00" data-order="22" data-status="active" data-free="0" data-rocket="0" aria-label="로보락 S9 MaxV Ultra 화이트 · 1,140,000원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="IT" data-cat="IT" data-price="1140000" data-off="38" data-checked="2026-12-21T23:45:00+09:00" data-order="23" data-status="active" data-free="0" aria-label="로보락 S9 MaxV Ultra 화이트 · 1,140,000원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb74810.webp" alt="로보락 S9 MaxV Ultra 화이트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-38%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 38퍼센트">38%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">로보락 S9 MaxV Ultra 화이트</h3>
-    <p class="pr"><b>1,140,000원</b><s>1,840,000원</s></p>
-    <p class="info">파트너스 · 와우 1,090,000원</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 1,907건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 1,907건</span></p>
+    <p class="base-sm"><s>1,840,000원</s></p>
+    <p class="pr"><b>1,140,000원</b><span class="offpill">38%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-125" href="https://link.coupang.com/a/jFlFy5iKqa" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="식품" data-group="식품·기타" data-price="39650" data-off="7" data-checked="2026-12-21T23:45:00+09:00" data-order="23" data-status="active" data-free="0" data-rocket="0" aria-label="나우푸드 울트라 오메가3 180정 · 39,650원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="식품" data-cat="식품" data-price="39650" data-off="7" data-checked="2026-12-21T23:45:00+09:00" data-order="24" data-status="active" data-free="0" aria-label="나우푸드 울트라 오메가3 180정 · 39,650원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb9392378613.webp" alt="나우푸드 울트라 오메가3 180정 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-7%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 7퍼센트">7%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">나우푸드 울트라 오메가3 180정</h3>
-    <p class="pr"><b>39,650원</b><s>42,640원</s></p>
+    <p class="rate none">리뷰 정보 없음</p>
+    <p class="base-sm"><s>42,640원</s></p>
+    <p class="pr"><b>39,650원</b><span class="offpill">7%</span></p>
     <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-126" href="https://link.coupang.com/a/jFlGK15Jme" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="coupang" data-cats="생활" data-group="생활" data-price="11990" data-off="40" data-checked="2026-12-21T23:45:00+09:00" data-order="24" data-status="active" data-free="0" data-rocket="1" aria-label="코멧 순백 3겹 롤화장지 30개입 · 11,990원 (쿠팡 · 새 창)">
+   data-platform="coupang" data-cats="생활" data-cat="생활" data-price="11990" data-off="40" data-checked="2026-12-21T23:45:00+09:00" data-order="25" data-status="active" data-free="0" aria-label="코멧 순백 3겹 롤화장지 30개입 · 11,990원 (쿠팡 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/gb261192458.webp" alt="코멧 순백 3겹 롤화장지 30개입 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-40%</span>
-    <span class="badge seller coupang">쿠팡</span>
+    <span class="badge off" aria-label="할인율 40퍼센트">40%</span>
+    <span class="src-chip coupang">쿠팡</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">코멧 순백 3겹 롤화장지 30개입</h3>
-    <p class="pr"><b>11,990원</b><s>19,900원</s></p>
-    <p class="info">로켓배송 · 파트너스 판매가</p>
+    <p class="rate" aria-label="별점 5 · 리뷰 9,999+건"><span class="stars" style="--pct:100%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">5</b> <span class="rv">리뷰 9,999+건</span></p>
+    <p class="base-sm"><s>19,900원</s></p>
+    <p class="pr"><b>11,990원</b><span class="offpill">40%</span></p>
+    <p class="info">파트너스 판매가</p>
+    <div class="cta"><span class="buybtn coupang">쿠팡에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-24" href="https://s.click.aliexpress.com/e/_c3lHhp93" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="aliexpress" data-cats="반려동물" data-group="식품·기타" data-price="1504" data-off="75" data-checked="2026-12-21T23:44:00+09:00" data-order="25" data-status="active" data-free="1" data-rocket="0" aria-label="소형견 미끄럼 방지 양말 4개입 (벨크로 고정) · 1,504원 (알리 · 새 창)">
+   data-platform="aliexpress" data-cats="반려동물" data-cat="반려동물" data-price="1504" data-off="75" data-checked="2026-12-21T23:44:00+09:00" data-order="26" data-status="active" data-free="1" aria-label="소형견 미끄럼 방지 양말 4개입 (벨크로 고정) · 1,504원 (알리 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/ali-dog-socks.webp" alt="소형견 미끄럼 방지 양말 4개입 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-75%</span>
-    <span class="badge seller aliexpress">알리</span>
+    <span class="badge off" aria-label="할인율 75퍼센트">75%</span>
+    <span class="src-chip aliexpress">알리</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">소형견 미끄럼 방지 양말 4개입 (벨크로 고정)</h3>
-    <p class="pr"><b>1,504원</b><s>6,039원</s></p>
+    <p class="rate none">리뷰 정보 없음</p>
+    <p class="base-sm"><s>6,039원</s></p>
+    <p class="pr"><b>1,504원</b><span class="offpill">75%</span></p>
     <p class="info">무료배송 · 12/28~31 도착</p>
+    <div class="cta"><span class="buybtn aliexpress">알리에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-25" href="https://s.click.aliexpress.com/e/_c43Qzhcp" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="aliexpress" data-cats="반려동물 겨울" data-group="식품·기타" data-price="3934" data-off="78" data-checked="2026-12-21T23:45:00+09:00" data-order="26" data-status="active" data-free="1" data-rocket="0" aria-label="전기 없는 보온 매트 61x45cm (자가 발열 플리스) · 3,934원 (알리 · 새 창)">
+   data-platform="aliexpress" data-cats="반려동물 겨울" data-cat="반려동물" data-price="3934" data-off="78" data-checked="2026-12-21T23:45:00+09:00" data-order="27" data-status="active" data-free="1" aria-label="전기 없는 보온 매트 61x45cm (자가 발열 플리스) · 3,934원 (알리 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/ali-warm-mat.webp" alt="전기 없는 자가 발열 반려동물 보온 매트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-78%</span>
-    <span class="badge seller aliexpress">알리</span>
+    <span class="badge off" aria-label="할인율 78퍼센트">78%</span>
+    <span class="src-chip aliexpress">알리</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">전기 없는 보온 매트 61x45cm (자가 발열 플리스)</h3>
-    <p class="pr"><b>3,934원</b><s>17,882원</s></p>
+    <p class="rate" aria-label="별점 4.3 · 리뷰 11건"><span class="stars" style="--pct:86%" aria-hidden="true"><b>★★★★★</b></span> <b class="rvscore">4.3</b> <span class="rv">리뷰 11건</span></p>
+    <p class="base-sm"><s>17,882원</s></p>
+    <p class="pr"><b>3,934원</b><span class="offpill">78%</span></p>
     <p class="info">무료배송 · 12/28~1/4 도착</p>
+    <div class="cta"><span class="buybtn aliexpress">알리에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-26" href="https://s.click.aliexpress.com/e/_c4MKTTjJ" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="aliexpress" data-cats="반려동물 겨울" data-group="식품·기타" data-price="3200" data-off="49" data-checked="2026-12-21T23:46:00+09:00" data-order="27" data-status="active" data-free="1" data-rocket="0" aria-label="강아지 넥워머 (얇은 스카프형) · 3,200원 (알리 · 새 창)">
+   data-platform="aliexpress" data-cats="반려동물 겨울" data-cat="반려동물" data-price="3200" data-off="49" data-checked="2026-12-21T23:46:00+09:00" data-order="28" data-status="active" data-free="1" aria-label="강아지 넥워머 (얇은 스카프형) · 3,200원 (알리 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/ali-dog-neckwarmer.webp" alt="강아지 넥워머 스카프형 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-49%</span>
-    <span class="badge seller aliexpress">알리</span>
+    <span class="badge off" aria-label="할인율 49퍼센트">49%</span>
+    <span class="src-chip aliexpress">알리</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">강아지 넥워머 (얇은 스카프형)</h3>
-    <p class="pr"><b>3,200원</b><s>6,391원</s></p>
+    <p class="rate none">리뷰 정보 없음</p>
+    <p class="base-sm"><s>6,391원</s></p>
+    <p class="pr"><b>3,200원</b><span class="offpill">49%</span></p>
     <p class="info">무료배송 · 12/28~31 도착</p>
+    <div class="cta"><span class="buybtn aliexpress">알리에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n01" href="https://brandconnect.naver.com/affiliates/1018193119022803?channelProductNo=5059571514&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAEtku868KiSjHtrzE0" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="생활" data-group="생활" data-price="69000" data-off="22" data-checked="2026-12-22T08:12:00+09:00" data-order="28" data-status="active" data-free="0" data-rocket="0" aria-label="슬립라인 경추베개 — 목디스크·거북목 기능성 베개 · 69,000원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="생활" data-cat="생활" data-price="69000" data-off="22" data-checked="2026-12-22T08:12:00+09:00" data-order="29" data-status="active" data-free="0" aria-label="슬립라인 경추베개 — 목디스크·거북목 기능성 베개 · 69,000원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n01.webp" alt="슬립라인 경추베개 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-22%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 22퍼센트">22%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">슬립라인 경추베개 — 목디스크·거북목 기능성 베개</h3>
-    <p class="pr"><b>69,000원</b><s>89,000원</s></p>
+    <p class="rate" aria-label="리뷰 5,568건"><span class="rv">리뷰 5,568건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>89,000원</s></p>
+    <p class="pr"><b>69,000원</b><span class="offpill">22%</span></p>
     <p class="info">리뷰 5,568 · 배송비 3,000원</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n02" href="https://brandconnect.naver.com/affiliates/1018193119022797?channelProductNo=13814131092&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAM3YumUgwsw8LI4Y3w" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="뷰티" data-group="생활" data-price="19900" data-off="55" data-checked="2026-12-22T08:12:00+09:00" data-order="29" data-status="active" data-free="1" data-rocket="0" aria-label="판테놀 5% PDRN 리쥬잇 장벽 크림 50ml · 19,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="뷰티" data-cat="뷰티" data-price="19900" data-off="55" data-checked="2026-12-22T08:12:00+09:00" data-order="30" data-status="active" data-free="1" aria-label="판테놀 5% PDRN 리쥬잇 장벽 크림 50ml · 19,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n02.webp" alt="판테놀 PDRN 리쥬잇 장벽 크림 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-55%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 55퍼센트">55%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">판테놀 5% PDRN 리쥬잇 장벽 크림 50ml</h3>
-    <p class="pr"><b>19,900원</b><s>45,000원</s></p>
+    <p class="rate" aria-label="리뷰 61건"><span class="rv">리뷰 61건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>45,000원</s></p>
+    <p class="pr"><b>19,900원</b><span class="offpill">55%</span></p>
     <p class="info">리뷰 61 · 무료배송</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n03" href="https://brandconnect.naver.com/affiliates/1022783737509926?channelProductNo=7286934244&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAGyVcrkWQteIb59Zfs" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="15900" data-off="63" data-checked="2026-12-22T08:12:00+09:00" data-order="30" data-status="active" data-free="0" data-rocket="0" aria-label="퍼플펫 강아지 딥슬립 방석 (중형) · 15,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-cat="겨울" data-price="15900" data-off="63" data-checked="2026-12-22T08:12:00+09:00" data-order="31" data-status="active" data-free="0" aria-label="퍼플펫 강아지 딥슬립 방석 (중형) · 15,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n03.webp" alt="퍼플펫 강아지 딥슬립 방석 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-63%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 63퍼센트">63%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">퍼플펫 강아지 딥슬립 방석 (중형)</h3>
-    <p class="pr"><b>15,900원</b><s>44,000원</s></p>
+    <p class="rate" aria-label="리뷰 1,639건"><span class="rv">리뷰 1,639건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>44,000원</s></p>
+    <p class="pr"><b>15,900원</b><span class="offpill">63%</span></p>
     <p class="info">리뷰 1,639 · 배송비 3,000원</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n04" href="https://brandconnect.naver.com/affiliates/1022783737509927?channelProductNo=7095169000&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAGm56_oQycHfOw3aDA" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="16900" data-off="43" data-checked="2026-12-22T08:12:00+09:00" data-order="31" data-status="active" data-free="0" data-rocket="0" aria-label="강아지 이불 블랭킷 (곰돌이 푸푸블랭킷 블루) · 16,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-cat="겨울" data-price="16900" data-off="43" data-checked="2026-12-22T08:12:00+09:00" data-order="32" data-status="active" data-free="0" aria-label="강아지 이불 블랭킷 (곰돌이 푸푸블랭킷 블루) · 16,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n04.webp" alt="강아지 이불 블랭킷 곰돌이 푸푸블랭킷 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-43%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 43퍼센트">43%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">강아지 이불 블랭킷 (곰돌이 푸푸블랭킷 블루)</h3>
-    <p class="pr"><b>16,900원</b><s>30,000원</s></p>
+    <p class="rate" aria-label="리뷰 116건"><span class="rv">리뷰 116건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>30,000원</s></p>
+    <p class="pr"><b>16,900원</b><span class="offpill">43%</span></p>
     <p class="info">리뷰 116 · 배송비 3,000원</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n05" href="https://brandconnect.naver.com/affiliates/1022783737509928?channelProductNo=9315830716&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAIrREu8H8Bys9Z6Nwg" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="42900" data-off="28" data-checked="2026-12-22T08:12:00+09:00" data-order="32" data-status="active" data-free="1" data-rocket="0" aria-label="[N배송] 울리 몽셸 강아지 패딩 겨울옷 · 42,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-cat="겨울" data-price="42900" data-off="28" data-checked="2026-12-22T08:12:00+09:00" data-order="33" data-status="active" data-free="1" aria-label="[N배송] 울리 몽셸 강아지 패딩 겨울옷 · 42,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n05.webp" alt="울리 몽셸 강아지 패딩 겨울옷 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-28%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 28퍼센트">28%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">[N배송] 울리 몽셸 강아지 패딩 겨울옷</h3>
-    <p class="pr"><b>42,900원</b><s>59,900원</s></p>
+    <p class="rate" aria-label="리뷰 3,089건"><span class="rv">리뷰 3,089건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>59,900원</s></p>
+    <p class="pr"><b>42,900원</b><span class="offpill">28%</span></p>
     <p class="info">리뷰 3,089 · 무료배송</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n06" href="https://brandconnect.naver.com/affiliates/1022783737509924?channelProductNo=13031693118&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAMIv9s-8mO-fAa5MmE" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="겨울" data-group="식품·기타" data-price="36900" data-off="57" data-checked="2026-12-22T08:12:00+09:00" data-order="33" data-status="active" data-free="1" data-rocket="0" aria-label="[선물세트] 펫세븐 강아지 영양 간식·영양제 3종 · 36,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="겨울" data-cat="겨울" data-price="36900" data-off="57" data-checked="2026-12-22T08:12:00+09:00" data-order="34" data-status="active" data-free="1" aria-label="[선물세트] 펫세븐 강아지 영양 간식·영양제 3종 · 36,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n06.webp" alt="펫세븐 강아지 영양 간식·영양제 선물세트 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-57%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 57퍼센트">57%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">[선물세트] 펫세븐 강아지 영양 간식·영양제 3종</h3>
-    <p class="pr"><b>36,900원</b><s>86,000원</s></p>
+    <p class="rate" aria-label="리뷰 24건"><span class="rv">리뷰 24건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>86,000원</s></p>
+    <p class="pr"><b>36,900원</b><span class="offpill">57%</span></p>
     <p class="info">리뷰 24 · 무료배송</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n07" href="https://brandconnect.naver.com/affiliates/1022574848191009?channelProductNo=9454873228&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAIzjeqMmGHJYKNuU0w" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="12500" data-off="58" data-checked="2026-12-22T08:12:00+09:00" data-order="34" data-status="active" data-free="0" data-rocket="0" aria-label="펫어스 강아지고구마·닭가슴살 건조 사사미 1kg · 12,500원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-cat="반려동물" data-price="12500" data-off="58" data-checked="2026-12-22T08:12:00+09:00" data-order="35" data-status="active" data-free="0" aria-label="펫어스 강아지고구마·닭가슴살 건조 사사미 1kg · 12,500원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n07.webp" alt="펫어스 강아지 고구마·닭가슴살 사사미 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-58%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 58퍼센트">58%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">펫어스 강아지고구마·닭가슴살 건조 사사미 1kg</h3>
-    <p class="pr"><b>12,500원</b><s>30,000원</s></p>
+    <p class="rate" aria-label="리뷰 2,022건"><span class="rv">리뷰 2,022건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>30,000원</s></p>
+    <p class="pr"><b>12,500원</b><span class="offpill">58%</span></p>
     <p class="info">리뷰 2,022 · 배송비 3,000원</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n08" href="https://brandconnect.naver.com/affiliates/1022574848191011?channelProductNo=11754877713&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAK8pTMRVTHfKKBJPXw" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="19900" data-off="53" data-checked="2026-12-22T08:12:00+09:00" data-order="35" data-status="active" data-free="1" data-rocket="0" aria-label="펫세븐 육포 져키 연어 오메가3 4츄×12봉 · 19,900원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-cat="반려동물" data-price="19900" data-off="53" data-checked="2026-12-22T08:12:00+09:00" data-order="36" data-status="active" data-free="1" aria-label="펫세븐 육포 져키 연어 오메가3 4츄×12봉 · 19,900원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n08.webp" alt="펫세븐 육포 져키 연어 오메가3 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-53%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 53퍼센트">53%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">펫세븐 육포 져키 연어 오메가3 4츄×12봉</h3>
-    <p class="pr"><b>19,900원</b><s>43,000원</s></p>
+    <p class="rate" aria-label="리뷰 1,322건"><span class="rv">리뷰 1,322건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>43,000원</s></p>
+    <p class="pr"><b>19,900원</b><span class="offpill">53%</span></p>
     <p class="info">리뷰 1,322 · 무료배송</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n09" href="https://brandconnect.naver.com/affiliates/1022574848191012?channelProductNo=12006581838&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAALLpeZOH1nrBgzRIxE" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="30000" data-off="15" data-checked="2026-12-22T08:12:00+09:00" data-order="36" data-status="active" data-free="0" data-rocket="0" aria-label="펫러닝 국내산 닭가슴살 개별포장 대용량 · 30,000원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-cat="반려동물" data-price="30000" data-off="15" data-checked="2026-12-22T08:12:00+09:00" data-order="37" data-status="active" data-free="0" aria-label="펫러닝 국내산 닭가슴살 개별포장 대용량 · 30,000원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n09.webp" alt="펫러닝 국내산 닭가슴살 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-15%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 15퍼센트">15%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">펫러닝 국내산 닭가슴살 개별포장 대용량</h3>
-    <p class="pr"><b>30,000원</b><s>35,300원</s></p>
+    <p class="rate" aria-label="리뷰 1,374건"><span class="rv">리뷰 1,374건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>35,300원</s></p>
+    <p class="pr"><b>30,000원</b><span class="offpill">15%</span></p>
     <p class="info">리뷰 1,374 · 배송비 3,000원</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n10" href="https://brandconnect.naver.com/affiliates/1022783737509923?channelProductNo=13649004205&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAMti0atDq6Uygv5l_Q" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="32500" data-off="16" data-checked="2026-12-22T08:12:00+09:00" data-order="37" data-status="active" data-free="0" data-rocket="0" aria-label="닥터바이 지중해 오븐베이크 소형견 사료 · 32,500원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-cat="반려동물" data-price="32500" data-off="16" data-checked="2026-12-22T08:12:00+09:00" data-order="38" data-status="active" data-free="0" aria-label="닥터바이 지중해 오븐베이크 소형견 사료 · 32,500원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n10.webp" alt="닥터바이 지중해 오븐베이크 소형견 사료 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-16%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 16퍼센트">16%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">닥터바이 지중해 오븐베이크 소형견 사료</h3>
-    <p class="pr"><b>32,500원</b><s>39,000원</s></p>
+    <p class="rate" aria-label="리뷰 1,218건"><span class="rv">리뷰 1,218건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>39,000원</s></p>
+    <p class="pr"><b>32,500원</b><span class="offpill">16%</span></p>
     <p class="info">리뷰 1,218 · 배송비 3,500원</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n11" href="https://brandconnect.naver.com/affiliates/1017849663031465?channelProductNo=10573369565&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNShYAA523WgddoAAAAAJ2ONDdJJA9Nw8fyZE" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="53000" data-off="11" data-checked="2026-12-22T08:12:00+09:00" data-order="38" data-status="active" data-free="1" data-rocket="0" aria-label="포켄스 덴티페어리 벌크팩 1.02kg 덴탈껌 · 53,000원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-cat="반려동물" data-price="53000" data-off="11" data-checked="2026-12-22T08:12:00+09:00" data-order="39" data-status="active" data-free="1" aria-label="포켄스 덴티페어리 벌크팩 1.02kg 덴탈껌 · 53,000원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n11.webp" alt="포켄스 덴티페어리 덴탈껌 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-11%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 11퍼센트">11%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">포켄스 덴티페어리 벌크팩 1.02kg 덴탈껌</h3>
-    <p class="pr"><b>53,000원</b><s>60,000원</s></p>
+    <p class="rate" aria-label="리뷰 2,142건"><span class="rv">리뷰 2,142건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>60,000원</s></p>
+    <p class="pr"><b>53,000원</b><span class="offpill">11%</span></p>
     <p class="info">리뷰 2,142 · 무료배송</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
 <a class="card" id="deal-n12" href="https://brandconnect.naver.com/affiliates/1022575197435744?channelProductNo=4599612368&amp;ac=crtshp&amp;cid=1017835745140128&amp;t=AWsNSgwAA523WgddoAAAAAESKIPQofLaasdOHnM" target="_blank" rel="noopener noreferrer sponsored"
-   data-platform="naver" data-cats="반려동물" data-group="식품·기타" data-price="18400" data-off="38" data-checked="2026-12-22T08:12:00+09:00" data-order="39" data-status="active" data-free="0" data-rocket="0" aria-label="유봉펫 H형 앞섬방지 하네스 소형견 가슴줄 XS · 18,400원 (네이버 · 새 창)">
+   data-platform="naver" data-cats="반려동물" data-cat="반려동물" data-price="18400" data-off="38" data-checked="2026-12-22T08:12:00+09:00" data-order="40" data-status="active" data-free="0" aria-label="유봉펫 H형 앞섬방지 하네스 소형견 가슴줄 XS · 18,400원 (네이버 · 새 창)">
   <figure class="thumb">
     <img src="/assets/hotdeal/nv-n12.webp" alt="유봉펫 H형 앞섬방지 하네스 상품 이미지" width="480" height="480" loading="lazy" decoding="async">
-    <span class="badge off">-38%</span>
-    <span class="badge seller naver">네이버</span>
+    <span class="badge off" aria-label="할인율 38퍼센트">38%</span>
+    <span class="src-chip naver">네이버</span>
+    <p class="stale-b stale-note">현재가 미확인</p>
   </figure>
   <div class="body">
     <h3 class="tit">유봉펫 H형 앞섬방지 하네스 소형견 가슴줄 XS</h3>
-    <p class="pr"><b>18,400원</b><s>29,900원</s></p>
+    <p class="rate" aria-label="리뷰 4,979건"><span class="rv">리뷰 4,979건 <span class="rvnote">(12/13 기준)</span></span></p>
+    <p class="base-sm"><s>29,900원</s></p>
+    <p class="pr"><b>18,400원</b><span class="offpill">38%</span></p>
     <p class="info">리뷰 4,979 · 배송비 3,000원</p>
+    <div class="cta"><span class="buybtn naver">네이버에서 보기 <i>→</i></span></div>
   </div>
 </a>
   </section>
@@ -843,7 +1288,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   <section class="toss" id="toss" aria-label="토스쇼핑 선착순특가">
     <p class="tl">토스쇼핑 선착순특가 · 하루특가</p>
     <p class="td">광고 · 이 영역은 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 하루특가·선착순특가는 매일 0시에 바뀌며 개별 가격은 토스 앱에서 확인합니다.</p>
-    <a href="https://toss.shopping/_m/BNgoJEhv" target="_blank" rel="noopener noreferrer sponsored">토스쇼핑 오늘의 특가 보기 →</a>
+    <a href="https://toss.shopping/_m/BNgoJEhv" target="_blank" rel="noopener noreferrer sponsored">토스쇼핑 특가 보기 →</a>
   </section>
 
   <details class="notice" id="policy">
@@ -1154,6 +1599,26 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
+  <section class="trust" id="trust" aria-label="신뢰 안내 · 제휴 고지">
+    <h2><span class="ic" aria-hidden="true">🛡️</span> 확인 · 신뢰 안내</h2>
+    <div class="trust-notice">
+      <span class="ti" aria-hidden="true">i</span>
+      <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    <p class="trust-other">이 페이지에는 네이버 쇼핑커넥트 · 토스쇼핑 쉐어링크 · 알리익스프레스 어필리에이트 제휴 링크도 포함되며, 구매가 발생하면 각 플랫폼의 활동 기준에 따라 일정액의 수수료를 제공받습니다.</p>
+    <ul class="trust-list">
+      <li><b>가격·재고 변동</b> 표시 가격·할인율은 확인 시점 기준이고 실제 판매가·재고는 판매처 페이지가 우선입니다. 가격 확인일로부터 3일 이상 지난 상품에는 <span class="stale-b">현재가 미확인</span> 배지를 붙였습니다.</li>
+      <li><b>확인일 기준</b> 이 페이지 41건의 가격 확인 시각은 12/21~12/22 KST입니다. 결제 전 판매처 페이지에서 현재가를 다시 확인하세요.</li>
+      <li><b>가격 표기</b> 취소선 정가는 판매처에 표기된 정가(기준가)이고 할인율·아낌 금액은 정가 대비 차이입니다. 별점·리뷰 수는 확인 당시 판매 페이지에 표시된 값만 적었습니다.</li>
+    </ul>
+    <nav class="trust-links" aria-label="사이트 안내 페이지">
+      <a href="/about">About · 사이트 소개</a>
+      <a href="/contact">Contact · 문의</a>
+      <a href="/privacy">Privacy · 개인정보처리방침</a>
+      <a href="/terms">Terms · 이용약관</a>
+    </nav>
+  </section>
+
   <footer>
     <div class="fl">
       <a href="/about">사이트 소개</a>
@@ -1168,12 +1633,25 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 </div>
 
 <script>
+
 (function () {
   var grid = document.getElementById('grid');
+  var STALE_DAYS = 3;
+  var DAY = 86400000;
+  function kstDayNum(ms) {
+    var k = new Date(ms + 9 * 3600000);
+    return Math.floor(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) / DAY);
+  }
+  function isStale(iso) {
+    var t = Date.parse(iso || '');
+    if (isNaN(t)) return false;
+    return (kstDayNum(Date.now()) - kstDayNum(t)) >= STALE_DAYS;
+  }
   if (!grid) return;
+
   var nodes = [].slice.call(grid.querySelectorAll('a.card'));
   var sellerNames = { all: '전체', coupang: '쿠팡', naver: '네이버', aliexpress: '알리' };
-  var state = { seller: 'all', group: 'all', sort: 'disc', terms: [], free: false, rocket: false, hideEnded: true };
+  var state = { seller: 'all', cat: 'all', sort: 'disc', terms: [], free: false, hideEnded: true };
   var res = document.getElementById('res');
   var empty = document.getElementById('empty');
   var sellerBtns = [].slice.call(document.querySelectorAll('#sellerTabs .tab'));
@@ -1181,37 +1659,65 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
   var sortSel = document.getElementById('sortSel');
   var qEl = document.getElementById('q');
   var fFree = document.getElementById('fFree');
-  var fRocket = document.getElementById('fRocket');
   var fHide = document.getElementById('fHideEnded');
+
+  /* ---- '현재가 미확인' 배지: 확인일로부터 3일 이상 지난 상품에 노출 (클라이언트 현재 날짜 기준) ---- */
+  function refreshStale() {
+    /* 그리드 카드 41건 = 상품 41건(대표 특가 포함). 히어로는 같은 상품의 강조 카드라 중복 집계하지 않는다. */
+    var all = nodes.slice();
+    var n = 0, total = 0;
+    all.forEach(function (el) {
+      if (!el) return;
+      total++;
+      var s = isStale(el.getAttribute('data-checked'));
+      el.classList.toggle('is-stale', s);
+      var note = el.querySelector('.stale-note');
+      if (note) note.hidden = !s;
+      if (s) n++;
+    });
+    var hero = document.querySelector('.hero-card');
+    if (hero) {
+      var hs = isStale(hero.getAttribute('data-checked'));
+      hero.classList.toggle('is-stale', hs);
+      var hnote = hero.querySelector('.stale-note');
+      if (hnote) hnote.hidden = !hs;
+    }
+    var cnt = document.getElementById('staleCount');
+    if (cnt) cnt.textContent = String(n);
+    var bar = document.getElementById('staleBar');
+    if (bar) bar.hidden = n === 0;
+    var tot = document.getElementById('staleTotal');
+    if (tot) tot.textContent = String(total);
+  }
+  refreshStale();
 
   var infos = nodes.map(function (el, i) {
     var g = function (a) { return el.getAttribute(a) || ''; };
     var tit = el.querySelector('.tit');
     var info = el.querySelector('.info');
+    var rate = el.querySelector('.rate');
     var title = tit ? (tit.textContent || '').replace(/\s+/g, ' ').trim() : '';
-    var hay = [title, info ? info.textContent : '', g('data-platform'), sellerNames[g('data-platform')] || '', g('data-cats'), g('data-group')].join(' ').toLowerCase();
+    var hay = [title, info ? info.textContent : '', rate ? rate.textContent : '', g('data-platform'), sellerNames[g('data-platform')] || '', g('data-cats'), g('data-cat')].join(' ').toLowerCase();
     var ts = Date.parse(g('data-checked'));
     return {
       el: el,
       platform: g('data-platform') || 'coupang',
       cats: g('data-cats').split(/\s+/).filter(Boolean),
-      group: g('data-group') || '',
+      cat: g('data-cat') || '',
       price: parseFloat(g('data-price')) || 0,
       off: g('data-off') !== '' ? parseFloat(g('data-off')) : -1,
       ts: isNaN(ts) ? 0 : ts,
       order: parseInt(g('data-order') || i, 10),
       status: g('data-status') || 'active',
       free: g('data-free') === '1',
-      rocket: g('data-rocket') === '1',
       hay: hay
     };
   });
 
   function passes(d) {
     if (state.seller !== 'all' && d.platform !== state.seller) return false;
-    if (state.group !== 'all' && d.group !== state.group) return false;
+    if (state.cat !== 'all' && d.cat !== state.cat) return false;
     if (state.free && !d.free) return false;
-    if (state.rocket && !d.rocket) return false;
     if (state.hideEnded && (d.status === 'ended' || d.status === 'soldout' || d.status === 'sold_out')) return false;
     if (state.terms.length) {
       for (var i = 0; i < state.terms.length; i++) {
@@ -1231,7 +1737,6 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
       if (b.ts !== a.ts) return b.ts - a.ts;
       return a.order - b.order;
     }
-    // 할인율순(기본) — 할인율 없는 상품은 뒤로
     var ao = a.off < 0 ? -1 : a.off;
     var bo = b.off < 0 ? -1 : b.off;
     if (bo !== ao) return bo - ao;
@@ -1241,15 +1746,13 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
   function apply() {
     var vis = infos.filter(passes).sort(cmp);
-    infos.forEach(function (d) {
-      d.el.hidden = true;
-    });
+    infos.forEach(function (d) { d.el.hidden = true; });
     vis.forEach(function (d, i) {
       d.el.hidden = false;
       d.el.style.order = String(i);
     });
     var parts = [];
-    if (state.group !== 'all') parts.push(state.group);
+    if (state.cat !== 'all') parts.push(state.cat);
     if (state.seller !== 'all') parts.push(sellerNames[state.seller]);
     res.textContent = (parts.length ? parts.join(' · ') + ' ' : '전체 ') + vis.length + '건';
     empty.hidden = vis.length > 0;
@@ -1269,7 +1772,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
   catBtns.forEach(function (b) {
     b.addEventListener('click', function () {
-      state.group = b.getAttribute('data-cat') || 'all';
+      state.cat = b.getAttribute('data-cat') || 'all';
       catBtns.forEach(function (x) {
         var on = x === b;
         x.classList.toggle('on', on);
@@ -1289,10 +1792,19 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
     apply();
   });
   if (fFree) fFree.addEventListener('change', function () { state.free = fFree.checked; apply(); });
-  if (fRocket) fRocket.addEventListener('change', function () { state.rocket = fRocket.checked; apply(); });
   if (fHide) fHide.addEventListener('change', function () { state.hideEnded = fHide.checked; apply(); });
 
-  // 이미지 로딩 실패 → 베이지 플레이스홀더
+  /* 모바일 검색 아이콘 → 상세 필터 열고 검색창 포커스 */
+  var msearch = document.getElementById('msearchBtn');
+  var adv = document.getElementById('adv');
+  if (msearch) msearch.addEventListener('click', function () {
+    if (adv) adv.open = true;
+    if (qEl) {
+      try { qEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      setTimeout(function () { qEl.focus(); }, 60);
+    }
+  });
+
   grid.addEventListener('error', function (e) {
     var t = e.target;
     if (t && t.tagName === 'IMG') {
@@ -1307,6 +1819,7 @@ footer .fine { margin-top:6px; color:#b9ad9a; font-size:10px; }
 
   apply();
 })();
+
 </script>
 </body>
 </html>

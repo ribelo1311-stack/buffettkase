@@ -326,6 +326,12 @@ footer .links a:hover{border-color:#c9d2e4}
   color:#065f46;background:rgba(236,253,245,.96);border:1px solid #a7f3d0;padding:3px 8px;border-radius:8px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(4px)}
 .pet .st.res{color:#9f1239;background:rgba(255,241,243,.97);border-color:#fecdd3}
+/* 2026-12-30: D-day 재계산 — 마감 지난 카드 흐림 + 임박 표시 */
+.pet.ended{opacity:.55}
+.pet.ended .ph img{filter:grayscale(.45)}
+.pet .st.d1{color:#9f1239;background:rgba(255,241,243,.97);border-color:#fecdd3}
+.pet .st.ended{color:#64748b;background:#f1f5f9;border-color:#cbd5e1}
+.lostcard.ended{opacity:.6}
 .pet .ptitle{font-size:11.5px;color:#5b6579;line-height:1.45;font-weight:700;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pet.paw h3{color:#0f172a}
@@ -425,7 +431,7 @@ body{padding-bottom:58px}
   <!-- ================= HERO ================= -->
   <section class="hero">
     <h1>전국에서 <em>평생 가족</em>을 기다리는 아이들</h1>
-    <p class="lead">강아지·고양이만 골라, 2026-12-27(일) 05시 기준 최신 공고로 다시 채웠습니다 — 임보·구조 공고 <b>16건</b>(PAWARDING, 공고 12/16~1/1)과 포데이 보호소 공고중 <b>20마리</b>(평택 16 · 화성 · 고양 · 서울 2)까지 <b>36건</b>입니다. 공고가 끝난 아이 10건(12/22~12/24 마감 등)은 모두 내렸고, 피·상처·피부병 등 보기 거북하거나 다친 사진의 아이는 올리지 않았습니다. 지금 공고중인 아이만 남겼으며, 사진은 전부 각 보호소가 올린 실제 공고 사진이고 카드마다 그 보호소 직통 전화와 원문 공고 링크를 붙였습니다. <b>사지 말고 입양해 주세요.</b></p>
+    <p class="lead">강아지·고양이만 골라, 2026-12-27(일) 05시 기준 최신 공고로 다시 채웠습니다 — 임보·구조 공고 <b>16건</b>(PAWARDING, 공고 12/16~1/1)과 포데이 보호소 공고 <b>20마리</b>(평택 16 · 화성 · 고양 · 서울 2)까지 <b>36건</b>입니다. 공고가 끝난 아이 10건(12/22~12/24 마감)은 동기화 때 내렸고, 오늘(2026-12-30) 기준 마감이 지난 공고 <b id="endedCount">12</b>건은 '공고 종료'로 표시했습니다 — D-day는 화면에서 오늘 날짜(KST) 기준으로 자동 계산됩니다. 피·상처·피부병 등 보기 거북하거나 다친 사진의 아이는 올리지 않았습니다. 사진은 전부 각 보호소가 올린 실제 공고 사진이고 카드마다 그 보호소 직통 전화와 원문 공고 링크를 붙였습니다. <b>사지 말고 입양해 주세요.</b></p>
     <div class="statrow">
       <div class="stat"><div class="k">임보·구조 공고 · 전국</div><div class="v">16<small>건</small></div></div>
       <div class="stat hot"><div class="k">보호소 오늘·내일 마감</div><div class="v"><span id="statNear">0</span><small>마리</small></div></div>
@@ -435,6 +441,7 @@ body{padding-bottom:58px}
     <div class="syncbar">
       <span><i class="dot"></i>포데이 · 국가동물보호정보시스템 <b>2026-12-27 05:07 동기화</b></span>
       <span>PAWARDING 전국 보호소공고 <b>2026-12-27 05:20 확인</b> · 원문 등록일 표기</span>
+      <span>D-day는 오늘(KST) 기준 자동 계산 · 마감 지난 공고는 <b>공고 종료</b>로 표시</span>
       <a class="call" href="tel:03180248080">📞 평택시 동물보호센터 031-8024-8080</a>
     </div>
   </section>
@@ -472,11 +479,11 @@ body{padding-bottom:58px}
     <div class="lostcard">
       <div class="ph"><img src="assets/pets/441391202602287_1200.webp" alt="평택 비전동 문화촌로에서 구조된 흰색 말티즈 암컷 실사진" loading="lazy" onerror="this.onerror=null;this.src='https://img.pawday.kr/441391202602287/1/w1200.webp'"></div>
       <div class="body">
-        <span class="tag">🚨 12월 21일 구조 · 공고중 (D-4)</span>
+        <span class="tag" data-base="🚨 12월 21일 구조">🚨 12월 21일 구조 · 공고중 (D-1)</span>
         <h3>비전동 문화촌로에서 구조된 말티즈 — 가족을 찾습니다</h3>
         <p>2026년 12월 21일 평택시 비전동 문화촌로 11번길 15-11에서 구조된 말티즈입니다. 암컷, 약 3살(2023년생 추정), 2.7kg, 흰색 털이고 중성화는 아직입니다. 같은 곳에서 함께 구조된 아이가 한 마리 더 있습니다(공고번호 경기-평택-2026-00883). 보호소 기록은 "말티폼, 3세 이상 추정, 2두 동시입소, 공고 중 반환 외 문의 X, 공고 마지막 날 9시부터 유선 접수"입니다. 가족을 찾고 있을 수 있어 목격·제보를 기다립니다.</p>
         <div class="kv">
-          <span>공고번호 경기-평택-2026-00882</span><span>공고 마감 2026. 12. 31. <b class="lostDday" data-nend="2026. 12. 31." style="font-weight:900">(D-4)</b></span><span>평택시 동물보호센터(청북) · 공고중</span><span>중성화 전</span>
+          <span>공고번호 경기-평택-2026-00882</span><span>공고 마감 2026. 12. 31. <b class="lostDday" data-nend="2026. 12. 31." style="font-weight:900">(D-1)</b></span><span class="lostStatus" data-base="평택시 동물보호센터(청북) · 공고중">평택시 동물보호센터(청북) · 공고중</span><span>중성화 전</span>
         </div>
         <div class="acts">
           <a class="p" href="https://pawday.kr/animals/441391202602287" target="_blank" rel="noopener">포데이 상세·사진 보기 ↗</a>
@@ -487,11 +494,11 @@ body{padding-bottom:58px}
     <div class="lostcard">
       <div class="ph"><img src="assets/pets/441391202602288_1200.webp" alt="평택 비전동 문화촌로에서 함께 구조된 흰색 말티즈 수컷 실사진" loading="lazy" onerror="this.onerror=null;this.src='https://img.pawday.kr/441391202602288/1/w1200.webp'"></div>
       <div class="body">
-        <span class="tag">🚨 12월 21일 구조 · 공고중 (D-4)</span>
+        <span class="tag" data-base="🚨 12월 21일 구조">🚨 12월 21일 구조 · 공고중 (D-1)</span>
         <h3>같은 날 함께 구조된 말티즈 — 두 아이 모두 가족을 찾습니다</h3>
         <p>2026년 12월 21일 평택시 비전동 문화촌로 11번길 15-11에서 구조된 말티즈입니다. 수컷, 약 3살(2023년생 추정), 3.4kg, 흰색 털이고 중성화는 아직입니다. 바로 위 카드(공고번호 경기-평택-2026-00882)와 함께 구조된 2두입니다. 보호소 기록은 "말티폼, 3세 이상 추정, 2두 동시입소, 공고 중 반환 외 문의 X, 공고 마지막 날 9시부터 유선 접수"입니다. 가족을 찾고 있을 수 있어 목격·제보를 기다립니다.</p>
         <div class="kv">
-          <span>공고번호 경기-평택-2026-00883</span><span>공고 마감 2026. 12. 31. <b class="lostDday" data-nend="2026. 12. 31." style="font-weight:900">(D-4)</b></span><span>평택시 동물보호센터(청북) · 공고중</span><span>중성화 전</span>
+          <span>공고번호 경기-평택-2026-00883</span><span>공고 마감 2026. 12. 31. <b class="lostDday" data-nend="2026. 12. 31." style="font-weight:900">(D-1)</b></span><span class="lostStatus" data-base="평택시 동물보호센터(청북) · 공고중">평택시 동물보호센터(청북) · 공고중</span><span>중성화 전</span>
         </div>
         <div class="acts">
           <a class="p" href="https://pawday.kr/animals/441391202602288" target="_blank" rel="noopener">포데이 상세·사진 보기 ↗</a>
@@ -708,15 +715,23 @@ let keyword = '';
 
 function ddayClass(d){ if(d==null||d<0) return ''; if(d<=1) return 'd1'; if(d<=3) return 'd2'; if(d<=7) return 'd3'; return ''; }
 function dlabel(d){ if(d==null) return '공고 확인'; if(d<0) return '공고 종료'; return d===0 ? 'D-DAY' : 'D-'+d; }
-/* 공고 마감일(nEnd)에서 남은 날을 화면에서 매번 다시 계산 — PETS를 새로 동기화하지 않아도 D-day 배지가 어긋나지 않게 한다 */
+/* 공고 마감일에서 남은 날을 화면에서 매번 다시 계산 — PETS를 새로 동기화하지 않아도 D-day 배지가 어긋나지 않게 한다.
+   nEnd(포데이) 또는 status '공고 YYYY.MM.DD 마감'(PAWARDING)을 읽고, 오늘 날짜는 KST 기준으로 계산한다. */
 function leftOf(p){
-  if(p && p.nEnd){
-    const m = /(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/.exec(p.nEnd);
-    if(m){
-      const now = new Date();
-      const end = new Date(+m[1], +m[2]-1, +m[3]);
-      const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      return Math.round((end - a) / 86400000);
+  if(p){
+    let src = p.nEnd || '';
+    if(!src && p.status){
+      const ms = /(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\s*마감/.exec(p.status);
+      if(ms) src = ms[0];
+    }
+    if(src){
+      const m = /(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/.exec(src);
+      if(m){
+        const k = new Date(Date.now() + 9 * 3600000);
+        const a = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+        const end = Date.UTC(+m[1], +m[2]-1, +m[3]);
+        return Math.round((end - a) / 86400000);
+      }
     }
   }
   return (p && typeof p.dday === 'number') ? p.dday : null;
@@ -730,7 +745,7 @@ function visible(){
   return PETS.filter(p=>{
     if(filter==='paw' && p.kind!=='paw') return false;
     if(filter==='pday' && p.kind!=='pday') return false;
-    if(filter==='urgent'){ const dl = leftOf(p); if(!(p.kind==='pday' && dl!==null && dl>=0 && dl<=1)) return false; }
+    if(filter==='urgent'){ const dl = leftOf(p); if(!(dl!==null && dl>=0 && dl<=1)) return false; }
     if(filter==='dog' && p.sp!=='DOG') return false;
     if(filter==='cat' && p.sp!=='CAT') return false;
     if(keyword){
@@ -767,15 +782,17 @@ function sortList(list){
 
 function cardPaw(p){
   const isRes = p.flair==='구조/구호';
+  const dl = leftOf(p);
+  const ended = dl!==null && dl<0;
   const sexChip = (p.sex && p.sex!=='성별 미표기') ? `<span class="sx">${esc(p.sex)}</span>` : '';
   const bits = [p.region, p.age, p.weight].filter(v=>v && v!=='나이 미표기').map(esc).join(' · ');
   const where = p.region;
-  return `<article class="pet paw" data-id="${p.id}">
+  return `<article class="pet paw${ended?' ended':''}" data-id="${p.id}">
     <a class="ph" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(p.name)} ${esc(p.src||'PAWARDING')} 원문 보기">
       <img src="${p.photo}" alt="${esc(p.name)} · ${esc(p.src||'PAWARDING')} ${esc(p.flair)} 글 실제 첨부 사진" loading="lazy" onerror="this.onerror=null;this.src='${p.remote}'">
       <span class="dd pawbd">🏠 ${esc(p.flair)} · ${esc(where)}</span>
       <span class="sp ${spClass(p.sp)}">${p.spLabel}</span>
-      <span class="st ${isRes?'res':''}">${esc(p.status)}</span>
+      <span class="st ${isRes?'res':''}${ended?' ended':(dl!==null && dl<=1?' d1':'')}">${esc(p.status)}${dl===null?'':' · '+esc(dlabel(dl))}</span>
     </a>
     <div class="body">
       <h3>${esc(p.name)}${sexChip}</h3>
@@ -795,7 +812,8 @@ function cardPaw(p){
 function cardPday(p){
   const sex = p.sex==='성별 미상' ? '성별 미상' : p.sex;
   const meta = [esc(p.sexLine), esc(p.neuter)].filter(Boolean).join(' · ');
-  return `<article class="pet" data-id="${p.id}">
+  const dl = leftOf(p);
+  return `<article class="pet${dl!==null && dl<0 ? ' ended' : ''}" data-id="${p.id}">
     <a class="ph" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(p.breed)} 포데이 상세 보기">
       <img src="${p.photo}" alt="${esc(p.name || p.breed)} · ${esc(p.center || '평택시 동물보호센터')} 보호중 실제 공고 사진" loading="lazy" onerror="this.onerror=null;this.src='${p.remote}'">
       <span class="dd ptbd ${ddayClass(leftOf(p))}">🏢 ${esc(p.region || '평택')} · ${dlabel(leftOf(p))}</span>
@@ -823,11 +841,22 @@ function card(p){ return p.kind==='paw' ? cardPaw(p) : cardPday(p); }
 
 function render(){
   document.querySelectorAll('.lostDday').forEach(function(el){ const dl = leftOf({nEnd: el.dataset.nend}); el.textContent = dl===null ? '' : '(' + dlabel(dl) + ')'; });
+  document.querySelectorAll('.lostcard').forEach(function(card){
+    const dd = card.querySelector('.lostDday[data-nend]'); if(!dd) return;
+    const dl = leftOf({nEnd: dd.dataset.nend});
+    const tag = card.querySelector('.tag');
+    if(tag && tag.dataset.base) tag.textContent = tag.dataset.base + (dl===null ? '' : (dl<0 ? ' · 공고 종료' : ' · 공고중 (' + dlabel(dl) + ')'));
+    const stt = card.querySelector('.lostStatus');
+    if(stt && stt.dataset.base) stt.textContent = stt.dataset.base + (dl!==null && dl<0 ? ' · 공고 종료' : '');
+    card.classList.toggle('ended', dl!==null && dl<0);
+  });
   const pdAll = PETS.filter(p=>p.kind==='pday');
-  const near = pdAll.filter(p=>{ const d = leftOf(p); return d!==null && d>=0 && d<=1; }).length;
+  const pdActive = pdAll.filter(p=>{ const d = leftOf(p); return d===null || d>=0; }).length;
+  const near = PETS.filter(p=>{ const d = leftOf(p); return d!==null && d>=0 && d<=1; }).length;
   const nearEl = document.getElementById('statNear'); if(nearEl) nearEl.textContent = near;
   const tabUrg = document.getElementById('tabUrgentN'); if(tabUrg) tabUrg.textContent = near;
-  const totEl = document.getElementById('statPday'); if(totEl) totEl.textContent = pdAll.length;
+  const totEl = document.getElementById('statPday'); if(totEl) totEl.textContent = pdActive;
+  const endedEl = document.getElementById('endedCount'); if(endedEl) endedEl.textContent = PETS.filter(p=>{ const d = leftOf(p); return d!==null && d<0; }).length;
   const list = sortList(visible());
   grid.innerHTML = list.length ? list.map(card).join('')
     : `<div class="empty">조건에 맞는 아이가 없습니다.<br>검색어를 지우거나 다른 탭을 눌러 보세요.</div>`;
